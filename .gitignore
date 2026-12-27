@@ -1,0 +1,37 @@
+# Generated and local files
+.venv/
+.tools/
+.tmp/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+*.tsbuildinfo
+# Local secrets. Keep .env ignored; only the blank-name template is tracked.
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+.DS_Store
+
+# SQLite temporary files
+*.sqlite3-*
+*.db-*
+data/weather_cache/
+data/models/
+
+# Local project documentation and research
+*.md
+research/
+
+# Local datasets and database
+data/*
+!data/synthetic_india_v1/
+data/synthetic_india_v1/*
+!data/synthetic_india_v1/crop_profiles.json
+!data/synthetic_india_v1/region_profiles.json
+
+# Exclude unused model artifacts
+ml/phase2_crop_success/artifacts/best_model_raw.joblib

@@ -1,0 +1,873 @@
+{
+  "schema_version": "1.0.0",
+  "note": "50 species-level Indian crop profiles across 7 categories. Parameter envelopes are grounded in ICAR Handbook of Agriculture, FAO-56/33, DES/NHB productivity statistics, TNAU Agritech, and Indian Commodity Boards. Values represent generalized species-level envelopes, NOT variety-specific prescriptions.",
+  "success_threshold_rule": {
+    "metric": "yield_ratio_to_attainable",
+    "formula": "simulated_yield_t_ha / regional_attainable_yield_t_ha",
+    "productive_harvest_threshold": 0.70,
+    "rationale": "Grounded in the Global Yield Gap Atlas / FAO framework where attainable yield is ~80% of theoretical yield potential (Yp/Yw). Achieving >= 70% of regional attainable yield (~56% of Yp) distinguishes a productive harvest from moderate/poor/failed outcomes without artificially forcing 50/50 class balance.",
+    "band_thresholds": {
+      "excellent": 0.85,
+      "good": 0.70,
+      "moderate": 0.50,
+      "poor": 0.30,
+      "severe": 0.0
+    }
+  },
+  "crops": [
+    {
+      "crop_id": "rice", "crop_name": "Rice", "name_hi": "धान", "scientific_name": "Oryza sativa", "category": "cereals_millets", "cycle_type": "annual",
+      "soil_textures_opt": ["Clay", "Clay Loam", "Silt Loam"], "soil_textures_tol": ["Loam", "Sandy Loam"],
+      "soil_groups": ["Alluvial", "Black", "Red"], "ph_opt": [5.5, 6.5], "ph_tol": [4.8, 7.8], "ph_crit": [4.2, 8.6],
+      "temp_opt": [22, 32], "temp_tol": [18, 36], "temp_crit": [13, 41], "heat_stress_c": 35, "frost_sensitive": true,
+      "rain_opt_mm": [1050, 1750], "rain_tol_mm": [650, 2400], "rain_crit_mm": [380, 3200],
+      "humidity_opt": [70, 86], "humidity_tol": [55, 94], "water_req_mm": 1350, "ky": 1.15, "waterlogging_sens": 0.08,
+      "npk_req": [120, 60, 60], "oc_opt": 0.65, "duration_days": [115, 145], "attainable_yield_t_ha": 4.4, "nat_avg_yield_t_ha": 2.93,
+      "stage_weights": [0.15, 0.25, 0.40, 0.20], "irr_pref": ["canal", "well", "rainfed"], "confidence": "high",
+      "source_ids": ["icar_handbook", "fao_56", "fao_33", "des_agri_stats", "shc_manual"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Arunachal Pradesh": ["Kharif"], "Assam": ["Kharif", "Rabi", "Zaid"],
+        "Bihar": ["Kharif", "Rabi"], "Chhattisgarh": ["Kharif"], "Goa": ["Kharif", "Rabi"], "Gujarat": ["Kharif"],
+        "Haryana": ["Kharif"], "Himachal Pradesh": ["Kharif"], "Jammu and Kashmir": ["Kharif"], "Jharkhand": ["Kharif"],
+        "Karnataka": ["Kharif", "Rabi"], "Kerala": ["Kharif", "Rabi", "Zaid"], "Madhya Pradesh": ["Kharif"],
+        "Maharashtra": ["Kharif"], "Manipur": ["Kharif"], "Meghalaya": ["Kharif"], "Mizoram": ["Kharif"],
+        "Nagaland": ["Kharif"], "Odisha": ["Kharif", "Rabi"], "Punjab": ["Kharif"], "Rajasthan": ["Kharif"],
+        "Sikkim": ["Kharif"], "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Kharif", "Rabi"], "Tripura": ["Kharif", "Rabi"],
+        "Uttar Pradesh": ["Kharif"], "Uttarakhand": ["Kharif"], "West Bengal": ["Kharif", "Rabi", "Zaid"],
+        "Andaman and Nicobar Islands": ["Kharif"], "Chandigarh": ["Kharif"], "Dadra and Nagar Haveli and Daman and Diu": ["Kharif"],
+        "Delhi": ["Kharif"], "Puducherry": ["Kharif", "Rabi"]
+      }
+    },
+    {
+      "crop_id": "wheat", "crop_name": "Wheat", "name_hi": "गेहूँ", "scientific_name": "Triticum aestivum", "category": "cereals_millets", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Clay Loam", "Silt Loam"], "soil_textures_tol": ["Sandy Loam", "Clay"],
+      "soil_groups": ["Alluvial", "Black"], "ph_opt": [6.0, 7.5], "ph_tol": [5.5, 8.2], "ph_crit": [4.8, 8.9],
+      "temp_opt": [14, 22], "temp_tol": [10, 26], "temp_crit": [4, 32], "heat_stress_c": 30, "frost_sensitive": false,
+      "rain_opt_mm": [300, 600], "rain_tol_mm": [120, 800], "rain_crit_mm": [40, 1100],
+      "humidity_opt": [50, 70], "humidity_tol": [35, 82], "water_req_mm": 520, "ky": 1.05, "waterlogging_sens": 0.65,
+      "npk_req": [120, 60, 40], "oc_opt": 0.60, "duration_days": [115, 145], "attainable_yield_t_ha": 5.0, "nat_avg_yield_t_ha": 3.60,
+      "stage_weights": [0.18, 0.22, 0.35, 0.25], "irr_pref": ["canal", "well", "sprinkler"], "confidence": "high",
+      "source_ids": ["icar_handbook", "fao_56", "fao_33", "des_agri_stats", "shc_manual"],
+      "valid_state_seasons": {
+        "Assam": ["Rabi"], "Bihar": ["Rabi"], "Chhattisgarh": ["Rabi"], "Gujarat": ["Rabi"], "Haryana": ["Rabi"],
+        "Himachal Pradesh": ["Rabi"], "Jammu and Kashmir": ["Rabi"], "Jharkhand": ["Rabi"], "Karnataka": ["Rabi"],
+        "Ladakh": ["Kharif"], "Madhya Pradesh": ["Rabi"], "Maharashtra": ["Rabi"], "Manipur": ["Rabi"],
+        "Odisha": ["Rabi"], "Punjab": ["Rabi"], "Rajasthan": ["Rabi"], "Sikkim": ["Rabi"], "Telangana": ["Rabi"],
+        "Uttar Pradesh": ["Rabi"], "Uttarakhand": ["Rabi"], "West Bengal": ["Rabi"], "Chandigarh": ["Rabi"], "Delhi": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "maize", "crop_name": "Maize", "name_hi": "मक्का", "scientific_name": "Zea mays", "category": "cereals_millets", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Sandy Loam", "Silt Loam"], "soil_textures_tol": ["Clay Loam", "Loamy Sand"],
+      "soil_groups": ["Alluvial", "Red", "Black"], "ph_opt": [6.5, 7.5], "ph_tol": [5.5, 8.0], "ph_crit": [4.8, 8.7],
+      "temp_opt": [21, 28], "temp_tol": [16, 33], "temp_crit": [10, 39], "heat_stress_c": 34, "frost_sensitive": true,
+      "rain_opt_mm": [550, 850], "rain_tol_mm": [380, 1200], "rain_crit_mm": [200, 1800],
+      "humidity_opt": [55, 78], "humidity_tol": [40, 88], "water_req_mm": 640, "ky": 1.25, "waterlogging_sens": 0.72,
+      "npk_req": [120, 60, 40], "oc_opt": 0.65, "duration_days": [95, 115], "attainable_yield_t_ha": 5.2, "nat_avg_yield_t_ha": 3.32,
+      "stage_weights": [0.15, 0.25, 0.42, 0.18], "irr_pref": ["rainfed", "canal", "well", "drip", "sprinkler"], "confidence": "high",
+      "source_ids": ["icar_handbook", "fao_56", "fao_33", "des_agri_stats", "shc_manual"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Arunachal Pradesh": ["Kharif"], "Assam": ["Kharif", "Rabi"],
+        "Bihar": ["Kharif", "Rabi", "Zaid"], "Chhattisgarh": ["Kharif"], "Gujarat": ["Kharif"], "Haryana": ["Kharif"],
+        "Himachal Pradesh": ["Kharif"], "Jammu and Kashmir": ["Kharif"], "Jharkhand": ["Kharif"], "Karnataka": ["Kharif", "Rabi"],
+        "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif", "Rabi"], "Manipur": ["Kharif"], "Meghalaya": ["Kharif"],
+        "Mizoram": ["Kharif"], "Nagaland": ["Kharif"], "Odisha": ["Kharif"], "Punjab": ["Kharif", "Zaid"],
+        "Rajasthan": ["Kharif"], "Sikkim": ["Kharif"], "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Kharif", "Rabi"],
+        "Tripura": ["Kharif"], "Uttar Pradesh": ["Kharif", "Rabi", "Zaid"], "Uttarakhand": ["Kharif"], "West Bengal": ["Kharif", "Rabi"]
+      }
+    },
+    {
+      "crop_id": "pearl_millet", "crop_name": "Pearl millet", "name_hi": "बाजरा", "scientific_name": "Pennisetum glaucum", "category": "cereals_millets", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loamy Sand", "Sandy"], "soil_textures_tol": ["Loam", "Clay Loam"],
+      "soil_groups": ["Desert Soil", "Alluvial", "Red"], "ph_opt": [6.5, 8.0], "ph_tol": [5.5, 8.5], "ph_crit": [4.8, 9.1],
+      "temp_opt": [24, 32], "temp_tol": [20, 38], "temp_crit": [14, 44], "heat_stress_c": 39, "frost_sensitive": true,
+      "rain_opt_mm": [280, 520], "rain_tol_mm": [180, 800], "rain_crit_mm": [100, 1200],
+      "humidity_opt": [45, 72], "humidity_tol": [28, 84], "water_req_mm": 320, "ky": 0.78, "waterlogging_sens": 0.70,
+      "npk_req": [60, 30, 20], "oc_opt": 0.45, "duration_days": [75, 95], "attainable_yield_t_ha": 2.4, "nat_avg_yield_t_ha": 1.52,
+      "stage_weights": [0.18, 0.24, 0.38, 0.20], "irr_pref": ["rainfed", "sprinkler", "well"], "confidence": "high",
+      "source_ids": ["icar_handbook", "fao_56", "des_agri_stats", "tnau_agritech"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif"], "Gujarat": ["Kharif", "Zaid"], "Haryana": ["Kharif"],
+        "Karnataka": ["Kharif"], "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif"],
+        "Rajasthan": ["Kharif"], "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Kharif"],
+        "Uttar Pradesh": ["Kharif"], "Delhi": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "sorghum", "crop_name": "Sorghum", "name_hi": "ज्वार", "scientific_name": "Sorghum bicolor", "category": "cereals_millets", "cycle_type": "annual",
+      "soil_textures_opt": ["Clay Loam", "Loam", "Clay"], "soil_textures_tol": ["Sandy Loam", "Silt Loam"],
+      "soil_groups": ["Black", "Red", "Alluvial"], "ph_opt": [6.0, 7.8], "ph_tol": [5.5, 8.5], "ph_crit": [4.8, 9.0],
+      "temp_opt": [23, 32], "temp_tol": [18, 37], "temp_crit": [12, 43], "heat_stress_c": 38, "frost_sensitive": true,
+      "rain_opt_mm": [400, 700], "rain_tol_mm": [260, 1000], "rain_crit_mm": [150, 1500],
+      "humidity_opt": [50, 75], "humidity_tol": [32, 86], "water_req_mm": 450, "ky": 0.90, "waterlogging_sens": 0.55,
+      "npk_req": [80, 40, 40], "oc_opt": 0.55, "duration_days": [95, 120], "attainable_yield_t_ha": 2.2, "nat_avg_yield_t_ha": 1.24,
+      "stage_weights": [0.16, 0.24, 0.38, 0.22], "irr_pref": ["rainfed", "well", "canal"], "confidence": "high",
+      "source_ids": ["icar_handbook", "fao_56", "fao_33", "des_agri_stats"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Gujarat": ["Kharif", "Rabi"], "Haryana": ["Kharif"],
+        "Karnataka": ["Kharif", "Rabi"], "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif", "Rabi"],
+        "Rajasthan": ["Kharif"], "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Kharif", "Rabi"], "Uttar Pradesh": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "finger_millet", "crop_name": "Finger millet", "name_hi": "रागी", "scientific_name": "Eleusine coracana", "category": "cereals_millets", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Sandy Loam"], "soil_textures_tol": ["Clay Loam", "Silt Loam", "Loamy Sand"],
+      "soil_groups": ["Red", "Alluvial", "Other"], "ph_opt": [5.5, 7.5], "ph_tol": [4.8, 8.2], "ph_crit": [4.3, 8.8],
+      "temp_opt": [21, 30], "temp_tol": [16, 36], "temp_crit": [10, 41], "heat_stress_c": 37, "frost_sensitive": true,
+      "rain_opt_mm": [450, 900], "rain_tol_mm": [320, 1300], "rain_crit_mm": [200, 1900],
+      "humidity_opt": [60, 82], "humidity_tol": [45, 90], "water_req_mm": 480, "ky": 0.80, "waterlogging_sens": 0.62,
+      "npk_req": [60, 30, 30], "oc_opt": 0.55, "duration_days": [95, 120], "attainable_yield_t_ha": 3.0, "nat_avg_yield_t_ha": 1.20,
+      "stage_weights": [0.16, 0.24, 0.38, 0.22], "irr_pref": ["rainfed", "well", "canal"], "confidence": "high",
+      "source_ids": ["tnau_agritech", "des_agri_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Bihar": ["Kharif"], "Gujarat": ["Kharif"],
+        "Himachal Pradesh": ["Kharif"], "Jharkhand": ["Kharif"], "Karnataka": ["Kharif", "Rabi"],
+        "Maharashtra": ["Kharif"], "Odisha": ["Kharif"], "Sikkim": ["Kharif"],
+        "Tamil Nadu": ["Kharif", "Rabi"], "Uttarakhand": ["Kharif"], "West Bengal": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "barley", "crop_name": "Barley", "name_hi": "जौ", "scientific_name": "Hordeum vulgare", "category": "cereals_millets", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Sandy Loam", "Silt Loam"], "soil_textures_tol": ["Clay Loam", "Loamy Sand"],
+      "soil_groups": ["Alluvial", "Saline/Alkaline", "Desert Soil"], "ph_opt": [7.0, 8.5], "ph_tol": [6.0, 8.9], "ph_crit": [5.2, 9.4],
+      "temp_opt": [12, 22], "temp_tol": [8, 26], "temp_crit": [1, 32], "heat_stress_c": 30, "frost_sensitive": false,
+      "rain_opt_mm": [250, 500], "rain_tol_mm": [100, 750], "rain_crit_mm": [40, 1050],
+      "humidity_opt": [45, 68], "humidity_tol": [30, 80], "water_req_mm": 380, "ky": 0.90, "waterlogging_sens": 0.68,
+      "npk_req": [60, 30, 20], "oc_opt": 0.50, "duration_days": [120, 135], "attainable_yield_t_ha": 3.5, "nat_avg_yield_t_ha": 2.60,
+      "stage_weights": [0.18, 0.24, 0.34, 0.24], "irr_pref": ["rainfed", "well", "canal"], "confidence": "high",
+      "source_ids": ["tnau_agritech", "icar_handbook", "des_agri_stats"],
+      "valid_state_seasons": {
+        "Bihar": ["Rabi"], "Haryana": ["Rabi"], "Himachal Pradesh": ["Rabi"], "Jammu and Kashmir": ["Rabi"],
+        "Ladakh": ["Kharif"], "Madhya Pradesh": ["Rabi"], "Punjab": ["Rabi"], "Rajasthan": ["Rabi"],
+        "Sikkim": ["Rabi"], "Uttar Pradesh": ["Rabi"], "Uttarakhand": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "chickpea", "crop_name": "Chickpea", "name_hi": "चना", "scientific_name": "Cicer arietinum", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Clay Loam", "Loam", "Sandy Loam"], "soil_textures_tol": ["Clay", "Silt Loam"],
+      "soil_groups": ["Black", "Alluvial"], "ph_opt": [6.0, 7.5], "ph_tol": [5.5, 8.3], "ph_crit": [4.9, 8.9],
+      "temp_opt": [15, 25], "temp_tol": [10, 30], "temp_crit": [4, 35], "heat_stress_c": 31, "frost_sensitive": true,
+      "rain_opt_mm": [280, 420], "rain_tol_mm": [120, 620], "rain_crit_mm": [40, 880],
+      "humidity_opt": [40, 65], "humidity_tol": [25, 78], "water_req_mm": 340, "ky": 0.85, "waterlogging_sens": 0.88,
+      "npk_req": [20, 40, 20], "oc_opt": 0.55, "duration_days": [95, 130], "attainable_yield_t_ha": 1.85, "nat_avg_yield_t_ha": 1.22,
+      "stage_weights": [0.15, 0.22, 0.40, 0.23], "irr_pref": ["rainfed", "sprinkler", "well"], "confidence": "high",
+      "source_ids": ["icar_handbook", "des_agri_stats", "shc_manual"], "is_legume": true,
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Rabi"], "Bihar": ["Rabi"], "Chhattisgarh": ["Rabi"], "Gujarat": ["Rabi"],
+        "Haryana": ["Rabi"], "Jharkhand": ["Rabi"], "Karnataka": ["Rabi"], "Madhya Pradesh": ["Rabi"],
+        "Maharashtra": ["Rabi"], "Odisha": ["Rabi"], "Punjab": ["Rabi"], "Rajasthan": ["Rabi"],
+        "Tamil Nadu": ["Rabi"], "Telangana": ["Rabi"], "Uttar Pradesh": ["Rabi"], "West Bengal": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "pigeonpea", "crop_name": "Pigeonpea", "name_hi": "अरहर", "scientific_name": "Cajanus cajan", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Sandy Loam"], "soil_textures_tol": ["Clay Loam", "Silt Loam"],
+      "soil_groups": ["Red", "Black", "Alluvial"], "ph_opt": [6.5, 7.5], "ph_tol": [5.5, 8.3], "ph_crit": [4.8, 8.9],
+      "temp_opt": [24, 34], "temp_tol": [18, 38], "temp_crit": [10, 43], "heat_stress_c": 38, "frost_sensitive": true,
+      "rain_opt_mm": [450, 750], "rain_tol_mm": [300, 1150], "rain_crit_mm": [180, 1650],
+      "humidity_opt": [55, 78], "humidity_tol": [38, 88], "water_req_mm": 500, "ky": 0.78, "waterlogging_sens": 0.90,
+      "npk_req": [25, 50, 20], "oc_opt": 0.55, "duration_days": [135, 175], "attainable_yield_t_ha": 1.45, "nat_avg_yield_t_ha": 0.83,
+      "stage_weights": [0.14, 0.24, 0.38, 0.24], "irr_pref": ["rainfed", "drip", "well"], "confidence": "high",
+      "source_ids": ["icar_handbook", "des_agri_stats", "shc_manual"], "is_legume": true,
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif"], "Bihar": ["Kharif"], "Chhattisgarh": ["Kharif"], "Gujarat": ["Kharif"],
+        "Jharkhand": ["Kharif"], "Karnataka": ["Kharif"], "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif"],
+        "Odisha": ["Kharif"], "Rajasthan": ["Kharif"], "Tamil Nadu": ["Kharif"], "Telangana": ["Kharif"],
+        "Uttar Pradesh": ["Kharif"], "West Bengal": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "mungbean", "crop_name": "Mungbean", "name_hi": "मूंग", "scientific_name": "Vigna radiata", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Sandy Loam"], "soil_textures_tol": ["Loamy Sand", "Clay Loam", "Silt Loam"],
+      "soil_groups": ["Alluvial", "Desert Soil", "Red"], "ph_opt": [6.5, 7.5], "ph_tol": [5.8, 8.2], "ph_crit": [5.0, 8.8],
+      "temp_opt": [25, 34], "temp_tol": [20, 39], "temp_crit": [14, 44], "heat_stress_c": 38, "frost_sensitive": true,
+      "rain_opt_mm": [280, 480], "rain_tol_mm": [160, 750], "rain_crit_mm": [80, 1150],
+      "humidity_opt": [50, 75], "humidity_tol": [30, 85], "water_req_mm": 350, "ky": 0.85, "waterlogging_sens": 0.85,
+      "npk_req": [20, 40, 20], "oc_opt": 0.50, "duration_days": [65, 80], "attainable_yield_t_ha": 1.15, "nat_avg_yield_t_ha": 0.75,
+      "stage_weights": [0.16, 0.24, 0.38, 0.22], "irr_pref": ["rainfed", "sprinkler", "well"], "confidence": "high",
+      "source_ids": ["icar_handbook", "des_agri_stats", "tnau_agritech"], "is_legume": true,
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Bihar": ["Zaid"], "Gujarat": ["Kharif", "Zaid"], "Haryana": ["Kharif", "Zaid"],
+        "Karnataka": ["Kharif"], "Madhya Pradesh": ["Kharif", "Zaid"], "Maharashtra": ["Kharif"],
+        "Odisha": ["Rabi", "Zaid"], "Punjab": ["Kharif", "Zaid"], "Rajasthan": ["Kharif"],
+        "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Kharif"], "Uttar Pradesh": ["Kharif", "Zaid"]
+      }
+    },
+    {
+      "crop_id": "black_gram", "crop_name": "Black gram", "name_hi": "उड़द", "scientific_name": "Vigna mungo", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Clay Loam", "Silt Loam"], "soil_textures_tol": ["Sandy Loam", "Clay"],
+      "soil_groups": ["Black", "Alluvial", "Red"], "ph_opt": [6.5, 7.5], "ph_tol": [5.8, 8.2], "ph_crit": [5.0, 8.8],
+      "temp_opt": [25, 34], "temp_tol": [20, 38], "temp_crit": [14, 43], "heat_stress_c": 38, "frost_sensitive": true,
+      "rain_opt_mm": [450, 750], "rain_tol_mm": [280, 1050], "rain_crit_mm": [150, 1450],
+      "humidity_opt": [60, 80], "humidity_tol": [42, 88], "water_req_mm": 400, "ky": 0.85, "waterlogging_sens": 0.82,
+      "npk_req": [20, 40, 20], "oc_opt": 0.55, "duration_days": [65, 80], "attainable_yield_t_ha": 1.25, "nat_avg_yield_t_ha": 0.78,
+      "stage_weights": [0.16, 0.24, 0.38, 0.22], "irr_pref": ["rainfed", "well", "sprinkler"], "confidence": "high",
+      "source_ids": ["tnau_agritech", "des_agri_stats", "icar_handbook"], "is_legume": true,
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Assam": ["Rabi"], "Bihar": ["Kharif"], "Gujarat": ["Kharif"],
+        "Jharkhand": ["Kharif"], "Karnataka": ["Kharif"], "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif"],
+        "Odisha": ["Kharif", "Rabi"], "Punjab": ["Kharif"], "Rajasthan": ["Kharif"],
+        "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Kharif", "Rabi"], "Uttar Pradesh": ["Kharif", "Zaid"],
+        "West Bengal": ["Kharif", "Rabi"]
+      }
+    },
+    {
+      "crop_id": "lentil", "crop_name": "Lentil", "name_hi": "मसूर", "scientific_name": "Lens culinaris", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Clay Loam", "Silt Loam"], "soil_textures_tol": ["Sandy Loam", "Clay"],
+      "soil_groups": ["Alluvial", "Black"], "ph_opt": [6.0, 7.5], "ph_tol": [5.5, 8.2], "ph_crit": [4.9, 8.8],
+      "temp_opt": [15, 25], "temp_tol": [10, 29], "temp_crit": [3, 34], "heat_stress_c": 30, "frost_sensitive": false,
+      "rain_opt_mm": [280, 480], "rain_tol_mm": [100, 680], "rain_crit_mm": [40, 950],
+      "humidity_opt": [45, 70], "humidity_tol": [30, 82], "water_req_mm": 350, "ky": 0.85, "waterlogging_sens": 0.86,
+      "npk_req": [20, 40, 20], "oc_opt": 0.55, "duration_days": [115, 140], "attainable_yield_t_ha": 1.60, "nat_avg_yield_t_ha": 1.05,
+      "stage_weights": [0.16, 0.24, 0.38, 0.22], "irr_pref": ["rainfed", "sprinkler", "well"], "confidence": "high",
+      "source_ids": ["tnau_agritech", "icar_handbook", "des_agri_stats"], "is_legume": true,
+      "valid_state_seasons": {
+        "Assam": ["Rabi"], "Bihar": ["Rabi"], "Chhattisgarh": ["Rabi"], "Haryana": ["Rabi"],
+        "Jharkhand": ["Rabi"], "Madhya Pradesh": ["Rabi"], "Punjab": ["Rabi"], "Rajasthan": ["Rabi"],
+        "Uttar Pradesh": ["Rabi"], "Uttarakhand": ["Rabi"], "West Bengal": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "mustard", "crop_name": "Mustard / rapeseed", "name_hi": "सरसों / राई", "scientific_name": "Brassica juncea", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Sandy Loam", "Clay Loam"], "soil_textures_tol": ["Silt Loam", "Loamy Sand"],
+      "soil_groups": ["Alluvial", "Black", "Desert Soil"], "ph_opt": [6.0, 7.5], "ph_tol": [5.5, 8.4], "ph_crit": [4.9, 9.0],
+      "temp_opt": [12, 23], "temp_tol": [8, 27], "temp_crit": [2, 33], "heat_stress_c": 29, "frost_sensitive": true,
+      "rain_opt_mm": [280, 450], "rain_tol_mm": [100, 620], "rain_crit_mm": [30, 880],
+      "humidity_opt": [42, 65], "humidity_tol": [28, 78], "water_req_mm": 380, "ky": 0.85, "waterlogging_sens": 0.78,
+      "npk_req": [80, 40, 20], "oc_opt": 0.55, "duration_days": [110, 145], "attainable_yield_t_ha": 2.15, "nat_avg_yield_t_ha": 1.48,
+      "stage_weights": [0.16, 0.22, 0.38, 0.24], "irr_pref": ["well", "canal", "sprinkler", "rainfed"], "confidence": "high",
+      "source_ids": ["icar_handbook", "des_agri_stats", "shc_manual"],
+      "valid_state_seasons": {
+        "Assam": ["Rabi"], "Bihar": ["Rabi"], "Chhattisgarh": ["Rabi"], "Gujarat": ["Rabi"],
+        "Haryana": ["Rabi"], "Himachal Pradesh": ["Rabi"], "Jammu and Kashmir": ["Rabi"], "Jharkhand": ["Rabi"],
+        "Madhya Pradesh": ["Rabi"], "Punjab": ["Rabi"], "Rajasthan": ["Rabi"], "Sikkim": ["Rabi"],
+        "Uttar Pradesh": ["Rabi"], "Uttarakhand": ["Rabi"], "West Bengal": ["Rabi"], "Delhi": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "soybean", "crop_name": "Soybean", "name_hi": "सोयाबीन", "scientific_name": "Glycine max", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Clay Loam", "Loam", "Clay"], "soil_textures_tol": ["Silt Loam", "Sandy Loam"],
+      "soil_groups": ["Black", "Alluvial"], "ph_opt": [6.0, 7.5], "ph_tol": [5.5, 8.2], "ph_crit": [4.8, 8.8],
+      "temp_opt": [21, 30], "temp_tol": [17, 35], "temp_crit": [12, 40], "heat_stress_c": 36, "frost_sensitive": true,
+      "rain_opt_mm": [500, 850], "rain_tol_mm": [360, 1250], "rain_crit_mm": [220, 1750],
+      "humidity_opt": [60, 80], "humidity_tol": [42, 90], "water_req_mm": 560, "ky": 0.85, "waterlogging_sens": 0.72,
+      "npk_req": [30, 60, 40], "oc_opt": 0.60, "duration_days": [90, 110], "attainable_yield_t_ha": 2.00, "nat_avg_yield_t_ha": 1.25,
+      "stage_weights": [0.15, 0.22, 0.40, 0.23], "irr_pref": ["rainfed", "sprinkler", "canal"], "confidence": "high",
+      "source_ids": ["icar_handbook", "fao_33", "des_agri_stats", "shc_manual"], "is_legume": true,
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif"], "Chhattisgarh": ["Kharif"], "Gujarat": ["Kharif"],
+        "Karnataka": ["Kharif"], "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif"],
+        "Nagaland": ["Kharif"], "Rajasthan": ["Kharif"], "Telangana": ["Kharif"], "Uttarakhand": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "groundnut", "crop_name": "Groundnut", "name_hi": "मूंगफली", "scientific_name": "Arachis hypogaea", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loamy Sand", "Loam"], "soil_textures_tol": ["Silt Loam", "Clay Loam"],
+      "soil_groups": ["Red", "Alluvial", "Desert Soil"], "ph_opt": [6.0, 7.0], "ph_tol": [5.5, 7.9], "ph_crit": [4.8, 8.6],
+      "temp_opt": [24, 30], "temp_tol": [20, 35], "temp_crit": [14, 41], "heat_stress_c": 36, "frost_sensitive": true,
+      "rain_opt_mm": [500, 780], "rain_tol_mm": [320, 1150], "rain_crit_mm": [180, 1600],
+      "humidity_opt": [55, 76], "humidity_tol": [38, 86], "water_req_mm": 580, "ky": 0.70, "waterlogging_sens": 0.80,
+      "npk_req": [25, 50, 40], "oc_opt": 0.55, "duration_days": [100, 125], "attainable_yield_t_ha": 2.65, "nat_avg_yield_t_ha": 1.80,
+      "stage_weights": [0.14, 0.22, 0.42, 0.22], "irr_pref": ["rainfed", "sprinkler", "drip", "well"], "confidence": "high",
+      "source_ids": ["icar_handbook", "fao_33", "des_agri_stats", "shc_manual"], "is_legume": true,
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Gujarat": ["Kharif", "Zaid"], "Karnataka": ["Kharif", "Rabi"],
+        "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif"], "Odisha": ["Kharif", "Rabi"],
+        "Rajasthan": ["Kharif"], "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Kharif", "Rabi"], "Uttar Pradesh": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "sesame", "crop_name": "Sesame", "name_hi": "तिल", "scientific_name": "Sesamum indicum", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loam", "Loamy Sand"], "soil_textures_tol": ["Silt Loam", "Clay Loam"],
+      "soil_groups": ["Alluvial", "Red", "Desert Soil"], "ph_opt": [5.8, 7.5], "ph_tol": [5.4, 8.2], "ph_crit": [4.8, 8.8],
+      "temp_opt": [25, 34], "temp_tol": [20, 39], "temp_crit": [14, 44], "heat_stress_c": 39, "frost_sensitive": true,
+      "rain_opt_mm": [380, 580], "rain_tol_mm": [240, 880], "rain_crit_mm": [120, 1250],
+      "humidity_opt": [45, 72], "humidity_tol": [30, 84], "water_req_mm": 430, "ky": 0.78, "waterlogging_sens": 0.90,
+      "npk_req": [40, 20, 20], "oc_opt": 0.50, "duration_days": [80, 95], "attainable_yield_t_ha": 0.95, "nat_avg_yield_t_ha": 0.50,
+      "stage_weights": [0.16, 0.24, 0.38, 0.22], "irr_pref": ["rainfed", "well", "sprinkler"], "confidence": "medium",
+      "source_ids": ["tnau_agritech", "des_agri_stats"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif"], "Gujarat": ["Kharif"], "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif"],
+        "Odisha": ["Kharif", "Rabi"], "Rajasthan": ["Kharif"], "Tamil Nadu": ["Kharif", "Zaid"],
+        "Telangana": ["Kharif"], "Uttar Pradesh": ["Kharif"], "West Bengal": ["Zaid"]
+      }
+    },
+    {
+      "crop_id": "sunflower", "crop_name": "Sunflower", "name_hi": "सूरजमुखी", "scientific_name": "Helianthus annuus", "category": "pulses_oilseeds", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Clay Loam", "Sandy Loam"], "soil_textures_tol": ["Clay", "Silt Loam"],
+      "soil_groups": ["Black", "Red", "Alluvial"], "ph_opt": [6.5, 7.8], "ph_tol": [5.8, 8.4], "ph_crit": [5.0, 9.0],
+      "temp_opt": [20, 27], "temp_tol": [15, 33], "temp_crit": [9, 39], "heat_stress_c": 36, "frost_sensitive": true,
+      "rain_opt_mm": [450, 720], "rain_tol_mm": [280, 1000], "rain_crit_mm": [150, 1400],
+      "humidity_opt": [45, 70], "humidity_tol": [30, 82], "water_req_mm": 540, "ky": 0.95, "waterlogging_sens": 0.72,
+      "npk_req": [60, 60, 40], "oc_opt": 0.60, "duration_days": [80, 100], "attainable_yield_t_ha": 2.25, "nat_avg_yield_t_ha": 1.35,
+      "stage_weights": [0.15, 0.25, 0.40, 0.20], "irr_pref": ["well", "canal", "rainfed", "drip"], "confidence": "medium",
+      "source_ids": ["tnau_agritech", "des_agri_stats"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Rabi"], "Bihar": ["Rabi", "Zaid"], "Haryana": ["Zaid"], "Karnataka": ["Kharif", "Rabi"],
+        "Maharashtra": ["Kharif", "Rabi"], "Odisha": ["Rabi"], "Punjab": ["Zaid"], "Tamil Nadu": ["Kharif", "Rabi"],
+        "Telangana": ["Rabi"], "Uttar Pradesh": ["Zaid"], "West Bengal": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "cotton", "crop_name": "Cotton", "name_hi": "कपास", "scientific_name": "Gossypium hirsutum", "category": "fibre_commercial", "cycle_type": "annual",
+      "soil_textures_opt": ["Clay Loam", "Clay", "Loam"], "soil_textures_tol": ["Sandy Loam", "Silt Loam"],
+      "soil_groups": ["Black", "Alluvial"], "ph_opt": [6.5, 8.0], "ph_tol": [5.8, 8.6], "ph_crit": [5.0, 9.2],
+      "temp_opt": [23, 33], "temp_tol": [18, 39], "temp_crit": [12, 44], "heat_stress_c": 39, "frost_sensitive": true,
+      "rain_opt_mm": [550, 900], "rain_tol_mm": [360, 1300], "rain_crit_mm": [200, 1800],
+      "humidity_opt": [50, 74], "humidity_tol": [32, 85], "water_req_mm": 750, "ky": 0.85, "waterlogging_sens": 0.78,
+      "npk_req": [90, 45, 45], "oc_opt": 0.60, "duration_days": [155, 185], "attainable_yield_t_ha": 2.20, "nat_avg_yield_t_ha": 1.29,
+      "unit_note": "Seed cotton (kapas) equivalent tonnes/ha",
+      "stage_weights": [0.14, 0.24, 0.40, 0.22], "irr_pref": ["canal", "drip", "well", "rainfed"], "confidence": "high",
+      "source_ids": ["fao_56", "fao_33", "des_agri_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif"], "Gujarat": ["Kharif"], "Haryana": ["Kharif"], "Karnataka": ["Kharif"],
+        "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif"], "Odisha": ["Kharif"], "Punjab": ["Kharif"],
+        "Rajasthan": ["Kharif"], "Tamil Nadu": ["Kharif"], "Telangana": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "sugarcane", "crop_name": "Sugarcane", "name_hi": "गन्ना", "scientific_name": "Saccharum officinarum", "category": "fibre_commercial", "cycle_type": "annual_long",
+      "soil_textures_opt": ["Loam", "Clay Loam", "Silt Loam"], "soil_textures_tol": ["Clay", "Sandy Loam"],
+      "soil_groups": ["Alluvial", "Black", "Red"], "ph_opt": [6.5, 7.5], "ph_tol": [5.5, 8.4], "ph_crit": [4.8, 9.0],
+      "temp_opt": [22, 32], "temp_tol": [18, 37], "temp_crit": [10, 43], "heat_stress_c": 38, "frost_sensitive": true,
+      "rain_opt_mm": [1000, 1750], "rain_tol_mm": [650, 2400], "rain_crit_mm": [400, 3200],
+      "humidity_opt": [60, 82], "humidity_tol": [42, 92], "water_req_mm": 1650, "ky": 1.20, "waterlogging_sens": 0.45,
+      "npk_req": [200, 80, 100], "oc_opt": 0.70, "duration_days": [300, 360], "attainable_yield_t_ha": 90.0, "nat_avg_yield_t_ha": 57.0,
+      "stage_weights": [0.15, 0.35, 0.30, 0.20], "irr_pref": ["canal", "drip", "well"], "confidence": "high",
+      "source_ids": ["fao_56", "fao_33", "des_agri_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Bihar": ["Perennial"], "Gujarat": ["Perennial"], "Haryana": ["Perennial"],
+        "Karnataka": ["Perennial"], "Madhya Pradesh": ["Perennial"], "Maharashtra": ["Perennial"],
+        "Odisha": ["Perennial"], "Punjab": ["Perennial"], "Tamil Nadu": ["Perennial"],
+        "Telangana": ["Perennial"], "Uttar Pradesh": ["Perennial"], "Uttarakhand": ["Perennial"],
+        "West Bengal": ["Perennial"], "Puducherry": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "jute", "crop_name": "Jute", "name_hi": "जूट", "scientific_name": "Corchorus olitorius", "category": "fibre_commercial", "cycle_type": "annual",
+      "soil_textures_opt": ["Silt Loam", "Loam", "Clay Loam"], "soil_textures_tol": ["Sandy Loam", "Clay"],
+      "soil_groups": ["Alluvial"], "ph_opt": [6.0, 7.5], "ph_tol": [5.2, 8.0], "ph_crit": [4.5, 8.6],
+      "temp_opt": [25, 34], "temp_tol": [21, 39], "temp_crit": [15, 43], "heat_stress_c": 39, "frost_sensitive": true,
+      "rain_opt_mm": [1100, 1750], "rain_tol_mm": [800, 2400], "rain_crit_mm": [500, 3200],
+      "humidity_opt": [72, 90], "humidity_tol": [58, 96], "water_req_mm": 1200, "ky": 1.05, "waterlogging_sens": 0.25,
+      "npk_req": [60, 30, 30], "oc_opt": 0.65, "duration_days": [120, 140], "attainable_yield_t_ha": 3.2, "nat_avg_yield_t_ha": 2.6,
+      "unit_note": "Dry fibre tonnes/ha",
+      "stage_weights": [0.18, 0.37, 0.25, 0.20], "irr_pref": ["rainfed", "canal"], "confidence": "high",
+      "source_ids": ["tnau_agritech", "des_agri_stats"],
+      "valid_state_seasons": {
+        "Assam": ["Kharif"], "Bihar": ["Kharif"], "Meghalaya": ["Kharif"], "Nagaland": ["Kharif"],
+        "Odisha": ["Kharif"], "Tripura": ["Kharif"], "West Bengal": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "tobacco", "crop_name": "Tobacco", "name_hi": "तम्बाकू", "scientific_name": "Nicotiana tabacum", "category": "fibre_commercial", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loam"], "soil_textures_tol": ["Silt Loam", "Loamy Sand"],
+      "soil_groups": ["Alluvial", "Red", "Black"], "ph_opt": [5.2, 6.5], "ph_tol": [4.8, 7.6], "ph_crit": [4.2, 8.4],
+      "temp_opt": [20, 27], "temp_tol": [16, 33], "temp_crit": [10, 39], "heat_stress_c": 35, "frost_sensitive": true,
+      "rain_opt_mm": [450, 850], "rain_tol_mm": [280, 1150], "rain_crit_mm": [150, 1600],
+      "humidity_opt": [55, 76], "humidity_tol": [38, 86], "water_req_mm": 600, "ky": 0.90, "waterlogging_sens": 0.85,
+      "npk_req": [75, 50, 80], "oc_opt": 0.60, "duration_days": [130, 150], "attainable_yield_t_ha": 2.4, "nat_avg_yield_t_ha": 1.85,
+      "unit_note": "Cured leaf tonnes/ha",
+      "stage_weights": [0.16, 0.34, 0.25, 0.25], "irr_pref": ["well", "drip", "canal", "rainfed"], "confidence": "medium",
+      "source_ids": ["tnau_agritech", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Rabi"], "Bihar": ["Rabi"], "Gujarat": ["Rabi"], "Karnataka": ["Kharif"],
+        "Maharashtra": ["Rabi"], "Odisha": ["Rabi"], "Tamil Nadu": ["Rabi"], "Telangana": ["Rabi"],
+        "Uttar Pradesh": ["Rabi"], "West Bengal": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "potato", "crop_name": "Potato", "name_hi": "आलू", "scientific_name": "Solanum tuberosum", "category": "vegetables", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Silt Loam", "Loam"], "soil_textures_tol": ["Loamy Sand", "Clay Loam"],
+      "soil_groups": ["Alluvial", "Red", "Other"], "ph_opt": [5.5, 6.5], "ph_tol": [4.9, 7.6], "ph_crit": [4.3, 8.4],
+      "temp_opt": [15, 22], "temp_tol": [11, 27], "temp_crit": [4, 32], "heat_stress_c": 29, "frost_sensitive": true,
+      "rain_opt_mm": [380, 620], "rain_tol_mm": [180, 900], "rain_crit_mm": [80, 1300],
+      "humidity_opt": [55, 76], "humidity_tol": [40, 88], "water_req_mm": 550, "ky": 1.10, "waterlogging_sens": 0.85,
+      "npk_req": [150, 80, 120], "oc_opt": 0.70, "duration_days": [85, 115], "attainable_yield_t_ha": 32.0, "nat_avg_yield_t_ha": 23.5,
+      "stage_weights": [0.16, 0.24, 0.40, 0.20], "irr_pref": ["drip", "sprinkler", "well", "canal"], "confidence": "high",
+      "source_ids": ["fao_56", "fao_33", "nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Assam": ["Rabi"], "Bihar": ["Rabi"], "Gujarat": ["Rabi"], "Haryana": ["Rabi"],
+        "Himachal Pradesh": ["Kharif"], "Jammu and Kashmir": ["Kharif"], "Jharkhand": ["Rabi"],
+        "Karnataka": ["Kharif"], "Ladakh": ["Kharif"], "Madhya Pradesh": ["Rabi"], "Maharashtra": ["Rabi"],
+        "Meghalaya": ["Kharif"], "Punjab": ["Rabi"], "Rajasthan": ["Rabi"], "Sikkim": ["Kharif"],
+        "Tamil Nadu": ["Kharif"], "Uttar Pradesh": ["Rabi"], "Uttarakhand": ["Kharif", "Rabi"],
+        "West Bengal": ["Rabi"], "Chandigarh": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "onion", "crop_name": "Onion", "name_hi": "प्याज", "scientific_name": "Allium cepa", "category": "vegetables", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loam", "Silt Loam"], "soil_textures_tol": ["Clay Loam", "Loamy Sand"],
+      "soil_groups": ["Black", "Alluvial", "Red"], "ph_opt": [6.0, 7.0], "ph_tol": [5.5, 7.9], "ph_crit": [4.8, 8.6],
+      "temp_opt": [16, 26], "temp_tol": [12, 32], "temp_crit": [6, 38], "heat_stress_c": 35, "frost_sensitive": true,
+      "rain_opt_mm": [380, 680], "rain_tol_mm": [180, 950], "rain_crit_mm": [80, 1400],
+      "humidity_opt": [50, 72], "humidity_tol": [35, 84], "water_req_mm": 550, "ky": 1.05, "waterlogging_sens": 0.90,
+      "npk_req": [100, 50, 80], "oc_opt": 0.65, "duration_days": [110, 135], "attainable_yield_t_ha": 24.0, "nat_avg_yield_t_ha": 17.0,
+      "stage_weights": [0.18, 0.22, 0.38, 0.22], "irr_pref": ["drip", "sprinkler", "well"], "confidence": "high",
+      "source_ids": ["fao_56", "fao_33", "nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Bihar": ["Rabi"], "Gujarat": ["Kharif", "Rabi"], "Haryana": ["Rabi"],
+        "Karnataka": ["Kharif", "Rabi"], "Madhya Pradesh": ["Kharif", "Rabi"], "Maharashtra": ["Kharif", "Rabi"],
+        "Odisha": ["Rabi"], "Punjab": ["Rabi"], "Rajasthan": ["Kharif", "Rabi"], "Tamil Nadu": ["Kharif", "Rabi"],
+        "Telangana": ["Rabi"], "Uttar Pradesh": ["Rabi"], "West Bengal": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "tomato", "crop_name": "Tomato", "name_hi": "टमाटर", "scientific_name": "Solanum lycopersicum", "category": "vegetables", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loam"], "soil_textures_tol": ["Clay Loam", "Silt Loam", "Loamy Sand"],
+      "soil_groups": ["Red", "Alluvial", "Black"], "ph_opt": [6.0, 7.0], "ph_tol": [5.5, 7.8], "ph_crit": [4.8, 8.5],
+      "temp_opt": [20, 28], "temp_tol": [15, 33], "temp_crit": [10, 38], "heat_stress_c": 34, "frost_sensitive": true,
+      "rain_opt_mm": [450, 780], "rain_tol_mm": [220, 1100], "rain_crit_mm": [100, 1600],
+      "humidity_opt": [55, 75], "humidity_tol": [38, 86], "water_req_mm": 620, "ky": 1.12, "waterlogging_sens": 0.85,
+      "npk_req": [120, 60, 80], "oc_opt": 0.70, "duration_days": [95, 130], "attainable_yield_t_ha": 32.0, "nat_avg_yield_t_ha": 22.5,
+      "stage_weights": [0.15, 0.22, 0.40, 0.23], "irr_pref": ["drip", "well", "canal"], "confidence": "high",
+      "source_ids": ["fao_56", "fao_33", "nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Bihar": ["Rabi"], "Chhattisgarh": ["Rabi"], "Gujarat": ["Rabi"],
+        "Haryana": ["Rabi", "Zaid"], "Himachal Pradesh": ["Kharif"], "Jharkhand": ["Rabi"], "Karnataka": ["Kharif", "Rabi"],
+        "Madhya Pradesh": ["Rabi"], "Maharashtra": ["Kharif", "Rabi"], "Odisha": ["Rabi"], "Punjab": ["Rabi", "Zaid"],
+        "Rajasthan": ["Rabi"], "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Kharif", "Rabi"],
+        "Uttar Pradesh": ["Rabi"], "Uttarakhand": ["Kharif"], "West Bengal": ["Rabi"], "Delhi": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "brinjal", "crop_name": "Brinjal", "name_hi": "बैंगन", "scientific_name": "Solanum melongena", "category": "vegetables", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loam", "Clay Loam"], "soil_textures_tol": ["Silt Loam", "Clay"],
+      "soil_groups": ["Alluvial", "Red", "Black"], "ph_opt": [5.5, 6.8], "ph_tol": [5.2, 7.8], "ph_crit": [4.6, 8.5],
+      "temp_opt": [20, 30], "temp_tol": [15, 35], "temp_crit": [10, 41], "heat_stress_c": 36, "frost_sensitive": true,
+      "rain_opt_mm": [550, 950], "rain_tol_mm": [300, 1400], "rain_crit_mm": [140, 2000],
+      "humidity_opt": [58, 78], "humidity_tol": [40, 88], "water_req_mm": 680, "ky": 1.00, "waterlogging_sens": 0.78,
+      "npk_req": [100, 50, 60], "oc_opt": 0.65, "duration_days": [110, 150], "attainable_yield_t_ha": 26.0, "nat_avg_yield_t_ha": 19.0,
+      "stage_weights": [0.15, 0.22, 0.38, 0.25], "irr_pref": ["drip", "well", "canal"], "confidence": "high",
+      "source_ids": ["nhb_hort_stats", "icar_handbook", "tnau_agritech"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Assam": ["Rabi"], "Bihar": ["Kharif", "Rabi"], "Chhattisgarh": ["Kharif", "Rabi"],
+        "Gujarat": ["Kharif", "Rabi"], "Haryana": ["Kharif", "Rabi"], "Jharkhand": ["Kharif", "Rabi"], "Karnataka": ["Kharif", "Rabi"],
+        "Kerala": ["Kharif", "Rabi"], "Madhya Pradesh": ["Rabi"], "Maharashtra": ["Kharif", "Rabi"], "Odisha": ["Kharif", "Rabi"],
+        "Punjab": ["Kharif"], "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Kharif", "Rabi"], "Tripura": ["Rabi"],
+        "Uttar Pradesh": ["Kharif", "Rabi"], "West Bengal": ["Kharif", "Rabi"], "Puducherry": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "cabbage", "crop_name": "Cabbage", "name_hi": "पत्तागोभी", "scientific_name": "Brassica oleracea var. capitata", "category": "vegetables", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Clay Loam", "Silt Loam"], "soil_textures_tol": ["Sandy Loam", "Clay"],
+      "soil_groups": ["Alluvial", "Red", "Black"], "ph_opt": [6.0, 6.5], "ph_tol": [5.5, 7.6], "ph_crit": [4.9, 8.4],
+      "temp_opt": [14, 20], "temp_tol": [9, 25], "temp_crit": [2, 31], "heat_stress_c": 27, "frost_sensitive": false,
+      "rain_opt_mm": [400, 700], "rain_tol_mm": [180, 950], "rain_crit_mm": [70, 1400],
+      "humidity_opt": [58, 78], "humidity_tol": [42, 88], "water_req_mm": 500, "ky": 0.95, "waterlogging_sens": 0.72,
+      "npk_req": [120, 60, 60], "oc_opt": 0.70, "duration_days": [80, 110], "attainable_yield_t_ha": 30.0, "nat_avg_yield_t_ha": 23.0,
+      "stage_weights": [0.18, 0.30, 0.32, 0.20], "irr_pref": ["drip", "sprinkler", "well"], "confidence": "high",
+      "source_ids": ["fao_33", "nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Assam": ["Rabi"], "Bihar": ["Rabi"], "Gujarat": ["Rabi"], "Haryana": ["Rabi"],
+        "Himachal Pradesh": ["Kharif"], "Jammu and Kashmir": ["Kharif"], "Jharkhand": ["Rabi"],
+        "Karnataka": ["Rabi"], "Madhya Pradesh": ["Rabi"], "Maharashtra": ["Rabi"], "Manipur": ["Rabi"],
+        "Meghalaya": ["Kharif"], "Odisha": ["Rabi"], "Punjab": ["Rabi"], "Sikkim": ["Kharif"],
+        "Tamil Nadu": ["Rabi"], "Uttar Pradesh": ["Rabi"], "Uttarakhand": ["Kharif", "Rabi"], "West Bengal": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "cauliflower", "crop_name": "Cauliflower", "name_hi": "फूलगोभी", "scientific_name": "Brassica oleracea var. botrytis", "category": "vegetables", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Sandy Loam", "Silt Loam"], "soil_textures_tol": ["Clay Loam"],
+      "soil_groups": ["Alluvial", "Red"], "ph_opt": [6.0, 7.0], "ph_tol": [5.5, 7.8], "ph_crit": [4.9, 8.5],
+      "temp_opt": [13, 21], "temp_tol": [9, 26], "temp_crit": [3, 31], "heat_stress_c": 27, "frost_sensitive": true,
+      "rain_opt_mm": [380, 620], "rain_tol_mm": [160, 880], "rain_crit_mm": [70, 1250],
+      "humidity_opt": [55, 76], "humidity_tol": [40, 86], "water_req_mm": 480, "ky": 1.00, "waterlogging_sens": 0.78,
+      "npk_req": [120, 60, 60], "oc_opt": 0.70, "duration_days": [75, 110], "attainable_yield_t_ha": 26.0, "nat_avg_yield_t_ha": 19.5,
+      "stage_weights": [0.18, 0.27, 0.35, 0.20], "irr_pref": ["drip", "sprinkler", "well"], "confidence": "high",
+      "source_ids": ["nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Assam": ["Rabi"], "Bihar": ["Rabi"], "Gujarat": ["Rabi"], "Haryana": ["Rabi"],
+        "Himachal Pradesh": ["Kharif"], "Jharkhand": ["Rabi"], "Karnataka": ["Rabi"],
+        "Madhya Pradesh": ["Rabi"], "Maharashtra": ["Rabi"], "Odisha": ["Rabi"], "Punjab": ["Rabi"],
+        "Rajasthan": ["Rabi"], "Uttar Pradesh": ["Rabi"], "Uttarakhand": ["Kharif", "Rabi"],
+        "West Bengal": ["Rabi"], "Delhi": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "okra", "crop_name": "Okra", "name_hi": "भिंडी", "scientific_name": "Abelmoschus esculentus", "category": "vegetables", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loam"], "soil_textures_tol": ["Clay Loam", "Silt Loam"],
+      "soil_groups": ["Alluvial", "Red", "Black"], "ph_opt": [6.0, 7.5], "ph_tol": [5.5, 8.2], "ph_crit": [4.9, 8.8],
+      "temp_opt": [23, 33], "temp_tol": [18, 38], "temp_crit": [12, 43], "heat_stress_c": 38, "frost_sensitive": true,
+      "rain_opt_mm": [550, 950], "rain_tol_mm": [300, 1400], "rain_crit_mm": [150, 2000],
+      "humidity_opt": [55, 78], "humidity_tol": [36, 88], "water_req_mm": 620, "ky": 0.95, "waterlogging_sens": 0.72,
+      "npk_req": [80, 50, 50], "oc_opt": 0.60, "duration_days": [85, 110], "attainable_yield_t_ha": 15.0, "nat_avg_yield_t_ha": 11.0,
+      "stage_weights": [0.16, 0.24, 0.35, 0.25], "irr_pref": ["drip", "well", "canal", "rainfed"], "confidence": "high",
+      "source_ids": ["nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Zaid"], "Assam": ["Kharif"], "Bihar": ["Kharif", "Zaid"], "Chhattisgarh": ["Kharif"],
+        "Gujarat": ["Kharif", "Zaid"], "Haryana": ["Kharif", "Zaid"], "Jharkhand": ["Kharif"], "Karnataka": ["Kharif", "Rabi"],
+        "Kerala": ["Kharif", "Rabi"], "Madhya Pradesh": ["Kharif", "Zaid"], "Maharashtra": ["Kharif", "Zaid"],
+        "Odisha": ["Kharif", "Zaid"], "Punjab": ["Kharif", "Zaid"], "Tamil Nadu": ["Kharif", "Rabi"],
+        "Telangana": ["Kharif", "Zaid"], "Uttar Pradesh": ["Kharif", "Zaid"], "West Bengal": ["Kharif", "Zaid"],
+        "Dadra and Nagar Haveli and Daman and Diu": ["Kharif"], "Puducherry": ["Kharif", "Rabi"]
+      }
+    },
+    {
+      "crop_id": "mango", "crop_name": "Mango", "name_hi": "आम", "scientific_name": "Mangifera indica", "category": "fruits", "cycle_type": "perennial",
+      "soil_textures_opt": ["Loam", "Sandy Loam"], "soil_textures_tol": ["Clay Loam", "Silt Loam"],
+      "soil_groups": ["Alluvial", "Red", "Black"], "ph_opt": [5.5, 7.5], "ph_tol": [5.0, 8.2], "ph_crit": [4.5, 8.8],
+      "temp_opt": [23, 29], "temp_tol": [18, 35], "temp_crit": [8, 43], "heat_stress_c": 37, "frost_sensitive": true,
+      "rain_opt_mm": [750, 1800], "rain_tol_mm": [500, 2600], "rain_crit_mm": [300, 3400],
+      "humidity_opt": [50, 75], "humidity_tol": [35, 88], "water_req_mm": 1000, "ky": 0.95, "waterlogging_sens": 0.78,
+      "npk_req": [100, 50, 100], "oc_opt": 0.65, "duration_days": [150, 180], "attainable_yield_t_ha": 13.5, "nat_avg_yield_t_ha": 9.5,
+      "stage_weights": [0.15, 0.20, 0.42, 0.23], "irr_pref": ["drip", "well", "rainfed"], "confidence": "high",
+      "source_ids": ["nhb_hort_stats", "icar_handbook", "fao_33"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Bihar": ["Perennial"], "Goa": ["Perennial"], "Gujarat": ["Perennial"],
+        "Karnataka": ["Perennial"], "Kerala": ["Perennial"], "Madhya Pradesh": ["Perennial"], "Maharashtra": ["Perennial"],
+        "Odisha": ["Perennial"], "Tamil Nadu": ["Perennial"], "Telangana": ["Perennial"],
+        "Uttar Pradesh": ["Perennial"], "West Bengal": ["Perennial"], "Dadra and Nagar Haveli and Daman and Diu": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "banana", "crop_name": "Banana", "name_hi": "केला", "scientific_name": "Musa acuminata", "category": "fruits", "cycle_type": "perennial",
+      "soil_textures_opt": ["Silt Loam", "Loam", "Clay Loam"], "soil_textures_tol": ["Sandy Loam"],
+      "soil_groups": ["Alluvial", "Red", "Black"], "ph_opt": [6.0, 7.5], "ph_tol": [5.5, 8.2], "ph_crit": [4.8, 8.8],
+      "temp_opt": [21, 30], "temp_tol": [16, 35], "temp_crit": [11, 41], "heat_stress_c": 36, "frost_sensitive": true,
+      "rain_opt_mm": [1100, 2200], "rain_tol_mm": [750, 3000], "rain_crit_mm": [450, 3800],
+      "humidity_opt": [68, 86], "humidity_tol": [50, 94], "water_req_mm": 1600, "ky": 1.28, "waterlogging_sens": 0.72,
+      "npk_req": [200, 60, 250], "oc_opt": 0.75, "duration_days": [300, 360], "attainable_yield_t_ha": 50.0, "nat_avg_yield_t_ha": 36.5,
+      "stage_weights": [0.15, 0.30, 0.35, 0.20], "irr_pref": ["drip", "canal", "well"], "confidence": "high",
+      "source_ids": ["fao_33", "nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Assam": ["Perennial"], "Bihar": ["Perennial"], "Goa": ["Perennial"],
+        "Gujarat": ["Perennial"], "Karnataka": ["Perennial"], "Kerala": ["Perennial"], "Maharashtra": ["Perennial"],
+        "Odisha": ["Perennial"], "Tamil Nadu": ["Perennial"], "Telangana": ["Perennial"], "Tripura": ["Perennial"],
+        "Uttar Pradesh": ["Perennial"], "West Bengal": ["Perennial"],
+        "Andaman and Nicobar Islands": ["Perennial"], "Lakshadweep": ["Perennial"], "Puducherry": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "citrus", "crop_name": "Citrus (Mandarin / Sweet Orange)", "name_hi": "नींबू वर्गीय फल", "scientific_name": "Citrus reticulata", "category": "fruits", "cycle_type": "perennial",
+      "soil_textures_opt": ["Loam", "Sandy Loam", "Clay Loam"], "soil_textures_tol": ["Silt Loam"],
+      "soil_groups": ["Alluvial", "Black", "Red"], "ph_opt": [6.0, 7.5], "ph_tol": [5.5, 8.2], "ph_crit": [4.8, 8.8],
+      "temp_opt": [18, 30], "temp_tol": [13, 36], "temp_crit": [4, 42], "heat_stress_c": 37, "frost_sensitive": true,
+      "rain_opt_mm": [700, 1400], "rain_tol_mm": [450, 2200], "rain_crit_mm": [280, 3000],
+      "humidity_opt": [55, 78], "humidity_tol": [38, 88], "water_req_mm": 1000, "ky": 0.95, "waterlogging_sens": 0.88,
+      "npk_req": [120, 60, 80], "oc_opt": 0.65, "duration_days": [240, 300], "attainable_yield_t_ha": 16.5, "nat_avg_yield_t_ha": 11.5,
+      "stage_weights": [0.15, 0.25, 0.35, 0.25], "irr_pref": ["drip", "well", "canal"], "confidence": "high",
+      "source_ids": ["fao_33", "nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Assam": ["Perennial"], "Gujarat": ["Perennial"], "Karnataka": ["Perennial"],
+        "Madhya Pradesh": ["Perennial"], "Maharashtra": ["Perennial"], "Meghalaya": ["Perennial"], "Mizoram": ["Perennial"],
+        "Punjab": ["Perennial"], "Rajasthan": ["Perennial"], "Sikkim": ["Perennial"], "Telangana": ["Perennial"],
+        "Arunachal Pradesh": ["Perennial"], "Manipur": ["Perennial"], "Nagaland": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "grapes", "crop_name": "Grapes", "name_hi": "अंगूर", "scientific_name": "Vitis vinifera", "category": "fruits", "cycle_type": "perennial",
+      "soil_textures_opt": ["Sandy Loam", "Loam"], "soil_textures_tol": ["Clay Loam"],
+      "soil_groups": ["Black", "Red", "Alluvial"], "ph_opt": [6.5, 7.5], "ph_tol": [5.8, 8.2], "ph_crit": [5.0, 8.8],
+      "temp_opt": [18, 30], "temp_tol": [13, 36], "temp_crit": [5, 42], "heat_stress_c": 37, "frost_sensitive": true,
+      "rain_opt_mm": [450, 750], "rain_tol_mm": [280, 1050], "rain_crit_mm": [150, 1500],
+      "humidity_opt": [42, 65], "humidity_tol": [28, 78], "water_req_mm": 750, "ky": 0.90, "waterlogging_sens": 0.85,
+      "npk_req": [150, 100, 200], "oc_opt": 0.65, "duration_days": [150, 180], "attainable_yield_t_ha": 30.0, "nat_avg_yield_t_ha": 22.0,
+      "stage_weights": [0.15, 0.25, 0.35, 0.25], "irr_pref": ["drip"], "confidence": "high",
+      "source_ids": ["fao_33", "nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Karnataka": ["Perennial"], "Maharashtra": ["Perennial"],
+        "Mizoram": ["Perennial"], "Punjab": ["Perennial"], "Tamil Nadu": ["Perennial"], "Telangana": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "pomegranate", "crop_name": "Pomegranate", "name_hi": "अनार", "scientific_name": "Punica granatum", "category": "fruits", "cycle_type": "perennial",
+      "soil_textures_opt": ["Sandy Loam", "Loam", "Clay Loam"], "soil_textures_tol": ["Loamy Sand", "Clay"],
+      "soil_groups": ["Black", "Red", "Desert Soil", "Alluvial"], "ph_opt": [6.5, 7.5], "ph_tol": [5.8, 8.3], "ph_crit": [5.0, 8.9],
+      "temp_opt": [24, 34], "temp_tol": [18, 40], "temp_crit": [8, 45], "heat_stress_c": 40, "frost_sensitive": true,
+      "rain_opt_mm": [450, 680], "rain_tol_mm": [250, 950], "rain_crit_mm": [120, 1400],
+      "humidity_opt": [38, 60], "humidity_tol": [22, 76], "water_req_mm": 680, "ky": 0.78, "waterlogging_sens": 0.92,
+      "npk_req": [100, 50, 100], "oc_opt": 0.55, "duration_days": [150, 180], "attainable_yield_t_ha": 17.5, "nat_avg_yield_t_ha": 12.0,
+      "stage_weights": [0.15, 0.20, 0.40, 0.25], "irr_pref": ["drip", "well"], "confidence": "high",
+      "source_ids": ["nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Gujarat": ["Perennial"], "Karnataka": ["Perennial"],
+        "Madhya Pradesh": ["Perennial"], "Maharashtra": ["Perennial"], "Rajasthan": ["Perennial"],
+        "Tamil Nadu": ["Perennial"], "Telangana": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "apple", "crop_name": "Apple", "name_hi": "सेब", "scientific_name": "Malus domestica", "category": "fruits", "cycle_type": "perennial",
+      "soil_textures_opt": ["Loam", "Silt Loam"], "soil_textures_tol": ["Sandy Loam", "Clay Loam"],
+      "soil_groups": ["Alluvial", "Other"], "ph_opt": [6.0, 6.8], "ph_tol": [5.4, 7.6], "ph_crit": [4.8, 8.2],
+      "temp_opt": [13, 21], "temp_tol": [7, 25], "temp_crit": [-2, 30], "heat_stress_c": 27, "frost_sensitive": false,
+      "rain_opt_mm": [900, 1300], "rain_tol_mm": [550, 1800], "rain_crit_mm": [280, 2400],
+      "humidity_opt": [55, 76], "humidity_tol": [38, 88], "water_req_mm": 950, "ky": 1.00, "waterlogging_sens": 0.88,
+      "npk_req": [90, 50, 90], "oc_opt": 0.75, "duration_days": [160, 200], "attainable_yield_t_ha": 14.5, "nat_avg_yield_t_ha": 9.5,
+      "stage_weights": [0.15, 0.25, 0.35, 0.25], "irr_pref": ["drip", "sprinkler", "rainfed"], "confidence": "high",
+      "source_ids": ["nhb_hort_stats", "icar_handbook"],
+      "valid_state_seasons": {
+        "Arunachal Pradesh": ["Perennial"], "Himachal Pradesh": ["Perennial"], "Jammu and Kashmir": ["Perennial"],
+        "Ladakh": ["Perennial"], "Nagaland": ["Perennial"], "Sikkim": ["Perennial"], "Uttarakhand": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "chilli", "crop_name": "Chilli", "name_hi": "मिर्च", "scientific_name": "Capsicum annuum", "category": "spices_condiments", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loam", "Clay Loam"], "soil_textures_tol": ["Clay", "Silt Loam"],
+      "soil_groups": ["Black", "Red", "Alluvial"], "ph_opt": [6.5, 7.5], "ph_tol": [5.8, 8.2], "ph_crit": [5.0, 8.8],
+      "temp_opt": [20, 30], "temp_tol": [16, 36], "temp_crit": [10, 42], "heat_stress_c": 36, "frost_sensitive": true,
+      "rain_opt_mm": [600, 1100], "rain_tol_mm": [380, 1500], "rain_crit_mm": [200, 2100],
+      "humidity_opt": [55, 78], "humidity_tol": [38, 88], "water_req_mm": 750, "ky": 1.00, "waterlogging_sens": 0.85,
+      "npk_req": [120, 60, 60], "oc_opt": 0.65, "duration_days": [135, 165], "attainable_yield_t_ha": 4.2, "nat_avg_yield_t_ha": 2.9,
+      "unit_note": "Dry chilli equivalent tonnes/ha",
+      "stage_weights": [0.15, 0.22, 0.38, 0.25], "irr_pref": ["drip", "well", "canal", "rainfed"], "confidence": "high",
+      "source_ids": ["spices_board", "tnau_agritech", "icar_handbook"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Assam": ["Rabi"], "Gujarat": ["Kharif", "Rabi"],
+        "Karnataka": ["Kharif", "Rabi"], "Madhya Pradesh": ["Kharif"], "Maharashtra": ["Kharif", "Rabi"],
+        "Odisha": ["Rabi"], "Rajasthan": ["Kharif"], "Tamil Nadu": ["Kharif", "Rabi"],
+        "Telangana": ["Kharif", "Rabi"], "Uttar Pradesh": ["Kharif"], "West Bengal": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "turmeric", "crop_name": "Turmeric", "name_hi": "हल्दी", "scientific_name": "Curcuma longa", "category": "spices_condiments", "cycle_type": "annual_long",
+      "soil_textures_opt": ["Loam", "Clay Loam", "Sandy Loam"], "soil_textures_tol": ["Silt Loam"],
+      "soil_groups": ["Red", "Alluvial", "Black"], "ph_opt": [5.5, 6.8], "ph_tol": [4.5, 7.6], "ph_crit": [4.1, 8.4],
+      "temp_opt": [22, 31], "temp_tol": [18, 36], "temp_crit": [12, 41], "heat_stress_c": 37, "frost_sensitive": true,
+      "rain_opt_mm": [1200, 2100], "rain_tol_mm": [800, 2800], "rain_crit_mm": [500, 3600],
+      "humidity_opt": [68, 86], "humidity_tol": [52, 94], "water_req_mm": 1400, "ky": 1.05, "waterlogging_sens": 0.80,
+      "npk_req": [120, 60, 120], "oc_opt": 0.75, "duration_days": [210, 270], "attainable_yield_t_ha": 5.8, "nat_avg_yield_t_ha": 4.0,
+      "unit_note": "Dry rhizome equivalent tonnes/ha",
+      "stage_weights": [0.16, 0.34, 0.30, 0.20], "irr_pref": ["drip", "well", "rainfed"], "confidence": "high",
+      "source_ids": ["spices_board", "tnau_agritech"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif"], "Assam": ["Kharif"], "Gujarat": ["Kharif"], "Karnataka": ["Kharif"],
+        "Kerala": ["Kharif"], "Maharashtra": ["Kharif"], "Meghalaya": ["Kharif"], "Mizoram": ["Kharif"],
+        "Odisha": ["Kharif"], "Tamil Nadu": ["Kharif"], "Telangana": ["Kharif"], "West Bengal": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "ginger", "crop_name": "Ginger", "name_hi": "अदरक", "scientific_name": "Zingiber officinale", "category": "spices_condiments", "cycle_type": "annual_long",
+      "soil_textures_opt": ["Sandy Loam", "Loam", "Clay Loam"], "soil_textures_tol": ["Silt Loam"],
+      "soil_groups": ["Red", "Alluvial", "Other"], "ph_opt": [5.5, 6.5], "ph_tol": [4.8, 7.3], "ph_crit": [4.2, 8.1],
+      "temp_opt": [20, 28], "temp_tol": [16, 33], "temp_crit": [10, 38], "heat_stress_c": 34, "frost_sensitive": true,
+      "rain_opt_mm": [1500, 2800], "rain_tol_mm": [1000, 3500], "rain_crit_mm": [650, 4400],
+      "humidity_opt": [72, 90], "humidity_tol": [58, 96], "water_req_mm": 1500, "ky": 1.10, "waterlogging_sens": 0.88,
+      "npk_req": [75, 50, 50], "oc_opt": 0.80, "duration_days": [210, 250], "attainable_yield_t_ha": 18.0, "nat_avg_yield_t_ha": 13.5,
+      "unit_note": "Fresh rhizome tonnes/ha",
+      "stage_weights": [0.16, 0.34, 0.30, 0.20], "irr_pref": ["rainfed", "drip", "sprinkler"], "confidence": "high",
+      "source_ids": ["spices_board", "tnau_agritech"],
+      "valid_state_seasons": {
+        "Arunachal Pradesh": ["Kharif"], "Assam": ["Kharif"], "Himachal Pradesh": ["Kharif"],
+        "Karnataka": ["Kharif"], "Kerala": ["Kharif"], "Meghalaya": ["Kharif"], "Mizoram": ["Kharif"],
+        "Nagaland": ["Kharif"], "Odisha": ["Kharif"], "Sikkim": ["Kharif"], "Uttarakhand": ["Kharif"],
+        "West Bengal": ["Kharif"]
+      }
+    },
+    {
+      "crop_id": "coriander", "crop_name": "Coriander", "name_hi": "धनिया", "scientific_name": "Coriandrum sativum", "category": "spices_condiments", "cycle_type": "annual",
+      "soil_textures_opt": ["Loam", "Clay Loam", "Silt Loam"], "soil_textures_tol": ["Sandy Loam", "Clay"],
+      "soil_groups": ["Black", "Alluvial", "Red"], "ph_opt": [6.0, 7.8], "ph_tol": [5.5, 8.4], "ph_crit": [4.9, 9.0],
+      "temp_opt": [15, 25], "temp_tol": [11, 29], "temp_crit": [4, 34], "heat_stress_c": 30, "frost_sensitive": true,
+      "rain_opt_mm": [280, 500], "rain_tol_mm": [100, 750], "rain_crit_mm": [40, 1050],
+      "humidity_opt": [42, 65], "humidity_tol": [28, 78], "water_req_mm": 380, "ky": 0.90, "waterlogging_sens": 0.85,
+      "npk_req": [40, 30, 20], "oc_opt": 0.55, "duration_days": [95, 120], "attainable_yield_t_ha": 1.65, "nat_avg_yield_t_ha": 1.20,
+      "unit_note": "Dry seed tonnes/ha",
+      "stage_weights": [0.16, 0.24, 0.38, 0.22], "irr_pref": ["sprinkler", "well", "canal"], "confidence": "medium",
+      "source_ids": ["spices_board", "tnau_agritech"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Rabi"], "Gujarat": ["Rabi"], "Madhya Pradesh": ["Rabi"],
+        "Rajasthan": ["Rabi"], "Tamil Nadu": ["Rabi"], "Telangana": ["Rabi"], "Uttar Pradesh": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "cumin", "crop_name": "Cumin", "name_hi": "जीरा", "scientific_name": "Cuminum cyminum", "category": "spices_condiments", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loam"], "soil_textures_tol": ["Loamy Sand", "Silt Loam"],
+      "soil_groups": ["Alluvial", "Desert Soil"], "ph_opt": [7.0, 8.2], "ph_tol": [6.4, 8.6], "ph_crit": [5.6, 9.1],
+      "temp_opt": [15, 25], "temp_tol": [10, 30], "temp_crit": [3, 35], "heat_stress_c": 30, "frost_sensitive": true,
+      "rain_opt_mm": [180, 350], "rain_tol_mm": [60, 480], "rain_crit_mm": [20, 700],
+      "humidity_opt": [35, 55], "humidity_tol": [22, 68], "water_req_mm": 300, "ky": 0.90, "waterlogging_sens": 0.95,
+      "npk_req": [30, 20, 15], "oc_opt": 0.45, "duration_days": [105, 125], "attainable_yield_t_ha": 0.85, "nat_avg_yield_t_ha": 0.60,
+      "unit_note": "Dry seed tonnes/ha",
+      "stage_weights": [0.16, 0.22, 0.38, 0.24], "irr_pref": ["sprinkler", "drip", "well"], "confidence": "medium",
+      "source_ids": ["spices_board"],
+      "valid_state_seasons": {
+        "Gujarat": ["Rabi"], "Rajasthan": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "black_pepper", "crop_name": "Black pepper", "name_hi": "काली मिर्च", "scientific_name": "Piper nigrum", "category": "spices_condiments", "cycle_type": "perennial",
+      "soil_textures_opt": ["Loam", "Sandy Loam", "Clay Loam"], "soil_textures_tol": ["Silt Loam"],
+      "soil_groups": ["Red", "Other"], "ph_opt": [4.8, 6.0], "ph_tol": [4.4, 6.8], "ph_crit": [4.0, 7.6],
+      "temp_opt": [23, 31], "temp_tol": [18, 35], "temp_crit": [12, 40], "heat_stress_c": 36, "frost_sensitive": true,
+      "rain_opt_mm": [1500, 2800], "rain_tol_mm": [1100, 3600], "rain_crit_mm": [750, 4500],
+      "humidity_opt": [74, 90], "humidity_tol": [60, 96], "water_req_mm": 1800, "ky": 1.15, "waterlogging_sens": 0.85,
+      "npk_req": [50, 50, 150], "oc_opt": 0.85, "duration_days": [210, 250], "attainable_yield_t_ha": 0.85, "nat_avg_yield_t_ha": 0.45,
+      "unit_note": "Dry pepper tonnes/ha",
+      "stage_weights": [0.15, 0.25, 0.38, 0.22], "irr_pref": ["rainfed", "drip", "sprinkler"], "confidence": "medium",
+      "source_ids": ["spices_board", "tnau_agritech"],
+      "valid_state_seasons": {
+        "Andaman and Nicobar Islands": ["Perennial"], "Assam": ["Perennial"], "Goa": ["Perennial"],
+        "Karnataka": ["Perennial"], "Kerala": ["Perennial"], "Meghalaya": ["Perennial"], "Tamil Nadu": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "cardamom", "crop_name": "Small cardamom", "name_hi": "छोटी इलायची", "scientific_name": "Elettaria cardamomum", "category": "spices_condiments", "cycle_type": "perennial",
+      "soil_textures_opt": ["Loam", "Sandy Loam"], "soil_textures_tol": ["Clay Loam"],
+      "soil_groups": ["Red", "Other"], "ph_opt": [5.5, 6.5], "ph_tol": [4.8, 7.0], "ph_crit": [4.2, 7.6],
+      "temp_opt": [16, 26], "temp_tol": [12, 32], "temp_crit": [7, 37], "heat_stress_c": 33, "frost_sensitive": true,
+      "rain_opt_mm": [1800, 3200], "rain_tol_mm": [1250, 4200], "rain_crit_mm": [850, 5000],
+      "humidity_opt": [76, 92], "humidity_tol": [62, 97], "water_req_mm": 2000, "ky": 1.20, "waterlogging_sens": 0.82,
+      "npk_req": [75, 75, 150], "oc_opt": 0.90, "duration_days": [240, 290], "attainable_yield_t_ha": 0.65, "nat_avg_yield_t_ha": 0.42,
+      "unit_note": "Dry capsule tonnes/ha",
+      "stage_weights": [0.15, 0.25, 0.38, 0.22], "irr_pref": ["rainfed", "sprinkler", "drip"], "confidence": "medium",
+      "source_ids": ["spices_board"],
+      "valid_state_seasons": {
+        "Karnataka": ["Perennial"], "Kerala": ["Perennial"], "Tamil Nadu": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "tea", "crop_name": "Tea", "name_hi": "चाय", "scientific_name": "Camellia sinensis", "category": "plantation", "cycle_type": "perennial",
+      "soil_textures_opt": ["Loam", "Sandy Loam"], "soil_textures_tol": ["Silt Loam", "Clay Loam"],
+      "soil_groups": ["Red", "Alluvial", "Other"], "ph_opt": [4.5, 5.5], "ph_tol": [4.2, 6.0], "ph_crit": [3.8, 6.8],
+      "temp_opt": [16, 28], "temp_tol": [12, 32], "temp_crit": [5, 37], "heat_stress_c": 33, "frost_sensitive": true,
+      "rain_opt_mm": [1800, 3200], "rain_tol_mm": [1250, 4000], "rain_crit_mm": [850, 4800],
+      "humidity_opt": [74, 90], "humidity_tol": [60, 96], "water_req_mm": 1900, "ky": 1.15, "waterlogging_sens": 0.85,
+      "npk_req": [140, 45, 110], "oc_opt": 0.90, "duration_days": [270, 330], "attainable_yield_t_ha": 2.9, "nat_avg_yield_t_ha": 2.2,
+      "unit_note": "Made tea tonnes/ha/year",
+      "stage_weights": [0.20, 0.35, 0.25, 0.20], "irr_pref": ["rainfed", "sprinkler"], "confidence": "high",
+      "source_ids": ["tea_board"],
+      "valid_state_seasons": {
+        "Arunachal Pradesh": ["Perennial"], "Assam": ["Perennial"], "Himachal Pradesh": ["Perennial"],
+        "Karnataka": ["Perennial"], "Kerala": ["Perennial"], "Sikkim": ["Perennial"],
+        "Tamil Nadu": ["Perennial"], "Tripura": ["Perennial"], "West Bengal": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "coffee", "crop_name": "Coffee", "name_hi": "कॉफ़ी", "scientific_name": "Coffea spp. (Arabica/Robusta)", "category": "plantation", "cycle_type": "perennial",
+      "soil_textures_opt": ["Loam", "Clay Loam"], "soil_textures_tol": ["Sandy Loam"],
+      "soil_groups": ["Red", "Other"], "ph_opt": [6.0, 6.5], "ph_tol": [5.2, 7.0], "ph_crit": [4.5, 7.8],
+      "temp_opt": [17, 27], "temp_tol": [13, 32], "temp_crit": [8, 37], "heat_stress_c": 33, "frost_sensitive": true,
+      "rain_opt_mm": [1400, 2400], "rain_tol_mm": [950, 3200], "rain_crit_mm": [650, 4000],
+      "humidity_opt": [68, 86], "humidity_tol": [54, 94], "water_req_mm": 1550, "ky": 1.10, "waterlogging_sens": 0.85,
+      "npk_req": [100, 70, 100], "oc_opt": 0.85, "duration_days": [240, 300], "attainable_yield_t_ha": 1.35, "nat_avg_yield_t_ha": 0.90,
+      "unit_note": "Clean coffee tonnes/ha/year",
+      "stage_weights": [0.15, 0.25, 0.38, 0.22], "irr_pref": ["rainfed", "sprinkler", "drip"], "confidence": "high",
+      "source_ids": ["coffee_board"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Karnataka": ["Perennial"], "Kerala": ["Perennial"],
+        "Odisha": ["Perennial"], "Tamil Nadu": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "coconut", "crop_name": "Coconut", "name_hi": "नारियल", "scientific_name": "Cocos nucifera", "category": "plantation", "cycle_type": "perennial",
+      "soil_textures_opt": ["Sandy Loam", "Loam", "Loamy Sand"], "soil_textures_tol": ["Sandy", "Clay Loam"],
+      "soil_groups": ["Alluvial", "Red", "Other"], "ph_opt": [5.5, 7.5], "ph_tol": [5.0, 8.2], "ph_crit": [4.3, 8.8],
+      "temp_opt": [24, 31], "temp_tol": [20, 35], "temp_crit": [14, 41], "heat_stress_c": 37, "frost_sensitive": true,
+      "rain_opt_mm": [1300, 2600], "rain_tol_mm": [850, 3400], "rain_crit_mm": [500, 4200],
+      "humidity_opt": [70, 88], "humidity_tol": [55, 95], "water_req_mm": 1600, "ky": 1.00, "waterlogging_sens": 0.55,
+      "npk_req": [90, 50, 180], "oc_opt": 0.70, "duration_days": [330, 365], "attainable_yield_t_ha": 15.0, "nat_avg_yield_t_ha": 11.5,
+      "unit_note": "Dehusked-nut equivalent tonnes/ha/year (~10,500 nuts/ha × 1.1 kg)",
+      "stage_weights": [0.20, 0.25, 0.30, 0.25], "irr_pref": ["rainfed", "drip", "well"], "confidence": "high",
+      "source_ids": ["coconut_board", "tnau_agritech"],
+      "valid_state_seasons": {
+        "Andaman and Nicobar Islands": ["Perennial"], "Andhra Pradesh": ["Perennial"], "Assam": ["Perennial"],
+        "Dadra and Nagar Haveli and Daman and Diu": ["Perennial"], "Goa": ["Perennial"], "Karnataka": ["Perennial"],
+        "Kerala": ["Perennial"], "Lakshadweep": ["Perennial"], "Maharashtra": ["Perennial"],
+        "Odisha": ["Perennial"], "Puducherry": ["Perennial"], "Tamil Nadu": ["Perennial"], "West Bengal": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "rubber", "crop_name": "Natural rubber", "name_hi": "रबर", "scientific_name": "Hevea brasiliensis", "category": "plantation", "cycle_type": "perennial",
+      "soil_textures_opt": ["Loam", "Clay Loam"], "soil_textures_tol": ["Sandy Loam"],
+      "soil_groups": ["Red", "Other"], "ph_opt": [4.8, 5.8], "ph_tol": [4.4, 6.4], "ph_crit": [3.9, 7.2],
+      "temp_opt": [25, 32], "temp_tol": [20, 36], "temp_crit": [14, 41], "heat_stress_c": 37, "frost_sensitive": true,
+      "rain_opt_mm": [2000, 3000], "rain_tol_mm": [1500, 3800], "rain_crit_mm": [1000, 4600],
+      "humidity_opt": [75, 90], "humidity_tol": [62, 96], "water_req_mm": 2100, "ky": 1.05, "waterlogging_sens": 0.72,
+      "npk_req": [60, 40, 60], "oc_opt": 0.85, "duration_days": [270, 330], "attainable_yield_t_ha": 2.3, "nat_avg_yield_t_ha": 1.75,
+      "unit_note": "Dry rubber tonnes/ha/year (mature tapped stand)",
+      "stage_weights": [0.20, 0.30, 0.25, 0.25], "irr_pref": ["rainfed"], "confidence": "high",
+      "source_ids": ["rubber_board", "tnau_agritech"],
+      "valid_state_seasons": {
+        "Assam": ["Perennial"], "Karnataka": ["Perennial"], "Kerala": ["Perennial"],
+        "Meghalaya": ["Perennial"], "Tamil Nadu": ["Perennial"], "Tripura": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "arecanut", "crop_name": "Arecanut", "name_hi": "सुपारी", "scientific_name": "Areca catechu", "category": "plantation", "cycle_type": "perennial",
+      "soil_textures_opt": ["Loam", "Clay Loam", "Sandy Loam"], "soil_textures_tol": ["Silt Loam"],
+      "soil_groups": ["Red", "Alluvial", "Other"], "ph_opt": [5.0, 6.5], "ph_tol": [4.5, 7.2], "ph_crit": [4.0, 8.0],
+      "temp_opt": [18, 32], "temp_tol": [14, 36], "temp_crit": [8, 41], "heat_stress_c": 37, "frost_sensitive": true,
+      "rain_opt_mm": [1500, 3200], "rain_tol_mm": [850, 4200], "rain_crit_mm": [550, 5000],
+      "humidity_opt": [72, 88], "humidity_tol": [56, 95], "water_req_mm": 1800, "ky": 1.05, "waterlogging_sens": 0.78,
+      "npk_req": [100, 40, 140], "oc_opt": 0.80, "duration_days": [300, 360], "attainable_yield_t_ha": 2.3, "nat_avg_yield_t_ha": 1.6,
+      "unit_note": "Dry chali/nut tonnes/ha/year",
+      "stage_weights": [0.18, 0.25, 0.32, 0.25], "irr_pref": ["drip", "sprinkler", "rainfed"], "confidence": "medium",
+      "source_ids": ["tnau_agritech"],
+      "valid_state_seasons": {
+        "Andaman and Nicobar Islands": ["Perennial"], "Assam": ["Perennial"], "Goa": ["Perennial"],
+        "Karnataka": ["Perennial"], "Kerala": ["Perennial"], "Meghalaya": ["Perennial"], "Tamil Nadu": ["Perennial"],
+        "Tripura": ["Perennial"], "West Bengal": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "cashew", "crop_name": "Cashew", "name_hi": "काजू", "scientific_name": "Anacardium occidentale", "category": "plantation", "cycle_type": "perennial",
+      "soil_textures_opt": ["Sandy Loam", "Loamy Sand"], "soil_textures_tol": ["Loam", "Sandy"],
+      "soil_groups": ["Red", "Other"], "ph_opt": [5.5, 6.5], "ph_tol": [4.8, 7.5], "ph_crit": [4.2, 8.2],
+      "temp_opt": [22, 30], "temp_tol": [18, 36], "temp_crit": [12, 42], "heat_stress_c": 38, "frost_sensitive": true,
+      "rain_opt_mm": [1000, 2000], "rain_tol_mm": [650, 2900], "rain_crit_mm": [400, 3800],
+      "humidity_opt": [60, 82], "humidity_tol": [45, 92], "water_req_mm": 1150, "ky": 0.78, "waterlogging_sens": 0.90,
+      "npk_req": [75, 25, 50], "oc_opt": 0.55, "duration_days": [240, 300], "attainable_yield_t_ha": 1.65, "nat_avg_yield_t_ha": 1.05,
+      "unit_note": "Raw cashew nut tonnes/ha/year",
+      "stage_weights": [0.15, 0.22, 0.40, 0.23], "irr_pref": ["rainfed", "drip"], "confidence": "medium",
+      "source_ids": ["tnau_agritech"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Goa": ["Perennial"], "Karnataka": ["Perennial"],
+        "Kerala": ["Perennial"], "Maharashtra": ["Perennial"], "Odisha": ["Perennial"],
+        "Tamil Nadu": ["Perennial"], "West Bengal": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "marigold", "crop_name": "Marigold", "name_hi": "गेंदा", "scientific_name": "Tagetes erecta", "category": "flowers_horticulture", "cycle_type": "annual",
+      "soil_textures_opt": ["Sandy Loam", "Loam"], "soil_textures_tol": ["Silt Loam", "Clay Loam"],
+      "soil_groups": ["Alluvial", "Red", "Black"], "ph_opt": [6.5, 7.5], "ph_tol": [5.8, 8.2], "ph_crit": [5.0, 8.8],
+      "temp_opt": [17, 28], "temp_tol": [13, 33], "temp_crit": [7, 38], "heat_stress_c": 35, "frost_sensitive": true,
+      "rain_opt_mm": [450, 750], "rain_tol_mm": [220, 1050], "rain_crit_mm": [100, 1500],
+      "humidity_opt": [50, 72], "humidity_tol": [35, 84], "water_req_mm": 520, "ky": 0.95, "waterlogging_sens": 0.85,
+      "npk_req": [90, 60, 60], "oc_opt": 0.65, "duration_days": [125, 150], "attainable_yield_t_ha": 20.0, "nat_avg_yield_t_ha": 14.5,
+      "unit_note": "Fresh loose flowers tonnes/ha (open-pollinated/hybrid blend)",
+      "stage_weights": [0.15, 0.25, 0.35, 0.25], "irr_pref": ["drip", "well", "canal"], "confidence": "medium",
+      "source_ids": ["icar_iihr_floriculture"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Kharif", "Rabi"], "Chandigarh": ["Rabi"], "Delhi": ["Rabi"],
+        "Gujarat": ["Rabi"], "Haryana": ["Rabi"], "Karnataka": ["Kharif", "Rabi"],
+        "Madhya Pradesh": ["Rabi"], "Maharashtra": ["Kharif", "Rabi"], "Punjab": ["Rabi"],
+        "Rajasthan": ["Rabi"], "Tamil Nadu": ["Kharif", "Rabi"], "Telangana": ["Rabi"],
+        "Uttar Pradesh": ["Rabi"], "West Bengal": ["Rabi"]
+      }
+    },
+    {
+      "crop_id": "rose", "crop_name": "Rose (Open-field)", "name_hi": "गुलाब", "scientific_name": "Rosa spp.", "category": "flowers_horticulture", "cycle_type": "perennial",
+      "soil_textures_opt": ["Sandy Loam", "Loam"], "soil_textures_tol": ["Clay Loam"],
+      "soil_groups": ["Red", "Alluvial", "Black"], "ph_opt": [6.0, 7.0], "ph_tol": [5.5, 7.8], "ph_crit": [4.9, 8.5],
+      "temp_opt": [16, 27], "temp_tol": [12, 32], "temp_crit": [5, 37], "heat_stress_c": 34, "frost_sensitive": true,
+      "rain_opt_mm": [550, 950], "rain_tol_mm": [320, 1400], "rain_crit_mm": [160, 2000],
+      "humidity_opt": [50, 72], "humidity_tol": [36, 85], "water_req_mm": 780, "ky": 1.05, "waterlogging_sens": 0.88,
+      "npk_req": [120, 80, 100], "oc_opt": 0.70, "duration_days": [240, 300], "attainable_yield_t_ha": 10.5, "nat_avg_yield_t_ha": 8.0,
+      "unit_note": "Loose flowers tonnes/ha/year (open-field)",
+      "stage_weights": [0.15, 0.25, 0.35, 0.25], "irr_pref": ["drip", "well"], "confidence": "medium",
+      "source_ids": ["icar_iihr_floriculture", "tnau_agritech"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Gujarat": ["Perennial"], "Karnataka": ["Perennial"],
+        "Maharashtra": ["Perennial"], "Punjab": ["Perennial"], "Rajasthan": ["Perennial"],
+        "Tamil Nadu": ["Perennial"], "Uttar Pradesh": ["Perennial"], "West Bengal": ["Perennial"]
+      }
+    },
+    {
+      "crop_id": "jasmine", "crop_name": "Jasmine", "name_hi": "चमेली", "scientific_name": "Jasminum spp.", "category": "flowers_horticulture", "cycle_type": "perennial",
+      "soil_textures_opt": ["Sandy Loam", "Loam"], "soil_textures_tol": ["Clay Loam"],
+      "soil_groups": ["Red", "Alluvial", "Black"], "ph_opt": [6.5, 7.5], "ph_tol": [5.8, 8.2], "ph_crit": [5.0, 8.8],
+      "temp_opt": [22, 32], "temp_tol": [17, 36], "temp_crit": [10, 42], "heat_stress_c": 37, "frost_sensitive": true,
+      "rain_opt_mm": [700, 1300], "rain_tol_mm": [450, 2000], "rain_crit_mm": [250, 2800],
+      "humidity_opt": [60, 82], "humidity_tol": [42, 92], "water_req_mm": 980, "ky": 1.05, "waterlogging_sens": 0.85,
+      "npk_req": [90, 90, 120], "oc_opt": 0.70, "duration_days": [240, 280], "attainable_yield_t_ha": 8.8, "nat_avg_yield_t_ha": 6.5,
+      "unit_note": "Fresh flowers tonnes/ha/year",
+      "stage_weights": [0.15, 0.25, 0.35, 0.25], "irr_pref": ["drip", "well"], "confidence": "medium",
+      "source_ids": ["icar_iihr_floriculture"],
+      "valid_state_seasons": {
+        "Andhra Pradesh": ["Perennial"], "Karnataka": ["Perennial"], "Kerala": ["Perennial"],
+        "Maharashtra": ["Perennial"], "Tamil Nadu": ["Perennial"], "Telangana": ["Perennial"], "West Bengal": ["Perennial"]
+      }
+    }
+  ]
+}

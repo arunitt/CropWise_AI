@@ -1,0 +1,437 @@
+:root {
+  font-family: "Aptos", "Nirmala UI", "Segoe UI", sans-serif;
+  color: #1d2b20;
+  background: #f5f7f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --green: #1f583a;
+  --green-dark: #153f2b;
+  --green-soft: #eaf2e9;
+  --ink: #1d2b20;
+  --muted: #758078;
+  --line: #e7ebe4;
+  --panel: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+.app-shell { min-height: 100vh; }
+
+.topbar {
+  height: 76px;
+  padding: 0 clamp(20px, 5vw, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, .84);
+  border-bottom: 1px solid #e9ede6;
+}
+
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--green-dark); font: 700 18px Manrope, sans-serif; letter-spacing: -.5px; }
+.brand strong { color: #8d9d8e; font-size: 12px; letter-spacing: 1px; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px 11px 11px 4px; color: #fff; background: var(--green); font: 800 14px Manrope, sans-serif; letter-spacing: -1px; }
+.topbar-right { display: flex; align-items: center; gap: 26px; }
+.region-label { color: #647168; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.region-dot, .live-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #78a86d; }
+.language-switch { color: #abb3ad; display: flex; gap: 7px; align-items: center; font-size: 12px; }
+.language-switch button { padding: 4px 2px; border: 0; background: transparent; color: #88938a; font-size: 12px; }
+.language-switch button[aria-pressed="true"] { color: var(--green-dark); font-weight: 700; }
+
+.main-content { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 50px 0 32px; }
+.intro-row { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 30px; }
+.eyebrow { margin: 0 0 13px; display: flex; align-items: center; gap: 9px; color: #71836f; font-size: 10px; font-weight: 700; letter-spacing: 1.45px; text-transform: uppercase; }
+.eyebrow-line { width: 18px; height: 1px; background: #81a278; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 8px; color: var(--ink); font: 700 clamp(30px, 4vw, 38px) Manrope, "Noto Sans Devanagari", sans-serif; letter-spacing: -1.7px; }
+.intro-copy { margin-bottom: 0; color: #758078; font-size: 14px; }
+.weather-note { display: flex; max-width: 245px; align-items: center; gap: 11px; color: #7a857b; font-size: 11px; line-height: 1.5; }
+.sun-icon { display: grid; flex: 0 0 35px; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: #f2eddd; color: #bd9d57; font-size: 25px; }
+
+.data-panel { border: 1px solid #e9ede7; border-radius: 16px; background: var(--panel); box-shadow: 0 12px 40px rgba(33, 56, 38, .035); }
+.panel-heading { min-height: 63px; padding: 0 25px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf0ea; }
+.tabs { display: flex; align-self: stretch; gap: 23px; }
+.tab { position: relative; padding: 2px 0 0; border: 0; background: transparent; color: #929c93; font-size: 13px; font-weight: 600; }
+.tab.active { color: var(--green-dark); }
+.tab.active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: #4d8255; content: ""; }
+.source-label { display: flex; align-items: center; gap: 8px; color: #88938b; font-size: 10px; }
+.filter-form { padding: 22px 25px 19px; display: flex; align-items: end; gap: 13px; }
+.field { min-width: 170px; display: flex; flex: 1; flex-direction: column; gap: 8px; color: #657166; font-size: 11px; font-weight: 600; }
+.crop-field { flex: 1.25; }
+.field input { width: 100%; height: 43px; padding: 0 13px; outline: none; border: 1px solid #e3e9e1; border-radius: 8px; background: #fcfdfa; color: #26372b; font-size: 12px; font-weight: 400; transition: border-color .18s, box-shadow .18s; }
+.field input::placeholder { color: #aab2ab; }
+.field input:focus { border-color: #8cac8a; box-shadow: 0 0 0 3px rgba(85, 132, 84, .1); }
+.suggestion-field { min-width: 0; align-self: start; }
+.suggestion-input-wrap { position: relative; }
+.suggestion-input-wrap input { padding-right: 38px; }
+.suggestion-toggle { position: absolute; top: 1px; right: 1px; bottom: 1px; width: 34px; border: 0; border-radius: 7px; background: transparent; color: #718075; font-size: 15px; }
+.suggestion-toggle:hover, .suggestion-toggle:focus-visible { background: var(--green-soft); color: var(--green-dark); }
+.suggestion-list { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; max-height: 220px; overflow-y: auto; margin: 0; padding: 4px; list-style: none; border: 1px solid #dce5d9; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgba(33, 56, 38, .12); }
+.suggestion-list li { padding: 9px; border-radius: 5px; color: #354239; font-size: 12px; font-weight: 400; cursor: pointer; }
+.suggestion-list li:hover, .suggestion-list li.selected { background: var(--green-soft); color: var(--green-dark); }
+.suggestion-feedback { color: #718075; font-size: 10px; font-weight: 400; }
+.filter-form .search-button { align-self: start; margin-top: 21px; }
+.search-button { height: 43px; min-width: 143px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 0; border-radius: 8px; background: var(--green); color: #fff; font-size: 12px; font-weight: 600; transition: background .15s; }
+.search-button:hover:not(:disabled) { background: #194a32; }
+.search-button:disabled { cursor: progress; opacity: .68; }
+.button-arrow { color: #c9dfbf; font-size: 17px; }
+.data-note { min-height: 43px; margin: 0 25px; padding: 9px 12px; display: flex; align-items: center; gap: 10px; border: 1px solid #eef1e9; border-radius: 8px; background: #f8faf5; }
+.info-icon { width: 15px; height: 15px; flex: 0 0 15px; display: grid; place-items: center; border: 1px solid #8fa58a; border-radius: 50%; color: #6f8d69; font: 600 10px Georgia, serif; }
+.data-note p { margin: 0; flex: 1; color: #7d887d; font-size: 10px; line-height: 1.5; }
+.unit-note { white-space: nowrap; color: #617b5e; font-size: 10px; font-weight: 600; }
+.table-heading { padding: 26px 25px 15px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.table-heading h2 { margin: 0 0 5px; font: 700 15px Manrope, "Noto Sans Devanagari", sans-serif; letter-spacing: -.2px; }
+.table-heading p { margin: 0; color: #929b93; font-size: 10px; }
+.table-heading .retrieved-at { padding-bottom: 2px; text-align: right; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+thead { background: #fafbf8; }
+th { padding: 12px 14px; color: #929b93; font-size: 9px; font-weight: 700; letter-spacing: .55px; text-transform: uppercase; white-space: nowrap; }
+th:first-child, td:first-child { padding-left: 25px; }
+th:last-child, td:last-child { padding-right: 25px; }
+tbody tr { border-top: 1px solid #eff1ed; }
+td { padding: 14px; color: #47544a; font-size: 11px; }
+.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+.modal-heading-cell { color: #668862; }
+.date-text { white-space: nowrap; color: #66746a; font-variant-numeric: tabular-nums; }
+.market-name, .market-district { display: block; }
+.market-name { color: #354239; font-weight: 600; }
+.market-district { margin-top: 3px; color: #9aa39a; font-size: 9px; }
+.crop-name { color: #627164; }
+.price-muted { color: #78837a; }
+.modal-price { color: #315f3b; font-weight: 700; }
+.state-panel { min-height: 160px; padding: 32px; display: flex; align-items: center; justify-content: center; gap: 11px; color: #758078; font-size: 12px; }
+.state-error { justify-content: start; margin: 0 25px 20px; padding: 18px; border: 1px solid #f1e4d9; border-radius: 9px; background: #fffaf5; }
+.state-error h3, .empty-state h3 { margin-bottom: 5px; color: #39473d; font-size: 13px; }
+.state-error p, .empty-state p { margin: 0; color: #858e86; font-size: 11px; }
+.state-symbol { width: 25px; height: 25px; flex: 0 0 25px; display: grid; place-items: center; border-radius: 50%; background: #faeadc; color: #aa6745; font-weight: 700; }
+.retry-button { margin-left: auto; padding: 8px 12px; border: 1px solid #d5e0d3; border-radius: 7px; background: #fff; color: #476f49; font-size: 10px; font-weight: 600; }
+.empty-state { flex-direction: column; gap: 7px; text-align: center; }
+.empty-icon { margin-bottom: 3px; color: #a5b7a0; font-size: 30px; }
+.spinner { width: 16px; height: 16px; border: 2px solid #e4ebe1; border-top-color: #55805b; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.page-footer { padding: 17px 3px; display: flex; justify-content: space-between; gap: 12px; color: #9aa39a; font-size: 9px; }
+
+.yield-panel { margin-top: 24px; padding: 24px; }
+.yield-header { margin-bottom: 20px; }
+.yield-eyebrow { margin: 0 0 8px; color: #71836f; font-size: 10px; font-weight: 700; letter-spacing: 1.3px; }
+.yield-header h2 { margin: 0 0 6px; color: var(--ink); font: 700 18px Manrope, "Noto Sans Devanagari", sans-serif; }
+.yield-header > p:last-child { margin: 0; color: #758078; font-size: 11px; line-height: 1.5; }
+.yield-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.yield-form label { display: flex; flex-direction: column; gap: 7px; color: #657166; font-size: 10px; font-weight: 600; }
+.yield-form select, .yield-form input { width: 100%; height: 40px; padding: 0 11px; border: 1px solid #e3e9e1; border-radius: 7px; background: #fcfdfa; color: #26372b; font-size: 11px; }
+.yield-form select:focus, .yield-form input:focus { outline: 2px solid rgba(85, 132, 84, .18); border-color: #8cac8a; }
+.yield-metrics { margin-top: 17px; padding: 13px; display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 10px; border: 1px solid #eef1e9; border-radius: 8px; background: #f8faf5; }
+.yield-metrics div, .yield-result-top div { display: flex; flex-direction: column; gap: 5px; }
+.yield-metrics span, .yield-result-top span { color: #829084; font-size: 9px; }
+.yield-metrics strong { color: #385940; font-size: 11px; font-variant-numeric: tabular-nums; }
+.yield-result { margin-top: 17px; padding: 16px; border: 1px solid #e7eee4; border-radius: 9px; background: #fff; }
+.yield-result-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.yield-result-top strong { color: #315f3b; font-size: 14px; font-variant-numeric: tabular-nums; }
+.yield-result-top small { color: #819083; font-size: 9px; font-weight: 400; }
+.yield-result h3 { margin: 18px 0 8px; color: #506653; font-size: 10px; font-weight: 700; }
+.yield-weather-context { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.yield-weather-context div { padding: 9px; border-radius: 6px; background: #f8faf5; }
+.yield-weather-context dt { color: #839084; font-size: 9px; }
+.yield-weather-context dd { margin: 5px 0 0; color: #405645; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.yield-caveat, .yield-empty, .yield-state { margin: 14px 0 0; color: #78837a; font-size: 10px; line-height: 1.6; }
+.yield-caveat { padding: 10px 12px; border: 1px solid #eee9d9; border-radius: 7px; background: #fcfaf2; }
+.yield-error { color: #9a513b; }
+
+.farmer-panel { margin-top: 24px; padding: 24px; }
+.farmer-heading h2 { margin: 0 0 6px; color: var(--ink); font: 700 18px Manrope, "Noto Sans Devanagari", sans-serif; }
+.farmer-heading p { margin: 5px 0 12px; color: #758078; font-size: 11px; line-height: 1.5; }
+.farmer-heading .farmer-eyebrow { margin-bottom: 7px; color: #71836f; font-size: 10px; font-weight: 700; letter-spacing: 1.3px; }
+.farmer-journeys { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 19px; }
+.farmer-journey, .farmer-secondary, .farmer-submit { min-height: 38px; padding: 0 14px; border: 1px solid #d5e0d3; border-radius: 8px; background: #fff; color: #426348; cursor: pointer; font: inherit; font-size: 12px; }
+.farmer-journey.active, .farmer-submit { border-color: #315f3b; background: #315f3b; color: white; }
+.farmer-form { display: grid; gap: 15px; }
+.farmer-form fieldset { min-width: 0; margin: 0; padding: 14px; border: 1px solid #e5ebe3; border-radius: 10px; }
+.farmer-form legend { padding: 0 5px; color: #315f3b; font-size: 13px; font-weight: 650; }
+.farmer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 12px; }
+.farmer-field { display: grid; min-width: 0; gap: 6px; color: #657166; font-size: 11px; font-weight: 600; }
+.farmer-field input, .farmer-field select { width: 100%; min-width: 0; height: 40px; padding: 0 11px; border: 1px solid #e3e9e1; border-radius: 7px; background: #fcfdfa; color: #26372b; font: inherit; font-size: 12px; }
+.farmer-field input:focus, .farmer-field select:focus { outline: 2px solid rgba(85, 132, 84, .18); border-color: #8cac8a; }
+.farmer-form h3 { margin: 13px 0 0; color: #435847; font-size: 12px; }
+.farmer-note { margin: 9px 0; color: #667568; font-size: 11px; line-height: 1.5; }
+.farmer-place-select { max-width: 540px; margin-top: 10px; }
+.farmer-error { margin: 0; color: #a33f38; font-size: 12px; }
+.farmer-submit { justify-self: start; }
+.farmer-review { padding: 15px; border: 1px solid #dce9d9; border-radius: 10px; background: #f8fbf6; }
+.farmer-review h3 { margin: 0; color: #315f3b; font-size: 14px; }
+.farmer-review p { color: #58695b; font-size: 12px; line-height: 1.5; }
+.farmer-review dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.farmer-review dl div { min-width: 0; padding: 9px; border: 1px solid #e5ebe3; border-radius: 7px; background: white; }
+.farmer-review dt { color: #68756a; font-size: 10px; }
+.farmer-review dd { overflow-wrap: anywhere; margin: 4px 0 0; color: #304034; font-size: 12px; }
+.farmer-assessment { margin-top: 18px; padding: 15px; border: 1px solid #dce9d9; border-radius: 10px; background: #f8fbf6; }
+.farmer-assessment > h3 { margin: 0; color: #315f3b; font-size: 15px; }
+.farmer-assessment > h4, .soil-findings > h4 { margin: 16px 0 9px; color: #435847; font-size: 12px; }
+.farmer-assessment-list { display: grid; gap: 10px; }
+.farmer-assessment-card, .soil-finding { min-width: 0; padding: 12px; border: 1px solid #e5ebe3; border-radius: 8px; background: #fff; }
+.farmer-assessment-card header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.farmer-assessment-card h5 { margin: 0; color: #304034; font-size: 13px; }
+.assessment-status { flex: 0 0 auto; padding: 4px 7px; border-radius: 99px; background: #f2f3ed; color: #617064; font-size: 9px; font-weight: 700; }
+.assessment-status.conditional { background: #fff3d9; color: #81632c; }
+.assessment-status.suitable { background: #e7f3e5; color: #315f3b; }
+.assessment-status.not_suitable { background: #faeae5; color: #985344; }
+.farmer-assessment-card > p, .farmer-assessment-card li, .soil-finding p { color: #68756a; font-size: 10px; line-height: 1.5; }
+.farmer-assessment-card > div { margin-top: 9px; color: #506653; font-size: 10px; }
+.farmer-assessment-card ul { margin: 4px 0 0; padding-left: 17px; }
+.assessment-evidence { padding-top: 8px; border-top: 1px solid #edf0eb; }
+.assessment-evidence p { margin: 4px 0; color: #68756a; font-size: 10px; }
+.farmer-assessment a, .soil-finding a { display: inline-block; margin-top: 5px; color: #426348; font-size: 10px; overflow-wrap: anywhere; }
+.soil-findings { margin-bottom: 14px; }
+.soil-finding { margin-bottom: 7px; }
+.soil-finding p { margin: 5px 0; }
+.soil-finding small { display: block; color: #78837a; font-size: 9px; }
+.farmer-submit:disabled { cursor: progress; opacity: .7; }
+.farmer-assessment-error { margin-top: 12px; }
+
+/* Farmer assessment results dashboard */
+.assessment-dashboard { padding: clamp(18px, 3vw, 30px); border-color: #dce8d9; border-radius: 18px; background: linear-gradient(145deg, #fbfcf8, #f3f7f0); box-shadow: 0 12px 34px rgba(37, 69, 43, .06); }
+.assessment-dashboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 19px; border-bottom: 1px solid #e4ebe1; }
+.assessment-dashboard-heading h3 { margin: 5px 0 4px; color: #214b32; font-size: clamp(20px, 2vw, 27px); letter-spacing: -.025em; }
+.assessment-dashboard-heading p { max-width: 670px; margin: 0; color: #657568; font-size: 12px; line-height: 1.55; }
+.assessment-kicker { color: #758c74; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
+.assessment-edit { flex: 0 0 auto; min-height: 38px; border-radius: 9px; font-size: 11px; }
+.assessment-honesty-note { margin: 14px 0; padding: 10px 12px; border: 1px solid #e2e9d9; border-radius: 9px; background: #f3f7eb; color: #65744f; font-size: 11px; line-height: 1.5; }
+.assessment-overview { margin: 15px 0 22px; }
+.assessment-overview h4, .assessment-section-title h4 { margin: 0; color: #365840; font-size: 14px; }
+.assessment-overview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.overview-stat { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 11px 13px; border: 1px solid #e4eae1; border-radius: 12px; background: white; }
+.overview-stat span { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 10px; background: #eff5ec; color: #356346; font-size: 17px; font-weight: 750; }
+.overview-stat strong { color: #56665a; font-size: 10px; line-height: 1.35; }
+.overview-stat.conditional span { background: #fff4df; color: #94702c; }
+.overview-stat.insufficient span { background: #eef1e9; color: #69765e; }
+.overview-stat.not-suitable span { background: #f9ece8; color: #9b6255; }
+.assessment-section { margin-top: 22px; }
+.assessment-section-title { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+.assessment-section-title > span { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 8px; background: #e9f2e6; color: #398452; font-size: 13px; }
+.soil-findings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 9px; }
+.soil-finding { margin: 0; padding: 13px; border-color: #e2e9df; border-radius: 11px; box-shadow: 0 3px 10px rgba(35, 67, 44, .035); }
+.soil-finding > strong { display: block; color: #778477; font-size: 10px; }
+.soil-finding .soil-reading { display: block; margin-top: 4px; color: #2b5338; font-size: 17px; font-weight: 750; }
+.soil-finding p { margin: 7px 0; font-size: 11px; }
+.soil-finding small { font-size: 9px; }
+.soil-finding a, .farmer-assessment a { font-size: 10px; }
+.farmer-assessment-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr)); gap: 13px; }
+.result-crop-card { padding: 16px; border-color: #e0e9dd; border-radius: 14px; box-shadow: 0 5px 17px rgba(35, 67, 44, .045); }
+.result-crop-card.suitable { border-top: 3px solid #4c9b68; }
+.result-crop-card.conditional { border-top: 3px solid #d4ad53; }
+.result-crop-card.insufficient_information { border-top: 3px solid #a2ad91; }
+.result-crop-card.not_suitable { border-top: 3px solid #c78372; }
+.result-crop-heading { align-items: center; }
+.result-crop-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.crop-result-icon { display: grid; flex: 0 0 37px; width: 37px; height: 37px; place-items: center; border-radius: 11px; background: #e9f4e9; color: #328455; font-size: 20px; }
+.result-crop-name h5 { font-size: 15px; }
+.result-crop-name small { display: block; margin-top: 3px; color: #859185; font-size: 9px; }
+.assessment-status { padding: 6px 9px; font-size: 9px; }
+.assessment-status.insufficient_information { background: #eef1e9; color: #657157; }
+.result-summary { margin: 12px 0 15px; color: #586b5b; font-size: 11px; line-height: 1.55; }
+.result-details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.result-detail-panel { min-width: 0; padding: 12px; border: 1px solid #e8ede5; border-radius: 11px; background: #fbfcfa; }
+.result-detail-panel h6, .result-model-panel h6 { margin: 0 0 8px; color: #708070; font-size: 9px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+.result-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; }
+.result-dates dt { color: #829083; font-size: 9px; }
+.result-dates dd { overflow-wrap: anywhere; margin: 4px 0 0; color: #365840; font-size: 11px; font-weight: 650; }
+.result-detail-panel > small { display: block; margin-top: 8px; color: #879187; font-size: 9px; }
+.weather-coverage-value { overflow-wrap: anywhere; margin: 0; color: #3a6046; font-size: 10px; font-weight: 650; }
+.rainfall-indicator { display: grid; grid-template-columns: 23px 1fr; column-gap: 5px; align-items: center; margin-top: 9px; color: #497857; }
+.rainfall-indicator > span { grid-row: span 2; font-size: 15px; }
+.rainfall-indicator strong { font-size: 12px; }
+.rainfall-indicator small { color: #849083; font-size: 8px; }
+.experimental-weather-note { margin: 9px 0 0; padding: 8px; border: 1px solid #e9dcae; border-radius: 8px; background: #fff9e9; color: #77683e; font-size: 9px; line-height: 1.45; }
+.result-unavailable { margin: 0; color: #798276; font-size: 10px; line-height: 1.45; }
+.result-model-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; padding: 12px; border: 1px solid #e3ebe0; border-radius: 11px; background: #f4f8f2; }
+.result-metric { display: block; color: #28633d; font-size: 19px; }
+.result-metric small { color: #738274; font-size: 10px; font-weight: 600; }
+.experimental-tag { display: inline-block; margin-top: 6px; padding: 4px 7px; border-radius: 99px; background: #fff4dc; color: #836a31; font-size: 8px; font-weight: 700; }
+.model-disclaimer { margin: 7px 0 0; color: #7b806e; font-size: 9px; line-height: 1.45; }
+.result-explanations { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 11px; }
+.explanation-block { min-width: 0; padding: 10px; border-left: 3px solid #9ab99a; border-radius: 7px; background: #f7faf5; color: #526552; font-size: 10px; }
+.explanation-block.match { border-left-color: #5a9a68; }
+.explanation-block.mismatch { border-left-color: #d5ad50; background: #fffaf0; }
+.explanation-block.missing { border-left-color: #a8ad8c; background: #f7f8f1; }
+.explanation-block ul { margin: 6px 0 0; padding-left: 15px; }
+.explanation-block li { margin: 3px 0; font-size: 9px; }
+.assessment-sources { margin-top: 11px; border-top: 1px solid #edf0eb; color: #506653; font-size: 10px; }
+.assessment-sources summary { padding: 10px 0 3px; cursor: pointer; font-weight: 700; }
+.assessment-sources .assessment-evidence { margin-top: 8px; }
+.assessment-empty { padding: 14px; border: 1px dashed #d5dfd2; border-radius: 10px; color: #728071; font-size: 11px; }
+.assessment-edit-bottom { margin-top: 18px; }
+
+@media (max-width: 620px) {
+  .assessment-dashboard-heading { align-items: flex-start; flex-direction: column; }
+  .assessment-edit { width: 100%; justify-content: center; }
+  .assessment-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .farmer-assessment-list { grid-template-columns: 1fr; }
+  .result-details-grid { grid-template-columns: 1fr; }
+  .result-explanations { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .topbar { height: 65px; padding: 0 18px; }
+  .topbar-right { gap: 17px; }
+  .main-content { width: min(100% - 28px, 600px); padding-top: 35px; }
+  .intro-row { align-items: start; margin-bottom: 23px; }
+  .weather-note { max-width: 145px; font-size: 9px; }
+  .sun-icon { flex-basis: 30px; width: 30px; height: 30px; }
+  .panel-heading { padding: 0 17px; }
+  .source-label { max-width: 145px; justify-content: end; text-align: right; font-size: 9px; }
+  .filter-form { padding: 17px; display: grid; grid-template-columns: 1fr 1fr; }
+  .field { min-width: 0; }
+  .crop-field { flex: initial; grid-column: 1 / -1; }
+  .filter-form .search-button { grid-column: 1 / -1; width: 100%; margin-top: 0; }
+  .data-note { margin: 0 17px; align-items: start; }
+  .unit-note { padding-top: 2px; }
+  .table-heading { padding: 22px 17px 13px; }
+  th { font-size: 8px; }
+  th:first-child, td:first-child { padding-left: 17px; }
+  th:last-child, td:last-child { padding-right: 17px; }
+  td, th { padding-right: 10px; padding-left: 10px; }
+  .page-footer { flex-direction: column; }
+  .yield-panel { padding: 17px; }
+  .farmer-panel { padding: 17px; }
+  .farmer-grid, .farmer-review dl { grid-template-columns: 1fr; }
+  .farmer-form fieldset { padding: 11px; }
+  .yield-form { grid-template-columns: 1fr; }
+  .yield-metrics { grid-template-columns: 1fr 1fr; }
+  .yield-result-top { grid-template-columns: 1fr 1fr; }
+  .yield-weather-context { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 450px) {
+  .brand { font-size: 16px; }
+  .region-label { font-size: 11px; }
+  .topbar-right { gap: 11px; }
+  .intro-row { display: block; }
+  .weather-note { max-width: none; margin-top: 16px; }
+  .unit-note { display: none; }
+  .table-heading { align-items: start; flex-direction: column; }
+  .table-heading .retrieved-at { text-align: left; }
+}
+.dashboard-shell { display:grid; grid-template-columns:260px minmax(0,1fr); background:#f5f7f1; height:100vh; overflow:hidden; }
+.dashboard-sidebar { height:100vh; padding:25px 16px; background:#173d2d; color:#eff5eb; display:flex; flex-direction:column; gap:28px; z-index:4; overflow-y:auto; overflow-x:hidden; }
+.dashboard-sidebar .brand,.sidebar-brand { color:#fff; padding:0 10px; background:none; border:0; text-align:left; }
+.dashboard-sidebar .brand-mark { background:#9bb78d; color:#163a2b; }
+.dashboard-sidebar nav { display:grid; gap:7px; }
+.side-link { display:flex; gap:14px; align-items:center; width:100%; padding:12px 13px; border:0; border-radius:10px; background:transparent; color:#c5d4c8; text-decoration:none; font-size:13px; text-align:left; }
+.side-link:hover { background:#2a4d3d; color:#fff; }
+.side-link.active { background:#eaf2e6; color:#173d2d; font-weight:700; box-shadow:inset 4px 0 0 #9bb78d; }
+.side-link-icon { width:18px; display:inline-grid; place-items:center; font-size:14px; flex:0 0 18px; }
+.side-link-label { min-width:0; }
+.sidebar-foot { margin-top:auto; padding:14px; border-top:1px solid #41614e; color:#dce8dc; font-size:12px; line-height:1.8; }.sidebar-foot small { color:#a9beae; }
+.dashboard-main { min-width:0; min-height:0; height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+.dashboard-shell .topbar { height:68px; min-height:68px; background:#fff; padding:0 clamp(20px,4vw,58px); }
+.dashboard-shell .topbar > .brand,.topbar-brand { display:none; }
+.dashboard-shell .main-content { width:min(1320px, calc(100% - 40px)); max-width:1320px; padding-top:30px; padding-bottom:28px; flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; }
+.dashboard-actions .action-card { cursor:pointer; font:inherit; text-align:left; }
+.dashboard-welcome { min-height:210px; border-radius:22px; padding:34px 42px; display:flex; align-items:center; justify-content:space-between; overflow:hidden; background:linear-gradient(115deg,#e7eee1,#f6f5e9); }
+.dashboard-location-card,.dashboard-weather-card { margin-top:16px; padding:22px; border:1px solid #e1e9de; border-radius:18px; background:#fffdf8; box-shadow:0 8px 24px rgba(31,67,44,.05); }
+.dashboard-location-card { display:grid; grid-template-columns:minmax(180px,.8fr) minmax(0,1.8fr); align-items:center; gap:24px; }
+.dashboard-location-card h2,.dashboard-weather-card h2 { margin:4px 0; color:#173d2d; font:700 19px Manrope,"Noto Sans Devanagari",sans-serif; }
+.dashboard-location-card p:not(.eyebrow) { margin:6px 0 0; color:#68776b; font-size:12px; line-height:1.55; }
+.dashboard-location-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end; gap:12px; }
+.dashboard-weather-heading { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.dashboard-weather-heading .eyebrow { margin:0; color:#718471; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+.dashboard-weather-heading>span { display:grid; width:42px; height:42px; place-items:center; border-radius:14px; background:#e8f2e3; color:#398354; font-size:25px; }
+.dashboard-weather-message { margin:14px 0 0; color:#68776b; font-size:13px; }
+.dashboard-weather-message .field { display:block; max-width:480px; margin-top:12px; }
+.dashboard-weather-place { color:#68776b; font-size:12px; }
+.dashboard-weather-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.dashboard-weather-metrics article { padding:14px; border-radius:12px; background:#f0f5ec; }
+.dashboard-weather-metrics small,.dashboard-weather-metrics strong { display:block; }
+.dashboard-weather-metrics small { color:#6c7b6c; font-size:11px; }
+.dashboard-weather-metrics strong { margin-top:6px; color:#20583b; font-size:18px; }
+.yield-value-card { margin:14px 0 4px; padding:14px; border:1px solid #e4ebdf; border-radius:12px; background:#fbfcf7; }
+.yield-value-fields { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(140px,0.8fr); gap:12px; }
+.yield-value-card .data-note { margin:10px 0 0; }
+.mandi-data-summary { display:flex; flex-wrap:wrap; gap:8px 18px; margin:14px 0; padding:12px 14px; border:1px solid #e4ebdf; border-radius:11px; background:#f5f7f0; color:#617163; font-size:11px; line-height:1.5; }
+.mandi-data-summary strong { color:#315c3e; }
+.mandi-content-card { margin-top:17px; overflow:hidden; border:1px solid #e4ebe1; border-radius:14px; background:#fff; }
+.mandi-content-card .panel-heading { min-height:55px; border-bottom-color:#e7ede4; }
+.mandi-filter-card { margin:0; border:0; border-bottom:1px solid #e7ede4; border-radius:0; background:#fff; }
+.mandi-filter-form.filter-form { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:end; gap:11px; padding:15px 0 0; }
+.mandi-filter-form .field { min-width:0; }
+.mandi-filter-form .search-button { width:100%; min-width:0; margin:0; }
+.mandi-data-note { margin:13px 0 0; }
+.mandi-content-card .table-heading { padding-top:21px; }
+.mandi-content-card .state-error { margin-right:20px; margin-left:20px; }
+@media(max-width:900px) { .mandi-filter-form.filter-form { grid-template-columns:repeat(2,minmax(0,1fr)); }.mandi-filter-form .crop-field { grid-column:auto; }.mandi-filter-form .search-button { grid-column:1/-1; } }
+.dashboard-welcome h1 { max-width:620px; margin:8px 0; color:#173d2d; font:700 clamp(28px,4vw,43px) Manrope,"Noto Sans Devanagari",sans-serif; letter-spacing:-1.3px; }.dashboard-welcome p:not(.eyebrow) { max-width:560px; margin:0; color:#647568; font-size:14px; line-height:1.7; }
+.welcome-art { width:190px;height:145px;margin-right:5%;display:grid;place-items:center;border-radius:48% 52% 42% 58%;background:#d2dfc8;transform:rotate(-8deg); }.welcome-art span { font-size:72px;transform:rotate(8deg); }.welcome-art i { position:absolute;color:#819d75;font-size:64px;transform:translateY(48px); }
+.dashboard-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 34px; }.action-card { min-height:205px;padding:23px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;border:1px solid #e7ebdf;border-radius:17px;color:#203d2c;text-decoration:none;background:#fff;box-shadow:0 8px 24px #243e2b0f;transition:transform .16s,box-shadow .16s; }.action-card:hover { transform:translateY(-3px);box-shadow:0 13px 30px #243e2b1c; }.action-card-secondary { background:#edf3e9; }.action-icon { width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#dbe8d4;color:#315f42;font-size:22px; }.action-card h2 { margin:3px 0 7px;font:700 18px Manrope,"Noto Sans Devanagari",sans-serif;color:#183d2c; }.action-card p:not(.eyebrow) { margin:0;color:#6c796e;font-size:12px;line-height:1.6; }.action-card b { color:#3e704d;font-size:12px; }.dashboard-section-title { margin:24px 0 14px; }.dashboard-section-title span { color:#829082;font-size:10px;font-weight:700;letter-spacing:1.3px; }.dashboard-section-title h2 { margin:5px 0;color:#21432f;font-size:20px; }#weather-insights,#farmer-workflow { scroll-margin-top:18px; }
+@media(max-width:900px) { .dashboard-shell{grid-template-columns:76px minmax(0,1fr)}.dashboard-sidebar{padding:20px 9px;gap:35px}.dashboard-sidebar .brand{padding:0;justify-content:center}.dashboard-sidebar .brand>span:last-child,.side-link span,.sidebar-foot{display:none}.side-link{justify-content:center;font-size:18px;padding:13px 5px} }
+@media(max-width:760px) { .dashboard-location-card { grid-template-columns:1fr; gap:14px; }.dashboard-location-fields { grid-template-columns:1fr; }.yield-value-fields { grid-template-columns:1fr; } }
+@media(max-width:600px) { .dashboard-shell{display:block;padding-bottom:62px}.dashboard-sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:62px;padding:5px 8px;display:block}.dashboard-sidebar .brand{display:none}.dashboard-sidebar nav{height:100%;display:flex;justify-content:space-around;align-items:center}.side-link{width:48px;height:48px}.dashboard-shell .main-content{padding:18px 14px}.dashboard-welcome{min-height:185px;padding:24px 21px}.welcome-art{width:85px;height:85px;margin:0}.welcome-art span{font-size:42px}.welcome-art i{display:none}.dashboard-actions{grid-template-columns:1fr;gap:12px}.action-card{min-height:185px}.dashboard-shell .topbar{padding:0 16px}.dashboard-location-card,.dashboard-weather-card{padding:15px}.dashboard-weather-metrics{grid-template-columns:1fr} }
+.farmer-panel { padding:clamp(20px,3vw,36px); border:1px solid #e6ecdf; border-radius:20px; background:#fff; box-shadow:0 12px 36px rgba(28,61,40,.07); }
+.farmer-heading { padding:22px 24px; margin:-4px 0 18px; border-radius:16px; background:linear-gradient(120deg,#edf7ed,#f7f8ef); }
+.farmer-heading h2 { color:#174832; font-size:clamp(25px,3vw,34px); letter-spacing:-.7px; }.farmer-heading>p:last-child { max-width:700px; font-size:14px; line-height:1.6; }
+.farmer-journeys { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0 23px; }.farmer-journey { min-height:58px; border:1px solid #dce8dc; border-radius:12px; background:#f8faf6; color:#385443; font-weight:700; }.farmer-journey.active { color:white; border-color:#1a6344; background:#1b6345; box-shadow:0 6px 16px rgba(27,99,69,.18); }
+.farmer-form { display:grid; gap:14px; }.farmer-form fieldset.recommend-section { margin:0; padding:18px; border:1px solid #e7ece3; border-radius:14px; background:#fffefa; }.farmer-form fieldset.recommend-section legend { padding:0 9px; color:#24553b; font-size:15px; font-weight:750; }.farmer-field { color:#334b3c; font-size:12px; font-weight:650; }.farmer-field input,.farmer-field select { min-height:42px; border:1px solid #dce5d9; border-radius:9px; background:#fff; }.farmer-field input:focus,.farmer-field select:focus { outline:3px solid #dceedd; border-color:#7ba786; }
+.farmer-grid-soil { gap:13px; }.farmer-note { color:#748075; line-height:1.55; }.farmer-submit { min-height:50px; border-radius:11px; background:#176541; font-size:14px; font-weight:750; box-shadow:0 6px 14px rgba(23,101,65,.16); }.farmer-submit:hover:not(:disabled) { background:#104e32; }
+.farmer-error { padding:12px 14px; border:1px solid #edc8bf; border-radius:10px; background:#fff5f2; color:#8d3627; }
+@media(max-width:620px) { .farmer-panel{padding:14px;border-radius:15px}.farmer-heading{padding:18px 15px}.farmer-journeys{grid-template-columns:1fr}.farmer-form fieldset.recommend-section{padding:14px}.farmer-grid,.farmer-grid-soil{grid-template-columns:1fr} }
+.evaluate-page .farmer-heading { background:linear-gradient(125deg,#edf6ed,#f8f6ee); border-left:4px solid #258352; }
+.evaluate-page .farmer-journeys { max-width:720px; margin-left:auto; margin-right:auto; }
+.evaluate-page .farmer-form { max-width:920px; margin:0 auto; }
+.evaluate-page .farmer-form fieldset.recommend-section { background:#fff; box-shadow:0 5px 18px rgba(28,61,40,.035); }
+.evaluate-page .farmer-form fieldset.recommend-section:first-of-type { border-color:#dce8dd; }
+.evaluate-page .farmer-submit { width:100%; max-width:380px; justify-self:center; }
+.evaluate-page .farmer-assessment { margin-top:24px; padding:22px; border:1px solid #e3ebdf; border-radius:16px; background:#fbfcf8; }
+.evaluate-page .farmer-assessment-list { display:grid; grid-template-columns:1fr; }
+.evaluate-page .farmer-assessment-card { border-color:#dfe9dc; box-shadow:0 4px 15px rgba(35,67,44,.04); }
+@media(max-width:620px) { .evaluate-page .farmer-journeys,.evaluate-page .farmer-form { max-width:none; } .evaluate-page .farmer-assessment { padding:14px; } }
+.redesigned-farmer-form .form-grid-wide { grid-column:1/-1; margin:0; }
+.regional-soil-card { display:grid; gap:10px; margin-top:16px; padding:13px; border:1px solid #e3ebe0; border-radius:11px; background:#f7faf5; }
+.regional-soil-card h3 { margin:0; color:#365a40; font-size:12px; }.regional-soil-card > div:first-child p { margin:4px 0 0; color:#738073; font-size:10px; line-height:1.5; }
+.regional-soil-fields { grid-template-columns:repeat(3,minmax(0,1fr)); }.regional-available { color:#436d4b; }.regional-unavailable { padding:8px 10px; border:1px solid #e7e1ce; border-radius:8px; background:#fffdf6; }
+.regional-option-field select:disabled { color:#858e83; background:#f2f4ef; }
+.regional-error-row { display:flex; align-items:center; gap:10px; }.regional-error-row .farmer-note { flex:1; margin:0; }.regional-error-row .farmer-secondary { min-height:32px; }
+.farmer-collapsible { padding:0 15px 14px; border:1px solid #e4ebe1; border-radius:12px; background:#fff; }
+.farmer-collapsible > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 -15px; padding:15px; cursor:pointer; color:#2e583b; font-size:13px; font-weight:750; list-style:none; }
+.farmer-collapsible > summary::-webkit-details-marker { display:none; }.farmer-collapsible > summary::after { content:"＋"; color:#56855d; font-size:17px; }.farmer-collapsible[open] > summary::after { content:"−"; }
+.farmer-collapsible > summary span { margin-left:auto; color:#859084; font-size:9px; font-weight:500; }.farmer-collapsible[open] > summary { margin-bottom:8px; border-bottom:1px solid #edf0eb; }
+.farmer-collapsible .collapsible-grid { align-items:start; padding:4px 0; }.farmer-collapsible .farmer-note { margin:10px 0 2px; }
+@media(max-width:720px) { .regional-soil-fields { grid-template-columns:1fr; }.farmer-collapsible { padding-right:11px; padding-left:11px; }.farmer-collapsible > summary { margin-right:-11px; margin-left:-11px; padding:13px 11px; } }
+
+/* Cost & Return */
+.profit-cost-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.profit-total-row { margin-top: 14px; padding: 12px 14px; display:flex; justify-content:space-between; gap:12px; align-items:center; border:1px solid #dce8d8; border-radius:10px; background:#f3f8f1; color:#355a40; font-size:13px; }
+.profit-total-row strong { font-size:16px; color:#1f583a; }
+.profit-mode-row { display:flex; flex-wrap:wrap; gap:14px 22px; }
+.profit-mode-option { display:flex; align-items:flex-start; gap:8px; color:#334b3c; font-size:13px; cursor:pointer; }
+.profit-mode-option input { width:16px; height:16px; margin-top:2px; accent-color:#1f583a; }
+.profit-results { margin-top: 18px; padding: 18px; border: 1px solid #e7ece3; border-radius: 14px; background: #fffefa; }
+.profit-results-title { margin:0 0 12px; color:#24553b; font-size:15px; }
+.profit-summary-metrics { margin-bottom: 14px; }
+.profit-table th, .profit-table td { white-space: nowrap; }
+.profit-positive { color:#1f6a43; font-weight:700; }
+.profit-negative { color:#a33a2b; font-weight:700; }
+.profit-tag { display:inline-block; margin-right:6px; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:700; background:#edf7f0; color:#1f6a43; }
+.profit-negative .profit-tag { background:#fff1ee; color:#a33a2b; }
+.profit-note { margin-top: 14px; }
+
+
+/* Market Intelligence */
+.market-intel-controls { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.market-intel-results { margin-top: 18px; padding: 18px; border: 1px solid #e7ece3; border-radius: 14px; background: #fffefa; }
+.market-intel-results h3 { margin: 0 0 12px; color: #24553b; font-size: 15px; }
+.market-intel-metrics { margin-bottom: 0; }
+.market-intel-metrics article strong { font-size: 15px; }
+.sort-button { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.sort-button:hover { color: #1f6a43; text-decoration: underline; }
+.market-extreme { display: inline-block; margin-left: 6px; padding: 2px 6px; border-radius: 999px; background: #edf7f0; color: #1f6a43; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.market-extreme.low { background: #fff1ee; color: #a33a2b; }
+.market-trend-bars { margin-top: 16px; display: grid; gap: 8px; }
+.market-trend-row { display: grid; grid-template-columns: 90px 1fr 90px; align-items: center; gap: 10px; font-size: 11px; color: #455749; }
+.market-trend-row strong { text-align: right; }
+.market-trend-track { height: 10px; border-radius: 999px; background: #edf2ea; overflow: hidden; }
+.market-trend-fill { height: 100%; border-radius: 999px; background: #2d7a50; }
