@@ -122,12 +122,21 @@ class MandiSuggestionTests(unittest.TestCase):
         url = "/api/v1/mandi-suggestions"
         for params in (
             {"field": "market", "q": "a"},
-            {"field": "state", "q": "a", "limit": 0},
-            {"field": "state", "q": "a", "limit": 21},
+            {"field": "state", "q": "a", "limit": -1},
+            {"field": "state", "q": "a", "limit": 5001},
             {"field": "state", "q": "a" * 101},
         ):
             with self.subTest(params=params):
                 self.assertEqual(self.client.get(url, params=params).status_code, 422)
+        # limit=0 returns all matches (used when browsing the full suggestion list).
+        self.assertEqual(
+            self.suggest("state", "a", limit=0)["suggestions"],
+            ["Punjab", "Rajasthan", "Uttar Pradesh"],
+        )
+        self.assertEqual(
+            self.suggest("state", "a", limit=21)["suggestions"],
+            ["Punjab", "Rajasthan", "Uttar Pradesh"],
+        )
         self.assertEqual(len(self.suggest("state", "a", limit=1)["suggestions"]), 1)
 
     def test_arbitrary_price_filter_remains_allowed(self):

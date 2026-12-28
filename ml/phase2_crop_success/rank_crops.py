@@ -1,4 +1,4 @@
-"""Multi-crop productive-harvest ranking using the saved Phase 2 calibrated model.
+"""Multi-crop productive-harvest ranking using the saved Crop Success calibrated model.
 
 SYNTHETIC EXPERIMENTAL MODEL — probabilities come directly from the trained
 scikit-learn model trained on data/synthetic_india_v1/synthetic_india_dataset.csv.
@@ -148,7 +148,7 @@ def rank_candidate_crops(farm: dict[str, Any], top_k: int = 10) -> dict[str, Any
         item["rank"] = idx
 
     return {
-        "disclaimer": "SYNTHETIC EXPERIMENTAL MODEL — probabilities come from the saved Phase 2 classifier trained on synthetic data, not real farm outcomes.",
+        "disclaimer": "SYNTHETIC EXPERIMENTAL MODEL — probabilities come from the saved Crop Success classifier trained on synthetic data, not real farm outcomes.",
         "model": metadata["best_model_name"],
         "calibration_method": metadata["selected_calibration_method"],
         "state": state,

@@ -1,4 +1,4 @@
-"""HTTP routes for Phase 2 (Crop Recommendations) and Phase 2+3 (Crop Evaluation)."""
+"""HTTP routes for the Crop Success model (Find Suitable Crops) and Crop Success + Yield Prediction models (Evaluate My Crop)."""
 
 from __future__ import annotations
 
@@ -84,11 +84,11 @@ class BaseFarmMLRequest(BaseModel):
 
 
 class CropRecommendationRequest(BaseFarmMLRequest):
-    """Section A: Find Suitable Crops (uses Phase 2 ONLY)."""
+    """Section A: Find Suitable Crops (uses the Crop Success model only)."""
 
 
 class CropEvaluationRequest(BaseFarmMLRequest):
-    """Section B: Evaluate My Crop (uses Phase 2 and Phase 3 independently)."""
+    """Section B: Evaluate My Crop (uses the Crop Success and Yield Prediction models independently)."""
 
     crop_id: str = Field(min_length=1, max_length=80)
     prediction_stage: Literal["before_sowing", "during_growth"] = "before_sowing"
@@ -105,7 +105,7 @@ def ml_catalogue() -> dict:
 
 @router.post("/crop-recommendations")
 def post_crop_recommendations(request: CropRecommendationRequest) -> dict:
-    """Rank supported crops using Phase 2 ONLY (no Phase 3 yield predictions)."""
+    """Rank supported crops using the Crop Success model only (no Yield Prediction output)."""
     try:
         return recommend_crops(request.model_dump(mode="python"))
     except UnsupportedCombinationError as exc:
@@ -116,7 +116,7 @@ def post_crop_recommendations(request: CropRecommendationRequest) -> dict:
 
 @router.post("/crop-evaluations")
 def post_crop_evaluations(request: CropEvaluationRequest) -> dict:
-    """Evaluate a selected crop using Phase 2 and Phase 3 independently."""
+    """Evaluate a selected crop using the Crop Success and Yield Prediction models independently."""
     try:
         return evaluate_crop(request.model_dump(mode="python"))
     except UnsupportedCombinationError as exc:

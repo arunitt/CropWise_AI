@@ -1,4 +1,4 @@
-"""Phase 3 Paired-Record Synthetic Yield Dataset Generator.
+"""Yield Prediction model Paired-Record Synthetic Yield Dataset Generator.
 
 Reuses the exact 50 crop species and 746 supported crop-state-season combinations
 from data/synthetic_india_v1/crop_profiles.json and region_profiles.json.
@@ -94,9 +94,9 @@ def trap_response(value: float, opt: list[float], tol: list[float], crit: list[f
 
 def load_catalogue() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], list[tuple[dict[str, Any], str, str]]]:
     if not CROP_PROFILES_PATH.exists():
-        raise FileNotFoundError(f"Missing Phase 2 crop catalogue: {CROP_PROFILES_PATH}")
+        raise FileNotFoundError(f"Missing Crop Success crop catalogue: {CROP_PROFILES_PATH}")
     if not REGION_PROFILES_PATH.exists():
-        raise FileNotFoundError(f"Missing Phase 2 region profiles: {REGION_PROFILES_PATH}")
+        raise FileNotFoundError(f"Missing Crop Success region profiles: {REGION_PROFILES_PATH}")
 
     crops = json.loads(CROP_PROFILES_PATH.read_text(encoding="utf-8"))["crops"]
     regions = {r["state"]: r for r in json.loads(REGION_PROFILES_PATH.read_text(encoding="utf-8"))["regions"]}

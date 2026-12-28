@@ -1,4 +1,4 @@
-"""Leakage-safe group splitting (by scenario_id) and preprocessing builders for Phase 3."""
+"""Leakage-safe group splitting (by scenario_id) and preprocessing builders for the Yield Prediction model."""
 
 from __future__ import annotations
 

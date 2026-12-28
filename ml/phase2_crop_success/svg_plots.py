@@ -1,4 +1,4 @@
-"""Zero-dependency SVG chart generators for Phase 2 evaluation plots."""
+"""Zero-dependency SVG chart generators for Crop Success evaluation plots."""
 
 from __future__ import annotations
 

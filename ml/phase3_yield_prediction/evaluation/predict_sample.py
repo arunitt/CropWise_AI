@@ -1,4 +1,4 @@
-"""Load the saved Phase 3 combined yield model and run sample predictions for both stages."""
+"""Load the saved Yield Prediction combined yield model and run sample predictions for both stages."""
 
 from __future__ import annotations
 

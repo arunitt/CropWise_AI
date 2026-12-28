@@ -1,4 +1,4 @@
-"""Phase 2 — Train, compare, calibrate, and evaluate crop-success classifiers.
+"""Crop Success model — Train, compare, calibrate, and evaluate crop-success classifiers.
 
 Uses ONLY data/synthetic_india_v1/synthetic_india_dataset.csv (read-only).
 Does NOT modify datasets, frontend/backend code, or unrelated artifacts.
