@@ -19,6 +19,7 @@ import {
   type WeatherMode,
   type WeatherValue,
 } from "./weather";
+import { blockNegativeKey, commitNonNegativeInput } from "./inputValidation";
 import "./weather.css";
 
 type Language = "en" | "hi";
@@ -801,8 +802,8 @@ export function WeatherPanel({
         <details className="weather-manual">
           <summary>{t.manual}</summary>
           <div className="weather-controls">
-            <label>{t.latitude}<input autoComplete="off" type="number" step="any" value={lat} onChange={(e) => setLat(e.target.value)} /></label>
-            <label>{t.longitude}<input autoComplete="off" type="number" step="any" value={lon} onChange={(e) => setLon(e.target.value)} /></label>
+            <label>{t.latitude}<input autoComplete="off" type="number" step="any" min="0" value={lat} onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, setLat)} /></label>
+            <label>{t.longitude}<input autoComplete="off" type="number" step="any" min="0" value={lon} onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, setLon)} /></label>
             <button type="button" onClick={useCoordinates}>{t.use}</button>
           </div>
         </details>

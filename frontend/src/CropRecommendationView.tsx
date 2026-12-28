@@ -9,6 +9,7 @@ import {
   type RecommendationItem,
   type Season,
 } from "./mlApi";
+import { blockNegativeKey, commitNonNegativeInput } from "./inputValidation";
 import "./mlViews.css";
 
 type Language = "en" | "hi";
@@ -304,27 +305,27 @@ export function CropRecommendationView({
 
               <label className="ml-field">
                 {t.soilPh}
-                <input type="number" step="0.1" min="0" max="14" value={draft.soil_ph} placeholder="e.g. 6.8" onChange={(e) => updateField("soil_ph", e.target.value)} />
+                <input type="number" step="0.1" min="0" max="14" value={draft.soil_ph} placeholder="e.g. 6.8" onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, (value) => updateField("soil_ph", value))} />
               </label>
 
               <label className="ml-field">
                 {t.nitrogen}
-                <input type="number" step="any" min="0" value={draft.nitrogen_kg_ha} placeholder="kg/ha" onChange={(e) => updateField("nitrogen_kg_ha", e.target.value)} />
+                <input type="number" step="any" min="0" value={draft.nitrogen_kg_ha} placeholder="kg/ha" onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, (value) => updateField("nitrogen_kg_ha", value))} />
               </label>
 
               <label className="ml-field">
                 {t.phosphorus}
-                <input type="number" step="any" min="0" value={draft.phosphorus_kg_ha} placeholder="kg/ha" onChange={(e) => updateField("phosphorus_kg_ha", e.target.value)} />
+                <input type="number" step="any" min="0" value={draft.phosphorus_kg_ha} placeholder="kg/ha" onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, (value) => updateField("phosphorus_kg_ha", value))} />
               </label>
 
               <label className="ml-field">
                 {t.potassium}
-                <input type="number" step="any" min="0" value={draft.potassium_kg_ha} placeholder="kg/ha" onChange={(e) => updateField("potassium_kg_ha", e.target.value)} />
+                <input type="number" step="any" min="0" value={draft.potassium_kg_ha} placeholder="kg/ha" onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, (value) => updateField("potassium_kg_ha", value))} />
               </label>
 
               <label className="ml-field">
                 {t.organicCarbon}
-                <input type="number" step="0.01" min="0" max="20" value={draft.organic_carbon_pct} placeholder="e.g. 0.55" onChange={(e) => updateField("organic_carbon_pct", e.target.value)} />
+                <input type="number" step="0.01" min="0" max="20" value={draft.organic_carbon_pct} placeholder="e.g. 0.55" onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, (value) => updateField("organic_carbon_pct", value))} />
               </label>
             </div>
           </details>
@@ -363,7 +364,7 @@ export function CropRecommendationView({
 
               <label className="ml-field">
                 {t.fertQty}
-                <input type="number" step="any" min="0" value={draft.fertilizer_quantity} placeholder="kg/ha" onChange={(e) => updateField("fertilizer_quantity", e.target.value)} />
+                <input type="number" step="any" min="0" value={draft.fertilizer_quantity} placeholder="kg/ha" onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, (value) => updateField("fertilizer_quantity", value))} />
               </label>
 
               <label className="ml-field">
@@ -377,7 +378,7 @@ export function CropRecommendationView({
 
               <label className="ml-field">
                 {t.manureQty}
-                <input type="number" step="any" min="0" value={draft.manure_quantity} onChange={(e) => updateField("manure_quantity", e.target.value)} />
+                <input type="number" step="any" min="0" value={draft.manure_quantity} onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, (value) => updateField("manure_quantity", value))} />
               </label>
 
               <label className="ml-field">

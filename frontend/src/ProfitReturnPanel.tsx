@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { buildPriceParams, estimateYieldValue, fetchStoredPrices, toQuintals, type YieldUnit } from "./marketPrices";
 import { SuggestionInput } from "./SuggestionInput";
+import { blockNegativeKey, commitNonNegativeInput } from "./inputValidation";
 
 type Language = "en" | "hi";
 type PriceMode = "mandi" | "manual";
@@ -310,7 +311,7 @@ export function ProfitReturnPanel({ language, defaultState, defaultDistrict, def
           <div className="profit-card" role="group" aria-labelledby="profit-card-quantity">
             <h3 className="profit-card-title" id="profit-card-quantity"><span className="profit-step">02</span>{t.quantity}</h3>
             <div className="farmer-grid profit-quantity-grid">
-              <label className="field">{t.quantity}<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
+              <label className="field">{t.quantity}<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" value={quantity} onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, setQuantity)} /></label>
               <label className="field">{t.unit}<select value={unit} onChange={(e) => setUnit(e.target.value as YieldUnit)}>
                 <option value="quintals">{t.quintal}</option><option value="kg">{t.kg}</option><option value="tonnes">{t.tonne}</option>
               </select></label>
@@ -323,7 +324,7 @@ export function ProfitReturnPanel({ language, defaultState, defaultDistrict, def
             <h3 className="profit-card-title" id="profit-card-costs"><span className="profit-step">03</span>{t.costs}</h3>
             <div className="farmer-grid profit-cost-grid">
               {([["seeds", t.seeds], ["fertilizer", t.fertilizer], ["labor", t.labor], ["irrigation", t.irrigation], ["other", t.other]] as const).map(([key, label]) => (
-                <label className="field" key={key}>{label} (₹)<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" placeholder="0" value={costs[key]} onChange={(e) => setCosts((c) => ({ ...c, [key]: e.target.value }))} /></label>
+                <label className="field" key={key}>{label} (₹)<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" placeholder="0" value={costs[key]} onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, (value) => setCosts((c) => ({ ...c, [key]: value })))} /></label>
               ))}
             </div>
             <div className="profit-total-row"><span>{t.totalInvestment}</span><strong>₹ {inr(totalInvestment, language)}</strong></div>
@@ -342,7 +343,7 @@ export function ProfitReturnPanel({ language, defaultState, defaultDistrict, def
               </label>
             </div>
             {priceMode === "mandi" && <p className="profit-inline-note">{t.autoRates}</p>}
-            {priceMode === "manual" && <div className="farmer-grid profit-manual-price"><label className="field">{t.manualPrice}<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" value={manualPrice} onChange={(e) => setManualPrice(e.target.value)} /></label></div>}
+            {priceMode === "manual" && <div className="farmer-grid profit-manual-price"><label className="field">{t.manualPrice}<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" value={manualPrice} onKeyDown={blockNegativeKey} onChange={(e) => commitNonNegativeInput(e, setManualPrice)} /></label></div>}
           </div>
           </div>
         </form>
