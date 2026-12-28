@@ -4,7 +4,7 @@
 
 **Last updated:** 2026-12-28  
 **Current state:** Local full-stack prototype with stored mandi prices, live weather, a bilingual English/Hindi UI, and two experimental ML models trained on synthetic data.  
-**Last verification:** frontend tests 20/20 passed; TypeScript check and production build passed; backend tests 66/66 passed.
+**Last verification:** frontend tests 20/20 passed; TypeScript check and production build passed; backend tests 68/68 passed.
 ---
 
 ## Contents
@@ -28,8 +28,8 @@
 
 CropWise AI is an agricultural decision-support learning project for Indian farmers. It brings together:
 
-- **Find Suitable Crops** — ranks crops supported by the ML catalogue for a state, district, and season using the crop-success model.
-- **Evaluate My Crop** — shows an independent productive-harvest likelihood and experimental yield estimate for a selected crop.
+- **Find Suitable Crops** — ranks crops supported by the ML catalogue for a state, district, and season using the **Crop Success model**.
+- **Evaluate My Crop** — shows an independent productive-harvest likelihood from the **Crop Success model** and an experimental yield estimate from the **Yield Prediction model** for a selected crop.
 - **Weather Insights** — Open-Meteo current conditions, 3/7/14-day forecasts, historical reanalysis, archived forecasts, and model-grid agricultural indicators for a confirmed place.
 - **Mandi Insights** — searches stored AGMARKNET mandi quotes by state, district, commodity, and market, with harvest-value arithmetic.
 - **Market Intelligence** — compares a crop's stored prices across mandis and states.
@@ -46,11 +46,19 @@ Core characteristics:
 | Persistence | Only the local mandi SQLite database persists. UI entries are session-only and clear on reload/reopen |
 | ML runtime | scikit-learn joblib artifacts loaded by the backend; synthetic-data models only |
 | External services | Open-Meteo (weather + geocoding), OpenStreetMap Nominatim (reverse geocoding), optional data.gov.in AGMARKNET |
-| Secrets | No API keys in browser code. 
+| Secrets | No API keys in browser code; server-side credentials stay in `.env` |
+
+**Naming note:** earlier documentation grouped work into numbered phases. This overview uses the descriptive names instead:
+
+- **Data Foundation Audit** — the historical data/research audit (documents such as `phase_1_summary.md`).
+- **Crop Success model** — the classifier that estimates productive-harvest likelihood (Find Suitable Crops and Evaluate My Crop).
+- **Yield Prediction model** — the yield regressor used by Evaluate My Crop.
+
+Directory paths, model metadata keys, internal constants, and API field names keep their original `phase2_` / `phase3_` identifiers for compatibility.
 
 **What this project is not, in its current state:**
 
-- Not a validated real-world crop-yield or crop-success advisory.Models learn rule-based synthetic data and are explicitly experimental.
+- Not a validated real-world crop-yield or crop-success advisory. Models learn rule-based synthetic data and are explicitly experimental.
 - Not a farm-record system: there are no user accounts and no saved farm/soil/expense history.
 - Not a multi-year mandi price history database: the current SQLite snapshot contains one arrival date.
 - Not an LLM application and does not require a paid API or paid ML service.
@@ -83,12 +91,20 @@ python -m venv .venv
 
 The UI's mandi features read `data/cropwise.sqlite3` in read-only mode. The database is local and ignored by Git.
 
-If it is missing, import a local AGMARKNET CSV or XLSX file:
+A small tracked sample file, `data/sample/mandi_sample.csv` (3 AGMARKNET-format rows), is included for fresh clones and importer checks. Import it into the local database:
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path .\backend).Path
-.\.venv\Scripts\python.exe -B -m app.mandi_import --file .\data\input\.csv
+.\.venv\Scripts\python.exe -B -m app.mandi_import --file .\data\sample\mandi_sample.csv
 ```
+
+To load a full local snapshot instead, download or place a CSV/XLSX under `data/input/` (ignored by Git; create the directory if needed) and pass it to `--file`:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m app.mandi_import --file .\data\input\your_file.csv
+```
+
+Required CSV columns are `State`, `District`, `Market`, `Commodity`, `Variety`, `Grade`, `Arrival_Date`, `Min_x0020_Price`, `Max_x0020_Price`, and `Modal_x0020_Price`. Dates may be `DD/MM/YYYY` or ISO (`YYYY-MM-DD`); prices must be numeric with minimum ≤ modal ≤ maximum. XLSX files must contain exactly one worksheet.
 
 Optional arguments:
 
@@ -96,7 +112,7 @@ Optional arguments:
 - `--input-dir <dir>` — scan a directory (default `data/input`); use `--file` if more than one candidate exists.
 - `--database <path>` — override the default `data/cropwise.sqlite3`.
 
-The importer preserves the original file, records import rows/errors, prevents exact duplicate observations, retains conflicting-price observations, and flags them for review. Current local snapshot: **17,315 observations**, **1 arrival date (`2026-12-28`)**, **27 state labels**, **519 district labels**, **276 commodity labels**, zero review flags.
+The importer preserves the original file, records import rows/errors, prevents exact duplicate observations, retains conflicting-price observations, and flags them for review. Current local snapshot: **17,315 observations**, **1 arrival date (`2026-12-21`)**, **27 state labels**, **519 district labels**, **276 commodity labels**, zero review flags.
 
 ### Start the backend
 
@@ -150,8 +166,8 @@ FastAPI backend (backend/app/main.py)
   │    └─ suggestion ranking (state/district/commodity)
   ├─ ML service (backend/app/ml_service.py)
   │    ├─ catalogue: data/synthetic_india_v1/{crop,region}_profiles.json
-  │    ├─ Phase 2 (Evaluate My Crop) artifact: ml/phase2_crop_success/artifacts/best_model_calibrated.joblib
-  │    └─ Phase 3 artifact: ml/phase3_yield_prediction/models/best_yield_model.joblib
+  │    ├─ Crop Success model artifact: ml/phase2_crop_success/artifacts/best_model_calibrated.joblib
+  │    └─ Yield Prediction model artifact: ml/phase3_yield_prediction/models/best_yield_model.joblib
   ├─ Open-Meteo
   │    ├─ forecast / reanalysis / archived-forecast APIs
   │    └─ geocoding API
@@ -199,9 +215,9 @@ Key architectural points:
 
 ### 4.3 Find Suitable Crops (`CropRecommendationView.tsx`)
 
-- **Model used:** Phase 2 (Evaluate My Crop) crop-success classifier only. No yield predictions are shown here.
+- **Model used:** Crop Success model (crop-success classifier) only. No yield predictions are shown here.
 - **Required inputs:** state, district, season (`Kharif`, `Rabi`, `Zaid`, `Perennial`) constrained by the ML catalogue.
-- **Optional inputs** (collapsible sections): land area (for later evaluation, not used for Phase 2 (Evaluate My Crop) ranking), soil type, regional soil group, soil pH, N/P/K, organic carbon, irrigation availability/type, fertilizer type/quantity/unit, organic manure usage/quantity/unit, farming method, land-preparation method, previous crop/season, sowing date.
+- **Optional inputs** (collapsible sections): land area (for later evaluation, not used for Crop Success model ranking), soil type, regional soil group, soil pH, N/P/K, organic carbon, irrigation availability/type, fertilizer type/quantity/unit, organic manure usage/quantity/unit, farming method, land-preparation method, previous crop/season, sowing date.
   - The request schema and frontend payload deliberately exclude electrical conductivity (EC) and `land_area_unit`; land area is always hectares.
 - **Results:**
   - Supported crops for the selected state and season ranked by model-estimated productive-harvest likelihood.
@@ -215,7 +231,7 @@ Key architectural points:
 
 ### 4.4 Evaluate My Crop (`CropEvaluationView.tsx`)
 
-- **Models used:** Phase 2 (Evaluate My Crop) classifier and Phase 3 yield regressor run **independently** and returned together. One can be available while the other is unavailable.
+- **Models used:** the Crop Success model classifier and the Yield Prediction model regressor run **independently** and are returned together. One can be available while the other is unavailable.
 - **Required inputs:** state, district, season, supported crop, prediction stage.
 - **Stages:**
   - `before_sowing`: no sowing date is required; uses available historical/climate context without realized future weather.
@@ -224,8 +240,8 @@ Key architectural points:
   - Land area is used only for the post-prediction arithmetic `Estimated Total Production = Predicted Yield × Land Area`; it is not an ML feature.
   - Yield is reported in tonnes per hectare (t/ha).
 - **Result blocks:**
-  - **Productive Harvest Assessment** (Phase 2 (Evaluate My Crop)): likelihood percentage, meter, supporting/limiting factors, optional missing-input hints.
-  - **Estimated Yield** (Phase 3): predicted t/ha, elapsed days/progress when applicable, weather source label, and total production if land area was provided. If `during_growth` has no sowing date, yield is marked unavailable while Phase 2 (Evaluate My Crop) still displays.
+  - **Productive Harvest Assessment** (Crop Success model): likelihood percentage, meter, supporting/limiting factors, optional missing-input hints.
+  - **Estimated Yield** (Yield Prediction model): predicted t/ha, elapsed days/progress when applicable, weather source label, and total production if land area was provided. If `during_growth` has no sowing date, yield is marked unavailable while the Crop Success model result still displays.
   - **Data provenance summary**: farmer-provided, external, derived, and missing optional fields.
 - **Validation/errors:** unsupported crop for the selected state/season is rejected; the UI also warns if searched crop text is unsupported.
 
@@ -327,8 +343,8 @@ All routes are served by `backend/app/main.py` and its included routers. Interac
 | `GET` | `/api/v1/mandi-prices` | Paginated stored mandi observations (read-only SQLite) | Optional `state`, `district`, `commodity`, `market` (case-insensitive, trimmed); `limit` 1–100 (default 20); `offset` 0–100000; returns `{records,total,limit,offset}`; `503` if DB unavailable |
 | `GET` | `/api/v1/market-prices` | Live AGMARKNET proxy via data.gov.in | `resource` = `history` (default) / `current`; `state` default `Rajasthan`; optional `district`, `commodity`; `limit` 1–100; `offset` ≥0; requires `DATA_GOV_IN_API_KEY`; `503` if unconfigured, `504` timeout, `502` upstream errors, `503` upstream 429 |
 | `GET` | `/api/v1/ml/catalogue` | Supported ML crops, states, districts, seasons, combinations | Returns counts, valid combinations, synthetic-data disclaimer; `503` if catalogue/model unavailable |
-| `POST` | `/api/v1/crop-recommendations` | Phase 2 (Evaluate My Crop) ranking for state/district/season | JSON body: required `state`, `district`, `season`; optional soil/water/practices/sowing/weather fields. Returns ranked recommendations, factors, missing hints, provenance; `422` unsupported combo |
-| `POST` | `/api/v1/crop-evaluations` | Phase 2 (Evaluate My Crop) + Phase 3 evaluation for one crop | Same fields plus required `crop_id` and `prediction_stage` (`before_sowing` default, `during_growth`); returns independent `phase2_success` and `phase3_yield` objects |
+| `POST` | `/api/v1/crop-recommendations` | Crop Success model ranking for state/district/season | JSON body: required `state`, `district`, `season`; optional soil/water/practices/sowing/weather fields. Returns ranked recommendations, factors, missing hints, provenance; `422` unsupported combo |
+| `POST` | `/api/v1/crop-evaluations` | Crop Success + Yield Prediction model evaluation for one crop | Same fields plus required `crop_id` and `prediction_stage` (`before_sowing` default, `during_growth`); returns independent `phase2_success` and `phase3_yield` objects (stable API field names) |
 | `GET` | `/api/v1/weather` | Open-Meteo weather + agricultural summary | Required `latitude` (-90..90), `longitude` (-180..180); `mode` = `forecast` / `historical` / `archived_forecast`; `forecast_days` = 3/7/14; for non-forecast, required `start_date`, `end_date`; forecast rejects dates; range rules as above |
 | `GET` | `/api/v1/weather/catalogue` | Verified Indian weather geography catalogue | Returns states, district proxy metadata, allowed/default forecast days, counts |
 | `GET` | `/api/v1/weather/district-fallback` | Verified district-center coordinates for explicit confirmation | Required `state`, `district`; returns `available` and either proxy coords + limitation or a reason |
@@ -350,24 +366,26 @@ Error conventions:
 
 | Asset | Location | Type / status | Used by |
 |---|---|---|---|
-| Stored mandi observations | `data/cropwise.sqlite3` (ignored, local) | Reported AGMARKNET market quotes; one-day local snapshot described above; app assumes ₹/quintal; flagged conflicts retained | Mandi Insights, Market Intelligence, Cost & Return, autocomplete |
-| Source mandi file | `data/input/.csv` (ignored, local) | Original local AGMARKNET snapshot (CSV named `.csv`) | `mandi_import` CLI |
+| Stored mandi observations | `data/cropwise.sqlite3` (ignored, local) | Reported AGMARKNET market quotes; one-day local snapshot (`2026-12-21`); app assumes ₹/quintal; flagged conflicts retained | Mandi Insights, Market Intelligence, Cost & Return, autocomplete |
+| Source mandi file | `data/input/*.csv` / `*.xlsx` (ignored, local) | Local AGMARKNET source snapshots (current local snapshot is `data/input/.csv`) | `mandi_import` CLI |
+| Tracked mandi sample | `data/sample/mandi_sample.csv` (tracked) | 3-row AGMARKNET-format CSV for fresh clones and importer checks | `mandi_import` CLI, onboarding |
 | ML catalogue crop profiles | `data/synthetic_india_v1/crop_profiles.json` (tracked) | 50 crop entries with categories, durations, valid state/season mappings; used as ML catalogue and simulator input | ML catalogue, ML feature mapping |
 | ML catalogue region profiles | `data/synthetic_india_v1/region_profiles.json` (tracked) | 36 states/UTs, 124 real districts, region groups, agro-climatic zones, soil context; 746 valid crop×state×season combos total | ML catalogue, weather geography catalogue |
-| Synthetic India dataset | `data/synthetic_india_v1/synthetic_india_dataset.csv` (local, ignored) | 5,000 rule-based synthetic rows; training input for Phase 2 (Evaluate My Crop) | Offline Phase 2 (Evaluate My Crop) training only |
-| Phase 2 (Evaluate My Crop) model artifacts | `ml/phase2_crop_success/artifacts/` (tracked) | `best_model_calibrated.joblib`, `model_metadata.json`; ignored raw duplicate artifact | Crop recommendations and Phase 2 (Evaluate My Crop) evaluation |
-| Phase 3 dataset | `ml/phase3_yield_prediction/data/phase3_yield_dataset.csv` (generated locally; not present until generation runs) | 10,000 synthetic paired records (5,000 scenarios × before_sowing/during_growth) | Offline Phase 3 training only; not required at runtime |
-| Phase 3 model artifacts | `ml/phase3_yield_prediction/models/` (tracked) | `best_yield_model.joblib`, `model_metadata.json` | Phase 3 evaluation |
+| Synthetic India dataset | `data/synthetic_india_v1/synthetic_india_dataset.csv` (local, ignored) | 5,000 rule-based synthetic rows; training input for the Crop Success model | Offline Crop Success model training only |
+| Crop Success model artifacts | `ml/phase2_crop_success/artifacts/` (tracked) | `best_model_calibrated.joblib`, `model_metadata.json`; ignored raw duplicate artifact | Crop recommendations and Crop Success evaluation |
+| Yield Prediction dataset | `ml/phase3_yield_prediction/data/phase3_yield_dataset.csv` (generated locally; not present until generation runs) | 10,000 synthetic paired records (5,000 scenarios × before_sowing/during_growth) | Offline Yield Prediction model training only; not required at runtime |
+| Yield Prediction model artifacts | `ml/phase3_yield_prediction/models/` (tracked) | `best_yield_model.joblib`, `model_metadata.json` | Yield Prediction evaluation |
 | Weather data | External Open-Meteo | Model forecasts, historical reanalysis, archived forecasts; not field observations | Weather Insights, Dashboard weather |
-|     Phase 1 (Find Suitable Crops)research data/docs | `research/`, root `*.md` (local, ignored) | Wheat/DES/ERA5 research panels, audits, experiments,     Phase 1 (Find Suitable Crops)reports; not used by the running app | Documentation and offline analysis |
+| Historical research data/docs | `research/`, root `*.md` (local, ignored) | Wheat/DES/ERA5 research panels, audits, experiments, reports; not used by the running app | Documentation and offline analysis |
 
 Notes:
 
-- If the local SQLite DB is missing, stored-price endpoints return `503`; import a CSV/XLSX first.
+- If the local SQLite DB is missing, stored-price endpoints return `503`; import the tracked sample or another CSV/XLSX first (Section 2).
 - The two profile JSONs and model artifacts are required at runtime. Model metadata is committed locally in this checkout; `.gitignore` rules determine what Git can track.
+- Internal compatibility names: `ml/phase2_crop_success/`, `model_metadata.json` values such as `"phase": "phase2_crop_success"`, `PHASE2_*` constants, and API fields `phase2_success` / `phase3_yield` refer to the Crop Success and Yield Prediction models respectively. These identifiers are intentionally unchanged to avoid breaking code or API consumers.
 - `backend/app/data/crop_knowledge.json` and historical assessment endpoints mentioned in `research/agricultural_intelligence_phase.md` are **not present in this checkout** and are not part of the current runtime. Treat that research document as historical.
 
-### 6.2 Phase 2 (Evaluate My Crop) — Crop Success classifier
+### 6.2 Crop Success model — classifier
 
 | Item | Detail |
 |---|---|
@@ -386,7 +404,7 @@ Runtime mapping highlights:
 - Backend supplies catalogue-derived context (crop category, cycle, region group, agro-climatic zone, coordinates) and converts fertilizer/manure units to model units.
 - Model likelihood labels are “model-estimated productive-harvest likelihood” and include only synthetic-data provenance.
 
-### 6.3 Phase 3 — Yield regressor
+### 6.3 Yield Prediction model — regressor
 
 | Item | Detail |
 |---|---|
@@ -412,11 +430,11 @@ Runtime mapping highlights:
 |---|---|---|
 | Stored mandi quotes | Source-reported market prices, single-day snapshot, no independent ground-truth verification | Guaranteed sale price, farm-gate price, multi-year trend |
 | Open-Meteo weather | Model-grid forecast/reanalysis/archived forecast | Direct farm sensor/station measurement |
-| Phase 2 (Evaluate My Crop) likelihood | Synthetic-data model fit | Real-world guaranteed success probability |
-| Phase 3 yield | Synthetic-data model fit | Validated real farm yield forecast |
-|     Phase 1 (Find Suitable Crops)DES/ERA5/India-dataset research | Audited local research assets, not app runtime | Production-trained real-world model evidence |
+| Crop Success likelihood | Synthetic-data model fit | Real-world guaranteed success probability |
+| Yield Prediction yield | Synthetic-data model fit | Validated real farm yield forecast |
+| Data Foundation Audit research (DES/ERA5/India dataset) | Audited local research assets, not app runtime | Production-trained real-world model evidence |
 
-The detailed     Phase 1 (Find Suitable Crops)audit remains in `phase_1_summary.md`, `data_inventory.md`, `data_quality_report.md`, `data_compatibility.md`, and `ml_data_readiness.md`. Note that `phase_1_summary.md` states “Phase 2 (Evaluate My Crop) has not started”; it describes the earlier data-foundation audit and does not reflect the later experimental Phase 2 (Evaluate My Crop)/3 models and implemented screens now present in the codebase.
+The detailed Data Foundation Audit remains in `phase_1_summary.md`, `data_inventory.md`, `data_quality_report.md`, `data_compatibility.md`, and `ml_data_readiness.md`. Those documents use the original phase numbering, and `phase_1_summary.md` states that model development had not yet started; they describe the earlier data-foundation audit and do not reflect the later experimental Crop Success and Yield Prediction models and implemented screens now present in the codebase.
 
 ---
 
@@ -460,18 +478,20 @@ CropWise AI/
 │  └─ README.md
 ├─ data/
 │  ├─ cropwise.sqlite3           # local, ignored
-│  ├─ input/.csv                 # local source snapshot, ignored
+│  ├─ input/                     # local source snapshots (CSV/XLSX), ignored
+│  ├─ sample/
+│  │  └─ mandi_sample.csv        # tracked 3-row sample for fresh clones
 │  └─ synthetic_india_v1/        # tracked crop/region profiles; other synthetic files local
 ├─ ml/
-│  ├─ phase2_crop_success/       # feature config, training/ranking scripts, artifacts, summary
-│  └─ phase3_yield_prediction/   # data generation, training, evaluation, models, summary
+│  ├─ phase2_crop_success/       # Crop Success model: feature config, training/ranking scripts, artifacts, summary
+│  └─ phase3_yield_prediction/   # Yield Prediction model: data generation, training, evaluation, models, summary
 ├─ research/                     # local-only research scripts/data/reports (ignored)
 ├─ *.md                          # local project docs (ignored by current .gitignore)
 ├─ .env.example                  # tracked placeholder template
 ├─ .env                          # local secrets, ignored
 ├─ .gitignore
 ├─ .python-version
-└─ PROJECT_OVERVIEW.md           # this living document (ignored by *.md rule)
+└─ PROJECT_OVERVIEW.md           # this living document (tracked via .gitignore exception)
 ```
 
 ---
@@ -505,8 +525,8 @@ $env:PYTHONPATH = (Resolve-Path .\backend).Path
 .\.venv\Scripts\python.exe -B -m unittest discover -s backend/tests
 ```
 
-- Current result: **68 tests ran, 66 passed, 2 failed**.
-- Both failures are in `backend/tests/test_mandi_suggestions.py::test_validation_and_limit` for `limit=0` and `limit=21`: the test expects `422`, while the current route declares `limit: Query(ge=0, le=5000)` and returns `200`. This is a pre-existing mismatch, not caused by the overview work. Decide whether to change the route constraints or update the test; do not silently ignore it when touching suggestions.
+- Current result: **68 tests ran, 68 passed, 0 failed**.
+- Suggestion `limit` contract: `limit=0` means uncapped (used by the frontend to browse the full suggestion list), valid values are `0–5000`, and invalid values such as `-1` or `5001` return `422`.
 - Test coverage includes mandi API/import/suggestions, ML feature/endpoint integration, and weather provider/cache/location/validation behavior.
 
 ### Browser/manual checks performed for recent UI work
@@ -521,14 +541,14 @@ $env:PYTHONPATH = (Resolve-Path .\backend).Path
 
 These regenerate synthetic data or models and overwrite outputs. Run intentionally from the project root; they are not part of normal app startup.
 
-**Phase 2 (Evaluate My Crop) (crop success):**
+**Crop Success model (crop-success classifier):**
 
 ```powershell
 .\.venv\Scripts\python.exe -B ml\phase2_crop_success\train_and_evaluate.py
 .\.venv\Scripts\python.exe -B ml\phase2_crop_success\rank_crops.py
 ```
 
-**Phase 3 (yield prediction):**
+**Yield Prediction model (yield regressor):**
 
 ```powershell
 .\.venv\Scripts\python.exe -B ml\phase3_yield_prediction\data_generation\generate_dataset.py
@@ -545,7 +565,7 @@ For methodology, metrics, and limitations, see `ml/phase2_crop_success/PHASE2_SU
 
 | Symptom | Likely cause / fix |
 |---|---|
-| Mandi screens show database error / `503` | `data/cropwise.sqlite3` missing or unreadable. Run the importer command with `PYTHONPATH` set to `backend`. |
+| Mandi screens show database error / `503` | `data/cropwise.sqlite3` missing or unreadable. Run the importer with `PYTHONPATH` set to `backend`, using the tracked sample `data/sample/mandi_sample.csv` or your own CSV/XLSX (Section 2). |
 | `AGMARKNET is not configured` on `/api/v1/market-prices` | `DATA_GOV_IN_API_KEY` missing in `.env`; restart backend. Not needed for stored-data UI mode. |
 | ML screens show catalogue/model unavailable | Ensure both profile JSONs and joblib artifacts exist and backend dependencies (`scikit-learn`, joblib as installed via requirements) are present. Check backend logs. |
 | `422` on crop recommendation/evaluation | State/district/season/crop combination is not in the synthetic catalogue, or sowing date is in the future. Use the constrained selectors. |
@@ -554,17 +574,16 @@ For methodology, metrics, and limitations, see `ml/phase2_crop_success/PHASE2_SU
 | Live data toggle causes unexpected Rajasthan results | `/api/v1/market-prices` defaults `state` to `Rajasthan` when omitted, and requires a valid data.gov.in key. |
 | Location/fields reappear after reload | Expected behavior is a clean state. Check for stale app code or browser extension autofill; the app clears legacy key and disables autocomplete. |
 | `npm run dev` unavailable | Ensure `.tools` Node or system Node ≥22.12 is on `PATH`; install dependencies with `npm install`. |
-| Backend test run fails on two suggestion tests | Known `limit=0`/`limit=21` validation mismatch described in [Testing and verification](#8-testing-and-verification). |
 
 ---
 
 ## 11. Git, secrets, and ignored local files
 
 - **Secrets:** `.env` is ignored; `.env.example` is tracked and must stay blank. Do not print or commit `DATA_GOV_IN_API_KEY` or any future key.
-- **Ignored by `.gitignore`:** `.venv/`, `.tools/`, `.tmp/`, `__pycache__/`, `node_modules/`, `dist/`, `*.tsbuildinfo`, `.env*` (except `.env.example`), `*.sqlite3`, `*.db`, weather cache, `data/models/`, `data/*` (except the two runtime profile JSONs under `data/synthetic_india_v1/`), `best_model_raw.joblib`, `research/`, and all `*.md` files.
-- **Consequence for this document:** `PROJECT_OVERVIEW.md` is currently ignored by Git because the repo ignores `*.md`. It lives locally as project documentation, like the other root Markdown files. If it should be versioned, change `.gitignore` deliberately (for example, allowlist this file) before committing.
-- **Tracked runtime essentials:** `data/synthetic_india_v1/crop_profiles.json`, `data/synthetic_india_v1/region_profiles.json`, Phase 2 (Evaluate My Crop)/3 model artifacts and metadata, frontend/backend code and tests, `.env.example`, config files.
-- **Local-only essentials:** the SQLite database, `data/input/.csv`, synthetic training CSVs, generated reports, `.venv`, `.tools`, `node_modules`.
+- **Ignored by `.gitignore`:** `.venv/`, `.tools/`, `.tmp/`, `__pycache__/`, `node_modules/`, `dist/`, `*.tsbuildinfo`, `.env*` (except `.env.example`), `*.sqlite3`, `*.db`, weather cache, `data/models/`, `data/*` (except the two runtime profile JSONs under `data/synthetic_india_v1/` and `data/sample/mandi_sample.csv`), `best_model_raw.joblib`, `research/`, and all `*.md` files except `PROJECT_OVERVIEW.md`.
+- **This document is tracked:** `.gitignore` ignores `*.md` but allowlists `!PROJECT_OVERVIEW.md`, so this living document is versioned while other root Markdown notes stay local/ignored.
+- **Tracked runtime essentials:** `data/synthetic_india_v1/crop_profiles.json`, `data/synthetic_india_v1/region_profiles.json`, `data/sample/mandi_sample.csv`, Crop Success and Yield Prediction model artifacts and metadata, frontend/backend code and tests, `.env.example`, config files.
+- **Local-only essentials:** the SQLite database, `data/input/` source snapshots, synthetic training CSVs, generated reports, `.venv`, `.tools`, `node_modules`.
 
 ---
 
@@ -575,10 +594,10 @@ For methodology, metrics, and limitations, see `ml/phase2_crop_success/PHASE2_SU
 | Document | Scope | Status / caution |
 |---|---|---|
 | `PROJECT_OVERVIEW.md` (this file) | Whole project: setup, architecture, features, APIs, data/models, tests | **Canonical living overview** — keep current |
-| `phase_1_summary.md` |     Phase 1 (Find Suitable Crops)data-foundation audit (real vs synthetic, gaps, readiness) | Historical audit snapshot; its “Phase 2 (Evaluate My Crop) has not started” status is outdated |
-| `data_inventory.md`, `data_quality_report.md`, `data_compatibility.md`, `ml_data_readiness.md` | Detailed     Phase 1 (Find Suitable Crops)data evidence | Historical data audit; useful for data provenance/limitations |
-| `ml/phase2_crop_success/PHASE2_SUMMARY.md` | Phase 2 (Evaluate My Crop) dataset, features, model comparison, metrics, limitations, reproduce commands | Authoritative model detail |
-| `ml/phase3_yield_prediction/reports/PHASE3_SUMMARY.md` | Phase 3 dataset, features, model comparison, metrics, limitations, reproduce commands | Authoritative model detail |
+| `phase_1_summary.md` | Data Foundation Audit (real vs synthetic, gaps, readiness) | Historical audit snapshot; uses original phase numbering and predates model implementation |
+| `data_inventory.md`, `data_quality_report.md`, `data_compatibility.md`, `ml_data_readiness.md` | Detailed Data Foundation Audit data evidence | Historical data audit; useful for data provenance/limitations |
+| `ml/phase2_crop_success/PHASE2_SUMMARY.md` | Crop Success model dataset, features, model comparison, metrics, limitations, reproduce commands | Authoritative model detail |
+| `ml/phase3_yield_prediction/reports/PHASE3_SUMMARY.md` | Yield Prediction model dataset, features, model comparison, metrics, limitations, reproduce commands | Authoritative model detail |
 | `research/agricultural_intelligence_phase.md` and other `research/*.md` | Prior agricultural-knowledge/crop-assessment and wheat/weather research | Historical/branch-local; some referenced endpoints/assets are not in this checkout |
 | `backend/README.md` | Original backend market-price service notes | Partial/outdated (does not describe ML, weather, stored mandi APIs) |
 | `frontend/README.md` | Original Vite client run notes | Partial/outdated (describes the initial Rajasthan market-price slice only) |
@@ -600,4 +619,4 @@ Maintenance checklist before declaring docs updated:
 - Run frontend tests, `npx tsc --noEmit`, and `npm run build`.
 - Run backend unittest discovery and record exact pass/fail counts and known failures.
 - Confirm no secrets were added to tracked files.
-- Confirm screenshots/feature claims match current UI copy (including that no default Rajasthan/location is pre-filled and entries clear on refresh).
+- Confirm screenshots/feature claims match current UI copy (including that no default Rajasthan/location is pre-filled and entries clear on refresh, and that user-facing model names are Crop Success model and Yield Prediction model rather than phase numbers).
