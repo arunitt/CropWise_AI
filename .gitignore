@@ -24,6 +24,7 @@ data/models/
 
 # Local project documentation and research
 *.md
+!PROJECT_OVERVIEW.md
 research/
 
 # Local datasets and database
