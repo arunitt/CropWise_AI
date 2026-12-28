@@ -298,7 +298,7 @@ export function MarketIntelligencePanel({ language }: { language: Language }) {
             <option value="">{t.anyState}</option>
             {states.map((s) => <option key={s} value={s}>{s}</option>)}
           </select></label>}
-          <label className="field">{t.mandiFilter}<input value={mandiQuery} placeholder={t.mandiFilter} onChange={(e) => setMandiQuery(e.target.value)} /></label>
+          <label className="field">{t.mandiFilter}<input autoComplete="off" value={mandiQuery} placeholder={t.mandiFilter} onChange={(e) => setMandiQuery(e.target.value)} /></label>
         </div>
         <div className="market-intel-actions">
           <button type="button" className="search-button" disabled={loading || !commodity.trim()} onClick={() => setReloadCount((n) => n + 1)}>

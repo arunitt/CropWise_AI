@@ -24,7 +24,6 @@ const copy = {
     badge: "Evaluate Your Crop",
     title: "Evaluate My Crop",
     intro: "Assess a crop you plan to grow or are already growing.",
-    disclaimer: "These estimates are for guidance only and do not guarantee real-world yields or outcomes.",
     step1: "Crop, Location & Stage",
     step1Sub: "Select your location, season, supported crop, and prediction stage.",
     state: "State / UT",
@@ -93,7 +92,6 @@ const copy = {
     badge: "अपनी फसल का मूल्यांकन करें",
     title: "मेरी फसल का मूल्यांकन करें",
     intro: "जिस फसल को आप उगाने की योजना बना रहे हैं या पहले से उगा रहे हैं, उसका मूल्यांकन करें।",
-    disclaimer: "ये अनुमान केवल मार्गदर्शन के लिए हैं और वास्तविक उपज या परिणाम की गारंटी नहीं देते।",
     step1: "फसल, स्थान और चरण",
     step1Sub: "राज्य, ज़िला, मौसम, समर्थित फसल और भविष्यवाणी का चरण चुनें।",
     state: "राज्य / केंद्र शासित प्रदेश",
@@ -304,10 +302,9 @@ export function CropEvaluationView({
         <div className="ml-hero-mark" aria-hidden="true">✓</div>
       </header>
 
-      <p className="ml-disclaimer">ⓘ {t.disclaimer}</p>
       {catalogueError && <p className="ml-error" role="alert">{catalogueError || t.catalogueErr}</p>}
 
-      <form className="ml-card" onSubmit={(e) => void handleSubmit(e)}>
+      <form className="ml-card" onSubmit={(e) => void handleSubmit(e)} autoComplete="off">
         <div className="ml-step-header">
           <span className="ml-step-num">1</span>
           <div>

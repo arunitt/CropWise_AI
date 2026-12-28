@@ -696,6 +696,7 @@ export function WeatherPanel({
           <label>
             {t.state}
             <input
+              autoComplete="off"
               list="weather-states-list"
               value={state}
               placeholder={t.state}
@@ -718,6 +719,7 @@ export function WeatherPanel({
           <label>
             {t.district}
             <input
+              autoComplete="off"
               list="weather-districts-list"
               value={district}
               placeholder={t.district}
@@ -739,6 +741,7 @@ export function WeatherPanel({
           <label>
             {t.place}
             <input
+              autoComplete="off"
               value={name}
               placeholder={t.placeHint}
               onChange={(e) => {
@@ -798,8 +801,8 @@ export function WeatherPanel({
         <details className="weather-manual">
           <summary>{t.manual}</summary>
           <div className="weather-controls">
-            <label>{t.latitude}<input type="number" step="any" value={lat} onChange={(e) => setLat(e.target.value)} /></label>
-            <label>{t.longitude}<input type="number" step="any" value={lon} onChange={(e) => setLon(e.target.value)} /></label>
+            <label>{t.latitude}<input autoComplete="off" type="number" step="any" value={lat} onChange={(e) => setLat(e.target.value)} /></label>
+            <label>{t.longitude}<input autoComplete="off" type="number" step="any" value={lon} onChange={(e) => setLon(e.target.value)} /></label>
             <button type="button" onClick={useCoordinates}>{t.use}</button>
           </div>
         </details>

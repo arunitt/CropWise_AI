@@ -15,21 +15,19 @@ type Language = "en" | "hi";
 type Resource = "history" | "current";
 type DashboardView = "dashboard" | "recommend" | "evaluate" | "weather" | "mandi" | "market-intel" | "profit" | "about";
 type DashboardLocation = { state: string; district: string; placeName: string; confirmedPlace: WeatherLocation | null; latitude: number | null; longitude: number | null; source: "manual" | "gps" };
-const DASHBOARD_LOCATION_KEY = "cropwise.dashboardLocation.v1";
 const emptyDashboardLocation: DashboardLocation = { state: "", district: "", placeName: "", confirmedPlace: null, latitude: null, longitude: null, source: "manual" };
+const LEGACY_DASHBOARD_LOCATION_KEY = "cropwise.dashboardLocation.v1";
 
-function readDashboardLocation(): DashboardLocation {
+function createEmptyDashboardLocation(): DashboardLocation {
+  return { ...emptyDashboardLocation };
+}
+
+function clearLegacyDashboardState() {
   try {
-    const value = JSON.parse(localStorage.getItem(DASHBOARD_LOCATION_KEY) ?? "null") as Partial<DashboardLocation> | null;
-    if (!value || typeof value.state !== "string" || typeof value.district !== "string") return emptyDashboardLocation;
-    const candidate = value.confirmedPlace;
-    const confirmedPlace = candidate && typeof candidate.name === "string" && Number.isFinite(candidate.latitude) && Number.isFinite(candidate.longitude)
-      ? candidate as WeatherLocation : null;
-    return { ...emptyDashboardLocation, state: value.state, district: value.district, placeName: typeof value.placeName === "string" ? value.placeName : "", confirmedPlace,
-      latitude: typeof value.latitude === "number" ? value.latitude : confirmedPlace?.latitude ?? null,
-      longitude: typeof value.longitude === "number" ? value.longitude : confirmedPlace?.longitude ?? null,
-      source: value.source === "gps" ? "gps" : "manual" };
-  } catch { return emptyDashboardLocation; }
+    localStorage.removeItem(LEGACY_DASHBOARD_LOCATION_KEY);
+  } catch {
+    /* Storage may be disabled in guest browsers. */
+  }
 }
 
 // Keep the live integration available for later restoration.
@@ -218,16 +216,16 @@ function App() {
   const [language, setLanguage] = useState<Language>("en");
   const [view, setView] = useState<DashboardView>("dashboard");
   const [resource, setResource] = useState<Resource>("history");
-  const [dashboardLocation, setDashboardLocation] = useState<DashboardLocation>(readDashboardLocation);
+  const [dashboardLocation, setDashboardLocation] = useState<DashboardLocation>(createEmptyDashboardLocation);
   const [defaultRevision, setDefaultRevision] = useState(0);
   const [mlCatalogue, setMlCatalogue] = useState<MLCatalogue | null>(null);
   const [mlCatalogueError, setMlCatalogueError] = useState("");
   const [evaluatePrefill, setEvaluatePrefill] = useState<EvaluatePrefill | null>(null);
-  const [locationDraft, setLocationDraft] = useState<DashboardLocation>(dashboardLocation);
+  const [locationDraft, setLocationDraft] = useState<DashboardLocation>(createEmptyDashboardLocation);
   const [locationMessage, setLocationMessage] = useState("");
   const [locating, setLocating] = useState(false);
-  const [stateInput, setStateInput] = useState(dashboardLocation.state);
-  const [districtInput, setDistrictInput] = useState(dashboardLocation.district);
+  const [stateInput, setStateInput] = useState("");
+  const [districtInput, setDistrictInput] = useState("");
   const [commodityInput, setCommodityInput] = useState("");
   const [marketInput, setMarketInput] = useState("");
   const [yieldAmount, setYieldAmount] = useState("");
@@ -243,8 +241,8 @@ function App() {
   
 
   useEffect(() => {
-    try { localStorage.setItem(DASHBOARD_LOCATION_KEY, JSON.stringify(dashboardLocation)); } catch { /* Storage may be disabled in guest browsers. */ }
-  }, [dashboardLocation]);
+    clearLegacyDashboardState();
+  }, []);
 
   const applyDashboardLocation = useCallback((next: DashboardLocation, message: string) => {
     setLocationDraft(next);
@@ -256,8 +254,8 @@ function App() {
   }, []);
 
   const saveDashboardLocation = () => {
-    if (!locationDraft.state.trim() || !locationDraft.district.trim()) { setLocationMessage(language === "en" ? "Enter a State and District before saving." : "सहेजने से पहले राज्य और ज़िला भरें।"); return; }
-    applyDashboardLocation(locationDraft, language === "en" ? `Saved ${locationDraft.source === "gps" ? "GPS-assisted" : "manual"} farm location.` : "खेत का स्थान सहेजा गया।");
+    if (!locationDraft.state.trim() || !locationDraft.district.trim()) { setLocationMessage(language === "en" ? "Enter a State and District before applying." : "लागू करने से पहले राज्य और ज़िला भरें।"); return; }
+    applyDashboardLocation(locationDraft, language === "en" ? `Using ${locationDraft.source === "gps" ? "GPS-assisted" : "manual"} farm location for this session.` : "इस सत्र के लिए खेत का स्थान उपयोग किया जा रहा है।");
   };
 
   async function detectCurrentLocation() {
@@ -474,13 +472,13 @@ function App() {
           <button type="button" className="action-card action-card-secondary" onClick={() => setView("evaluate")}><span className="action-icon">✓</span><div><p className="eyebrow">02 • PHASE 2 + 3</p><h2>{language === "en" ? "Evaluate My Crop" : "मेरी फसल का मूल्यांकन"}</h2><p>{language === "en" ? "Get independent harvest-likelihood (Phase 2) and yield estimate (Phase 3) for your chosen crop." : "अपनी चुनी फसल के लिए अलग-अलग संभावना (Phase 2) और उपज अनुमान (Phase 3) देखें।"}</p></div><b>{language === "en" ? "Evaluate crop →" : "मूल्यांकन करें →"}</b></button>
         </section>
         <section className="dashboard-location-card" aria-labelledby="dashboard-location-title">
-          <div><p className="eyebrow">{language === "en" ? "YOUR FARM" : "आपकी खेती"}</p><h2 id="dashboard-location-title">{language === "en" ? "Default farm location" : "डिफ़ॉल्ट खेती स्थान"}</h2><p>{language === "en" ? "Set it once to use the same location in your farm assessment and dashboard weather. GPS coordinates are sent to OpenStreetMap for reverse lookup." : "इसे एक बार सेट करें ताकि खेती आकलन और मौसम में वही स्थान उपयोग हो। GPS निर्देशांक स्थान पहचान के लिए OpenStreetMap को भेजे जाते हैं।"}</p><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a></small></div>
+          <div><p className="eyebrow">{language === "en" ? "YOUR FARM" : "आपकी खेती"}</p><h2 id="dashboard-location-title">{language === "en" ? "Farm location" : "खेत का स्थान"}</h2><p>{language === "en" ? "Set your farm location to use it in your farm assessment and dashboard weather. Entries are cleared when you reload or reopen the app. GPS coordinates are sent to OpenStreetMap for reverse lookup." : "अपने खेत का स्थान सेट करें ताकि खेती आकलन और डैशबोर्ड मौसम में यही स्थान उपयोग हो। ऐप को रीफ़्रेश या दोबारा खोलने पर जानकारी हट जाती है। GPS निर्देशांक स्थान पहचान के लिए OpenStreetMap को भेजे जाते हैं।"}</p><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a></small></div>
           <div className="dashboard-location-fields">
             <SuggestionInput field="state" label={language === "en" ? "State" : "राज्य"} placeholder={language === "en" ? "Select or type a state" : "राज्य चुनें या लिखें"} value={locationDraft.state} onChange={(state) => setLocationDraft((current) => ({ ...current, state, district: "", placeName: "", confirmedPlace: null, latitude: null, longitude: null, source: "manual" }))} labels={suggestionLabels} />
             <SuggestionInput field="district" label={language === "en" ? "District" : "जिला"} placeholder={language === "en" ? "Select or type a district" : "जिला चुनें या लिखें"} value={locationDraft.district} state={locationDraft.state} onChange={(district) => setLocationDraft((current) => ({ ...current, district, placeName: "", confirmedPlace: null, latitude: null, longitude: null, source: "manual" }))} labels={suggestionLabels} />
-            <label className="field">{language === "en" ? "Village / town (optional)" : "गाँव / कस्बा (वैकल्पिक)"}<input value={locationDraft.placeName} onChange={(event) => setLocationDraft((current) => ({ ...current, placeName: event.target.value, confirmedPlace: null, source: current.latitude === null ? "manual" : current.source }))} /></label>
+            <label className="field">{language === "en" ? "Village / town (optional)" : "गाँव / कस्बा (वैकल्पिक)"}<input autoComplete="off" value={locationDraft.placeName} onChange={(event) => setLocationDraft((current) => ({ ...current, placeName: event.target.value, confirmedPlace: null, source: current.latitude === null ? "manual" : current.source }))} /></label>
             <button type="button" className="search-button" disabled={locating} onClick={() => void detectCurrentLocation()}>{locating ? (language === "en" ? "Locating…" : "स्थान खोजा जा रहा है…") : (language === "en" ? "Use my current location" : "मेरा वर्तमान स्थान उपयोग करें")}</button>
-            <button type="button" className="search-button" onClick={saveDashboardLocation}>{language === "en" ? "Save default location" : "डिफ़ॉल्ट स्थान सहेजें"}</button>
+            <button type="button" className="search-button" onClick={saveDashboardLocation}>{language === "en" ? "Use this location" : "यह स्थान उपयोग करें"}</button>
           </div>
           {locationMessage && <p role="status" className="dashboard-weather-message">{locationMessage}</p>}
         </section>
@@ -558,7 +556,7 @@ function App() {
             <span className="weather-section-icon" aria-hidden="true">⌕</span>
             <div><h3>{t.title}</h3><p>{t.subtitle}</p></div>
           </div>
-          <form className="filter-form weather-controls mandi-filter-form" onSubmit={loadPrices}>
+          <form className="filter-form weather-controls mandi-filter-form" onSubmit={loadPrices} autoComplete="off">
             <SuggestionInput field="state" label={t.state} placeholder={t.allStates}
               value={stateInput} onChange={setStateInput} labels={suggestionLabels} />
             <SuggestionInput field="district" label={t.district} placeholder={t.districtPlaceholder}
@@ -566,7 +564,7 @@ function App() {
             <SuggestionInput field="commodity" label={t.crop} placeholder={t.cropPlaceholder}
               value={commodityInput} onChange={setCommodityInput} state={stateInput} district={districtInput}
               labels={suggestionLabels} className="crop-field" />
-            <label className="field">{t.marketFilter}<input value={marketInput} placeholder={t.marketPlaceholder} onChange={(event) => setMarketInput(event.target.value)} /></label>
+            <label className="field">{t.marketFilter}<input autoComplete="off" value={marketInput} placeholder={t.marketPlaceholder} onChange={(event) => setMarketInput(event.target.value)} /></label>
             <button className="search-button" type="submit" disabled={loading}>
               <span>{loading ? t.searching : t.search}</span>
               {!loading && <span className="button-arrow" aria-hidden="true">↗</span>}
@@ -596,7 +594,7 @@ function App() {
               <span className="yield-unit-chip">{t.quintal}</span>
             </div>
             <div className="yield-value-fields">
-              <label className="field">{t.yieldAmount}<input type="number" min="0" step="any" inputMode="decimal" value={yieldAmount} onChange={(event) => setYieldAmount(event.target.value)} /></label>
+              <label className="field">{t.yieldAmount}<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" value={yieldAmount} onChange={(event) => setYieldAmount(event.target.value)} /></label>
               <label className="field">{t.quintal.replace("₹ / ", "")}<select value={yieldUnit} onChange={(event) => setYieldUnit(event.target.value as YieldUnit)}>
                 <option value="quintals">{t.yieldUnitQ}</option>
                 <option value="kg">{t.yieldUnitKg}</option>

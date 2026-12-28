@@ -285,7 +285,7 @@ export function ProfitReturnPanel({ language, defaultState, defaultDistrict, def
       </header>
 
       <div className="profit-two-col">
-        <form className="farmer-form profit-form" onSubmit={loadPrices}>
+        <form className="farmer-form profit-form" onSubmit={loadPrices} autoComplete="off">
           <div className="profit-form-col">
           <div className="profit-card" role="group" aria-labelledby="profit-card-location">
             <h3 className="profit-card-title" id="profit-card-location"><span className="profit-step">01</span>{t.location}</h3>
@@ -293,7 +293,7 @@ export function ProfitReturnPanel({ language, defaultState, defaultDistrict, def
               <SuggestionInput field="state" label={t.state} placeholder={t.state} value={state} onChange={(v) => { setState(v); setDistrict(""); }} labels={suggestionLabels} />
               <SuggestionInput field="district" label={t.district} placeholder={t.district} value={district} state={state} onChange={setDistrict} labels={suggestionLabels} />
               <SuggestionInput field="commodity" label={priceMode === "mandi" ? t.cropRequired : t.crop} placeholder={t.cropPlaceholder} value={commodity} onChange={setCommodity} state={state} district={district} labels={suggestionLabels} />
-              <label className="field">{t.mandi}<input value={market} placeholder={t.anyMandi} onChange={(e) => setMarket(e.target.value)} /></label>
+              <label className="field">{t.mandi}<input autoComplete="off" value={market} placeholder={t.anyMandi} onChange={(e) => setMarket(e.target.value)} /></label>
             </div>
             <div className="profit-fetch-row">
               <button type="submit" className="search-button" disabled={loading}><span>{loading ? t.fetching : t.fetchPrices}</span>{!loading && <span className="button-arrow" aria-hidden="true">→</span>}</button>
@@ -310,7 +310,7 @@ export function ProfitReturnPanel({ language, defaultState, defaultDistrict, def
           <div className="profit-card" role="group" aria-labelledby="profit-card-quantity">
             <h3 className="profit-card-title" id="profit-card-quantity"><span className="profit-step">02</span>{t.quantity}</h3>
             <div className="farmer-grid profit-quantity-grid">
-              <label className="field">{t.quantity}<input type="number" min="0" step="any" inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
+              <label className="field">{t.quantity}<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} /></label>
               <label className="field">{t.unit}<select value={unit} onChange={(e) => setUnit(e.target.value as YieldUnit)}>
                 <option value="quintals">{t.quintal}</option><option value="kg">{t.kg}</option><option value="tonnes">{t.tonne}</option>
               </select></label>
@@ -323,7 +323,7 @@ export function ProfitReturnPanel({ language, defaultState, defaultDistrict, def
             <h3 className="profit-card-title" id="profit-card-costs"><span className="profit-step">03</span>{t.costs}</h3>
             <div className="farmer-grid profit-cost-grid">
               {([["seeds", t.seeds], ["fertilizer", t.fertilizer], ["labor", t.labor], ["irrigation", t.irrigation], ["other", t.other]] as const).map(([key, label]) => (
-                <label className="field" key={key}>{label} (₹)<input type="number" min="0" step="any" inputMode="decimal" placeholder="0" value={costs[key]} onChange={(e) => setCosts((c) => ({ ...c, [key]: e.target.value }))} /></label>
+                <label className="field" key={key}>{label} (₹)<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" placeholder="0" value={costs[key]} onChange={(e) => setCosts((c) => ({ ...c, [key]: e.target.value }))} /></label>
               ))}
             </div>
             <div className="profit-total-row"><span>{t.totalInvestment}</span><strong>₹ {inr(totalInvestment, language)}</strong></div>
@@ -342,7 +342,7 @@ export function ProfitReturnPanel({ language, defaultState, defaultDistrict, def
               </label>
             </div>
             {priceMode === "mandi" && <p className="profit-inline-note">{t.autoRates}</p>}
-            {priceMode === "manual" && <div className="farmer-grid profit-manual-price"><label className="field">{t.manualPrice}<input type="number" min="0" step="any" inputMode="decimal" value={manualPrice} onChange={(e) => setManualPrice(e.target.value)} /></label></div>}
+            {priceMode === "manual" && <div className="farmer-grid profit-manual-price"><label className="field">{t.manualPrice}<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" value={manualPrice} onChange={(e) => setManualPrice(e.target.value)} /></label></div>}
           </div>
           </div>
         </form>

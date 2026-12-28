@@ -21,7 +21,6 @@ const copy = {
     badge: "Find the Right Crops for Your Farm",
     title: "Find Suitable Crops",
     intro: "Enter your state, district, and season to rank supported crops by productive-harvest likelihood. Optional soil, water, and farming details refine the assessment.",
-    disclaimer: "These estimates are for guidance only and do not guarantee real-world outcomes. Yield estimates are shown in Evaluate My Crop.",
     step1: "Location & Season",
     step1Sub: "Required fields to filter supported crops for your region.",
     state: "State / UT",
@@ -76,7 +75,6 @@ const copy = {
     badge: "अपने खेत के लिए सही फसलें खोजें",
     title: "उपयुक्त फसलें खोजें",
     intro: "अपना राज्य, ज़िला और मौसम चुनें ताकि समर्थित फसलों को उत्पादक उपज की संभावना के अनुसार क्रमबद्ध किया जा सके। मिट्टी, पानी और खेती की वैकल्पिक जानकारी आकलन बेहतर कर सकती है।",
-    disclaimer: "ये अनुमान केवल मार्गदर्शन के लिए हैं और वास्तविक परिणाम की गारंटी नहीं देते। उपज अनुमान 'मेरी फसल का मूल्यांकन करें' में दिखाए जाते हैं।",
     step1: "स्थान और मौसम",
     step1Sub: "अपने क्षेत्र की समर्थित फसलें चुनने के लिए आवश्यक।",
     state: "राज्य / केंद्र शासित प्रदेश",
@@ -224,10 +222,9 @@ export function CropRecommendationView({
         <div className="ml-hero-mark" aria-hidden="true">🌱</div>
       </header>
 
-      <p className="ml-disclaimer">ⓘ {t.disclaimer}</p>
       {catalogueError && <p className="ml-error" role="alert">{catalogueError || t.catalogueErr}</p>}
 
-      <form className="ml-card" onSubmit={(e) => void handleSubmit(e)}>
+      <form className="ml-card" onSubmit={(e) => void handleSubmit(e)} autoComplete="off">
         <div className="ml-step-header">
           <span className="ml-step-num">1</span>
           <div>
