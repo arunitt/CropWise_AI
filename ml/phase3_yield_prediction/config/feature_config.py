@@ -1,7 +1,7 @@
-"""Feature configuration, allowlist, exclusions, and paths for Phase 3 Yield Prediction.
+"""Feature configuration, allowlist, exclusions, and paths for the Yield Prediction model.
 
-All Phase 3 artifacts live inside ml/phase3_yield_prediction/.
-Phase 2 and existing application code are never modified.
+All Yield Prediction model artifacts live inside ml/phase3_yield_prediction/.
+The Crop Success model and existing application code are never modified.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 PHASE3_ROOT = Path(__file__).resolve().parents[1]
 
-# Reused read-only Phase 2 / v1 compatibility catalogue
+# Reused read-only Crop Success / v1 compatibility catalogue
 CROP_PROFILES_PATH = PROJECT_ROOT / "data" / "synthetic_india_v1" / "crop_profiles.json"
 REGION_PROFILES_PATH = PROJECT_ROOT / "data" / "synthetic_india_v1" / "region_profiles.json"
 

@@ -1,4 +1,4 @@
-"""Zero-dependency SVG chart generators for Phase 3 evaluation reports."""
+"""Zero-dependency SVG chart generators for Yield Prediction evaluation reports."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def _svg_wrap(width: int, height: int, title: str, body: str) -> str:
 def save_model_comparison_svg(
     out_path: Path,
     val_results: dict[str, dict[str, Any]],
-    title: str = "Phase 3 Combined Yield Regression — Validation Comparison",
+    title: str = "Yield Prediction Model — Combined Yield Regression — Validation Comparison",
 ) -> None:
     models = list(val_results.keys())
     w, h = 800, 410

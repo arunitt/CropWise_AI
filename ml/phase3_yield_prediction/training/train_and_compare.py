@@ -1,4 +1,4 @@
-"""Phase 3 — Train, compare, evaluate, and save one combined yield regression model.
+"""Yield Prediction model — Train, compare, evaluate, and save one combined yield regression model.
 
 Compares Linear/Ridge, Random Forest, Gradient Boosting, and HistGradientBoosting
 supporting BOTH before_sowing and during_growth in ONE combined model.

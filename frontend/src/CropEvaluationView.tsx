@@ -66,7 +66,7 @@ const copy = {
     farmingMethod: "Farming method",
     prevCrop: "Previous crop",
     submit: "Evaluate Crop",
-    loading: "Running independent Phase 2 & Phase 3 predictions…",
+    loading: "Running the independent Crop Success and Yield Prediction models…",
     requiredErr: "Please select State, District, Season, and a supported Crop.",
     phErr: "Soil pH must be between 0 and 14.",
     areaErr: "Land area must be a positive number (in hectares).",
@@ -134,7 +134,7 @@ const copy = {
     farmingMethod: "खेती का तरीका",
     prevCrop: "पिछली फसल",
     submit: "फसल का मूल्यांकन करें",
-    loading: "Phase 2 और Phase 3 परिणाम अलग-अलग बनाए जा रहे हैं…",
+    loading: "क्रॉप सक्सेस और उपज पूर्वानुमान मॉडल अलग-अलग चल रहे हैं…",
     requiredErr: "कृपया राज्य, ज़िला, मौसम और एक समर्थित फसल चुनें।",
     phErr: "मिट्टी का pH 0 से 14 के बीच होना चाहिए।",
     areaErr: "क्षेत्रफल धनात्मक संख्या (हेक्टेयर में) होना चाहिए।",
@@ -591,11 +591,11 @@ export function CropEvaluationView({
       {result && (
         <section style={{ display: "grid", gap: 18 }} aria-live="polite">
           <div className="ml-eval-cards">
-            {/* Independent Card 1: Phase 2 */}
+            {/* Independent Card 1: Crop Success model */}
             <article className="ml-result-card">
               <div className="ml-result-card-head">
                 <div>
-                  <span className="ml-hero-badge" style={{ marginBottom: 4 }}>PHASE 2 · {language === "hi" ? result.crop.name_hi : result.crop.crop_name}</span>
+                  <span className="ml-hero-badge" style={{ marginBottom: 4 }}>CROP SUCCESS MODEL · {language === "hi" ? result.crop.name_hi : result.crop.crop_name}</span>
                   <h3>{t.p2Title}</h3>
                 </div>
                 <span className="ml-model-tag">{result.phase2_success.model_algorithm ?? "classifier"}</span>
@@ -641,12 +641,12 @@ export function CropEvaluationView({
               )}
             </article>
 
-            {/* Independent Card 2: Phase 3 */}
+            {/* Independent Card 2: Yield Prediction model */}
             <article className="ml-result-card">
               <div className="ml-result-card-head">
                 <div>
                   <span className="ml-hero-badge" style={{ marginBottom: 4 }}>
-                    PHASE 3 · {result.prediction_stage === "before_sowing" ? t.beforeSowing : t.duringGrowth}
+                    YIELD PREDICTION MODEL · {result.prediction_stage === "before_sowing" ? t.beforeSowing : t.duringGrowth}
                   </span>
                   <h3>{t.p3Title}</h3>
                 </div>

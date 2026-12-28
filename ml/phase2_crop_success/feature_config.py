@@ -1,6 +1,6 @@
-"""Feature allowlist, exclusions, target definition, and read-only loader for Phase 2.
+"""Feature allowlist, exclusions, target definition, and read-only loader for the Crop Success model.
 
-Source dataset (never modified by Phase 2):
+Source dataset (never modified by the Crop Success model):
     data/synthetic_india_v1/synthetic_india_dataset.csv
 """
 

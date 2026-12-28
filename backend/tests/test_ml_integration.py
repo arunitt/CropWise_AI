@@ -1,4 +1,4 @@
-"""Tests for Phase 2 & Phase 3 ML integration service, mappings, and routes."""
+"""Tests for Crop Success and Yield Prediction model integration, mappings, and routes."""
 
 from __future__ import annotations
 
@@ -91,7 +91,7 @@ class MLIntegrationTests(unittest.TestCase):
         req = ml_routes.CropRecommendationRequest(
             state="Rajasthan", district="Jaipur", season="Rabi", soil_ph=7.3,
         )
-        with patch.object(ml_service, "load_phase3_bundle", side_effect=AssertionError("Phase 3 must not be called")):
+        with patch.object(ml_service, "load_phase3_bundle", side_effect=AssertionError("Yield Prediction model must not be called")):
             res = ml_routes.post_crop_recommendations(req)
         self.assertEqual(res["status"], "ok")
         self.assertEqual(res["model_used"], "phase2_crop_success")

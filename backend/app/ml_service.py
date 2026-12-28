@@ -1,4 +1,4 @@
-"""ML integration service for Phase 2 (Crop Success) and Phase 3 (Yield Prediction).
+"""ML integration service for the Crop Success and Yield Prediction models.
 
 Loads the existing trained scikit-learn artifacts read-only (never retrains or
 substitutes models) and exposes strictly separate feature mappers and endpoints:
@@ -95,7 +95,7 @@ PHASE3_NUM_FEATURES = (
     "fertilizer_quantity_kg_ha", "organic_manure_quantity_kg_ha", "sowing_month",
 )
 
-# Evidence-backed input hints from Phase 2 ablation & Phase 3 missing-feature sensitivity
+# Evidence-backed input hints from Crop Success ablation & Yield Prediction missing-feature sensitivity
 PHASE2_MISSING_HINTS: dict[str, str] = {
     "npk": "Add soil N-P-K test values (kg/ha) if available to refine this assessment.",
     "weather": "Full-season weather data is unavailable; this may increase uncertainty.",
@@ -233,25 +233,25 @@ def load_catalogue() -> dict[str, Any]:
 @lru_cache(maxsize=1)
 def load_phase2_bundle() -> tuple[Any, dict[str, Any]]:
     if not PHASE2_MODEL_PATH.exists() or not PHASE2_META_PATH.exists():
-        raise ModelArtifactUnavailable("Phase 2 crop-success model artifacts are unavailable.")
+        raise ModelArtifactUnavailable("Crop Success model artifacts are unavailable.")
     try:
         model = joblib.load(PHASE2_MODEL_PATH)
         meta = json.loads(PHASE2_META_PATH.read_text(encoding="utf-8"))
         return model, meta
     except Exception as exc:
-        raise ModelArtifactUnavailable("Phase 2 crop-success model failed to load.") from exc
+        raise ModelArtifactUnavailable("Crop Success model failed to load.") from exc
 
 
 @lru_cache(maxsize=1)
 def load_phase3_bundle() -> tuple[Any, dict[str, Any]]:
     if not PHASE3_MODEL_PATH.exists() or not PHASE3_META_PATH.exists():
-        raise ModelArtifactUnavailable("Phase 3 yield prediction model artifacts are unavailable.")
+        raise ModelArtifactUnavailable("Yield Prediction model artifacts are unavailable.")
     try:
         model = joblib.load(PHASE3_MODEL_PATH)
         meta = json.loads(PHASE3_META_PATH.read_text(encoding="utf-8"))
         return model, meta
     except Exception as exc:
-        raise ModelArtifactUnavailable("Phase 3 yield prediction model failed to load.") from exc
+        raise ModelArtifactUnavailable("Yield Prediction model failed to load.") from exc
 
 
 def clear_caches() -> None:
@@ -352,7 +352,7 @@ def map_phase2_features(
     region: dict[str, Any],
     district: dict[str, Any],
 ) -> tuple[dict[str, Any], dict[str, list[str]]]:
-    """Build Phase 2's exact 44-feature dict (NO fabrication of missing values)."""
+    """Build the Crop Success model's exact 44-feature dict (NO fabrication of missing values)."""
     sowing_dt = _extract_sowing_date(payload)
     fert_type = _normalize_fert_for_phase2(_clean_text(payload.get("fertilizer_type")))
     fert_qty = _convert_fertilizer_to_kg_ha(
@@ -531,7 +531,7 @@ def map_phase3_features(
     prediction_date: date,
     observation_progress_frac: float,
 ) -> tuple[dict[str, Any], dict[str, list[str]]]:
-    """Build Phase 3's exact 56-feature dict.
+    """Build the Yield Prediction model's exact 56-feature dict.
 
     Respects prediction_stage timing rules:
       - before_sowing: weather_obs_* ALWAYS blank + weather_obs_source='missing'.
@@ -708,7 +708,7 @@ def _phase3_row_to_array(row: dict[str, Any]) -> np.ndarray:
 
 
 def recommend_crops(payload: dict[str, Any]) -> dict[str, Any]:
-    """Run Phase 2 ONLY to rank supported crops for (state, district, season)."""
+    """Run the Crop Success model ONLY to rank supported crops for (state, district, season)."""
     region, district = _resolve_location(payload.get("state", ""), payload.get("district", ""), payload.get("season", ""))
     candidates = _valid_crops_for(region["state"], _clean_text(payload.get("season")))
     if not candidates:
@@ -781,7 +781,7 @@ def recommend_crops(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def evaluate_crop(payload: dict[str, Any]) -> dict[str, Any]:
-    """Run Phase 2 and Phase 3 independently for a selected crop."""
+    """Run the Crop Success and Yield Prediction models independently for a selected crop."""
     region, district = _resolve_location(payload.get("state", ""), payload.get("district", ""), payload.get("season", ""))
     season = _clean_text(payload.get("season"))
     crop_input = _clean_text(payload.get("crop_id") or payload.get("crop_name") or "")
@@ -810,7 +810,7 @@ def evaluate_crop(payload: dict[str, Any]) -> dict[str, Any]:
     dur_min, dur_max = crop["duration_days"]
     avg_duration = round((dur_min + dur_max) / 2)
 
-    # ---- Independent Phase 2 execution ----
+    # ---- Independent Crop Success model execution ----
     phase2_result: dict[str, Any]
     p2_prov: dict[str, list[str]] = {"farmer_provided": [], "external": [], "derived": [], "missing": []}
     try:
@@ -843,7 +843,7 @@ def evaluate_crop(payload: dict[str, Any]) -> dict[str, Any]:
             "message": "Productive-harvest assessment could not be generated.",
         }
 
-    # ---- Independent Phase 3 execution ----
+    # ---- Independent Yield Prediction model execution ----
     phase3_result: dict[str, Any]
     p3_prov: dict[str, list[str]] = {"farmer_provided": [], "external": [], "derived": [], "missing": []}
     elapsed_days: int | None = None

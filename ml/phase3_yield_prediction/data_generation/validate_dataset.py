@@ -1,4 +1,4 @@
-"""Comprehensive validation for the Phase 3 paired synthetic yield dataset."""
+"""Comprehensive validation for the Yield Prediction model paired synthetic yield dataset."""
 
 from __future__ import annotations
 
