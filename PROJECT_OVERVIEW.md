@@ -4,7 +4,7 @@
 
 **Last updated:** 2026-12-28  
 **Current state:** Local full-stack prototype with stored mandi prices, live weather, a bilingual English/Hindi UI, and two experimental ML models trained on synthetic data.  
-**Last verification:** frontend tests 20/20 passed; TypeScript check and production build passed; backend tests 68/68 passed.
+**Last verification:** frontend tests 25/25 passed; TypeScript check and production build passed; backend tests 68/68 passed.
 ---
 
 ## Contents
@@ -509,8 +509,9 @@ npx tsc --noEmit
 npm run build
 ```
 
-Coverage highlights (20 tests):
+Coverage highlights (25 tests):
 
+- Numeric input validation: non-negative values are enforced, negative key/paste changes are rejected, and land area requires a strictly positive value.
 - Mandi suggestions: parent scoping, cancellation, arbitrary text usable.
 - Market prices: filter building, SQLite endpoint mapping, empty/error handling, harvest estimate math.
 - ML API helpers: payload excludes EC/`land_area_unit`, crop filtering, elapsed days, total production.

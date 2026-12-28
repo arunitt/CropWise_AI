@@ -10,6 +10,7 @@ import { DashboardWeatherCard } from "./DashboardWeatherCard";
 import { reverseWeatherLocation, type WeatherLocation } from "./weather";
 import { ProfitReturnPanel } from "./ProfitReturnPanel";
 import { MarketIntelligencePanel } from "./MarketIntelligencePanel";
+import { blockNegativeKey, commitNonNegativeInput } from "./inputValidation";
 
 type Language = "en" | "hi";
 type Resource = "history" | "current";
@@ -594,7 +595,7 @@ function App() {
               <span className="yield-unit-chip">{t.quintal}</span>
             </div>
             <div className="yield-value-fields">
-              <label className="field">{t.yieldAmount}<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" value={yieldAmount} onChange={(event) => setYieldAmount(event.target.value)} /></label>
+              <label className="field">{t.yieldAmount}<input autoComplete="off" type="number" min="0" step="any" inputMode="decimal" value={yieldAmount} onKeyDown={blockNegativeKey} onChange={(event) => commitNonNegativeInput(event, setYieldAmount)} /></label>
               <label className="field">{t.quintal.replace("₹ / ", "")}<select value={yieldUnit} onChange={(event) => setYieldUnit(event.target.value as YieldUnit)}>
                 <option value="quintals">{t.yieldUnitQ}</option>
                 <option value="kg">{t.yieldUnitKg}</option>
