@@ -2,7 +2,7 @@
 
 > **Living document.** This is the single starting point for understanding, running, testing, and maintaining CropWise AI. Update it whenever screens, APIs, setup steps, data sources, models, or limitations change. See [Documentation map and maintenance](#12-documentation-map-and-maintenance).
 
-**Last updated:** 2026-12-28  
+**Last updated:** 2026-12-30  
 **Current state:** Local full-stack prototype with stored mandi prices, live weather, a bilingual English/Hindi UI, and two experimental ML models trained on synthetic data.  
 **Last verification:** frontend tests 25/25 passed; TypeScript check and production build passed; backend tests 68/68 passed.
 ---
@@ -71,38 +71,38 @@ All commands below use Windows PowerShell from the project root unless noted.
 
 ### Prerequisites
 
-- Python environment at `.venv` (project `.python-version` is `3.14.2`).
-- Node.js `24.24.0` is bundled locally at `.tools\node-v24.24.0-win-x64`; Vite requires Node `^20.19.0` or `>=22.12.0`.
-- Do not commit `.env`, `.venv`, `.tools`, database files, or build output.
+- Python 3.14 recommended (project `.python-version` is `3.14.2`).
+- Node.js `24.24.0` recommended; Vite requires Node `^20.19.0` or `>=22.12.0`. The local workspace may use `.tools\node-v24.24.0-win-x64`, but `.tools` is ignored and is not included in fresh clones.
+- Do not commit `.env`, `.venv`, `.tools`, local temp files, or build output. The runtime database and AGMARKNET snapshot are tracked for fresh clones.
 
 ### Install backend dependencies
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-```
-
-If `.venv` does not exist on a fresh machine:
+On a fresh clone, create the virtual environment first:
 
 ```powershell
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 ```
 
-### Ensure the stored mandi database exists
+### Stored mandi database and AGMARKNET source
 
-The UI's mandi features read `data/cropwise.sqlite3` in read-only mode. The database is local and ignored by Git.
+The UI's mandi features read `data/cropwise.sqlite3` in read-only mode. A ready-to-use database with the imported 17,315-row AGMARKNET snapshot is tracked, so mandi features work immediately after cloning.
 
-A small tracked sample file, `data/sample/mandi_sample.csv` (3 AGMARKNET-format rows), is included for fresh clones and importer checks. Import it into the local database:
+The source snapshot is also tracked as `data/input/agmarknet_mandi_prices_2026-12-21.csv`. For importer checks, a small tracked sample file `data/sample/mandi_sample.csv` (3 AGMARKNET-format rows) is included. Import the sample into a separate local database if you do not want to modify the tracked database:
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path .\backend).Path
-.\.venv\Scripts\python.exe -B -m app.mandi_import --file .\data\sample\mandi_sample.csv
+.\.venv\Scripts\python.exe -B -m app.mandi_import --file .\data\sample\mandi_sample.csv --database .\data\cropwise_sample_check.sqlite3
 ```
 
-To load a full local snapshot instead, download or place a CSV/XLSX under `data/input/` (ignored by Git; create the directory if needed) and pass it to `--file`:
+To rebuild the tracked snapshot into a separate local database, pass the tracked AGMARKNET CSV with `--file`:
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m app.mandi_import --file .\data\input\your_file.csv
+$env:PYTHONPATH = (Resolve-Path .\backend).Path
+.\.venv\Scripts\python.exe -B -m app.mandi_import --file .\data\input\agmarknet_mandi_prices_2026-12-21.csv --database .\data\cropwise_rebuilt.sqlite3
 ```
+
+Other CSV/XLSX files under `data/input/` remain local and ignored by Git.
 
 Required CSV columns are `State`, `District`, `Market`, `Commodity`, `Variety`, `Grade`, `Arrival_Date`, `Min_x0020_Price`, `Max_x0020_Price`, and `Modal_x0020_Price`. Dates may be `DD/MM/YYYY` or ISO (`YYYY-MM-DD`); prices must be numeric with minimum ≤ modal ≤ maximum. XLSX files must contain exactly one worksheet.
 
@@ -112,7 +112,7 @@ Optional arguments:
 - `--input-dir <dir>` — scan a directory (default `data/input`); use `--file` if more than one candidate exists.
 - `--database <path>` — override the default `data/cropwise.sqlite3`.
 
-The importer preserves the original file, records import rows/errors, prevents exact duplicate observations, retains conflicting-price observations, and flags them for review. Current local snapshot: **17,315 observations**, **1 arrival date (`2026-12-21`)**, **27 state labels**, **519 district labels**, **276 commodity labels**, zero review flags.
+The importer preserves the original file, records import rows/errors, prevents exact duplicate observations, retains conflicting-price observations, and flags them for review. Tracked snapshot: **17,315 observations**, **1 arrival date (`2026-12-21`)**, **27 state labels**, **519 district labels**, **276 commodity labels**, zero review flags.
 
 ### Start the backend
 
@@ -126,15 +126,15 @@ The importer preserves the original file, records import rows/errors, prevents e
 
 ### Start the frontend
 
-In a second terminal, from `frontend/`:
+In a second terminal, from `frontend/`, using system `npm` on a fresh clone:
 
 ```powershell
 cd frontend
-& ..\.tools\node-v24.24.0-win-x64\npm.cmd install
-& ..\.tools\node-v24.24.0-win-x64\npm.cmd run dev
+npm install
+npm run dev
 ```
 
-If `npm` is already on `PATH`, `npm install` and `npm run dev` are equivalent.
+In the local workspace where `.tools` exists, `& ..\.tools\node-v24.24.0-win-x64\npm.cmd` can be used instead of `npm`.
 
 - App URL: `http://127.0.0.1:5173/`
 - Vite proxies `/api` requests to `http://127.0.0.1:8000` (`frontend/vite.config.ts`).
@@ -144,7 +144,7 @@ If `npm` is already on `PATH`, `npm install` and `npm run dev` are equivalent.
 
 ```powershell
 cd frontend
-& ..\.tools\node-v24.24.0-win-x64\npm.cmd run build
+npm run build
 ```
 
 Output goes to `frontend/dist/` (ignored). `npm run preview` serves the built output locally.
@@ -366,8 +366,8 @@ Error conventions:
 
 | Asset | Location | Type / status | Used by |
 |---|---|---|---|
-| Stored mandi observations | `data/cropwise.sqlite3` (ignored, local) | Reported AGMARKNET market quotes; one-day local snapshot (`2026-12-21`); app assumes ₹/quintal; flagged conflicts retained | Mandi Insights, Market Intelligence, Cost & Return, autocomplete |
-| Source mandi file | `data/input/*.csv` / `*.xlsx` (ignored, local) | Local AGMARKNET source snapshots (current local snapshot is `data/input/.csv`) | `mandi_import` CLI |
+| Stored mandi observations | `data/cropwise.sqlite3` (tracked) | Reported AGMARKNET market quotes; one-day snapshot (`2026-12-21`); app assumes ₹/quintal; flagged conflicts retained | Mandi Insights, Market Intelligence, Cost & Return, autocomplete |
+| AGMARKNET source snapshot | `data/input/agmarknet_mandi_prices_2026-12-21.csv` (tracked) | 17,315-row AGMARKNET source CSV for the stored mandi database; other files under `data/input/` are ignored | `mandi_import` CLI, reproducibility |
 | Tracked mandi sample | `data/sample/mandi_sample.csv` (tracked) | 3-row AGMARKNET-format CSV for fresh clones and importer checks | `mandi_import` CLI, onboarding |
 | ML catalogue crop profiles | `data/synthetic_india_v1/crop_profiles.json` (tracked) | 50 crop entries with categories, durations, valid state/season mappings; used as ML catalogue and simulator input | ML catalogue, ML feature mapping |
 | ML catalogue region profiles | `data/synthetic_india_v1/region_profiles.json` (tracked) | 36 states/UTs, 124 real districts, region groups, agro-climatic zones, soil context; 746 valid crop×state×season combos total | ML catalogue, weather geography catalogue |
@@ -477,8 +477,9 @@ CropWise AI/
 │  ├─ vite.config.ts / tsconfig.json / index.html
 │  └─ README.md
 ├─ data/
-│  ├─ cropwise.sqlite3           # local, ignored
-│  ├─ input/                     # local source snapshots (CSV/XLSX), ignored
+│  ├─ cropwise.sqlite3           # tracked runtime mandi database
+│  ├─ input/
+│  │  └─ agmarknet_mandi_prices_2026-12-21.csv  # tracked source snapshot
 │  ├─ sample/
 │  │  └─ mandi_sample.csv        # tracked 3-row sample for fresh clones
 │  └─ synthetic_india_v1/        # tracked crop/region profiles; other synthetic files local
@@ -566,7 +567,7 @@ For methodology, metrics, and limitations, see `ml/phase2_crop_success/PHASE2_SU
 
 | Symptom | Likely cause / fix |
 |---|---|
-| Mandi screens show database error / `503` | `data/cropwise.sqlite3` missing or unreadable. Run the importer with `PYTHONPATH` set to `backend`, using the tracked sample `data/sample/mandi_sample.csv` or your own CSV/XLSX (Section 2). |
+| Mandi screens show database error / `503` | `data/cropwise.sqlite3` missing or unreadable. Restore it from Git or import the tracked AGMARKNET snapshot/sample into a new local database with `PYTHONPATH` set to `backend` (Section 2). |
 | `AGMARKNET is not configured` on `/api/v1/market-prices` | `DATA_GOV_IN_API_KEY` missing in `.env`; restart backend. Not needed for stored-data UI mode. |
 | ML screens show catalogue/model unavailable | Ensure both profile JSONs and joblib artifacts exist and backend dependencies (`scikit-learn`, joblib as installed via requirements) are present. Check backend logs. |
 | `422` on crop recommendation/evaluation | State/district/season/crop combination is not in the synthetic catalogue, or sowing date is in the future. Use the constrained selectors. |
@@ -574,17 +575,17 @@ For methodology, metrics, and limitations, see `ml/phase2_crop_success/PHASE2_SU
 | Frontend loads but API calls fail | Backend not running on `127.0.0.1:8000`, or frontend not served through Vite proxy. Start backend first. |
 | Live data toggle causes unexpected Rajasthan results | `/api/v1/market-prices` defaults `state` to `Rajasthan` when omitted, and requires a valid data.gov.in key. |
 | Location/fields reappear after reload | Expected behavior is a clean state. Check for stale app code or browser extension autofill; the app clears legacy key and disables autocomplete. |
-| `npm run dev` unavailable | Ensure `.tools` Node or system Node ≥22.12 is on `PATH`; install dependencies with `npm install`. |
+| `npm run dev` unavailable | Install Node.js ≥22.12 on `PATH` (fresh clones do not include `.tools`); install dependencies with `npm install`. |
 
 ---
 
 ## 11. Git, secrets, and ignored local files
 
 - **Secrets:** `.env` is ignored; `.env.example` is tracked and must stay blank. Do not print or commit `DATA_GOV_IN_API_KEY` or any future key.
-- **Ignored by `.gitignore`:** `.venv/`, `.tools/`, `.tmp/`, `__pycache__/`, `node_modules/`, `dist/`, `*.tsbuildinfo`, `.env*` (except `.env.example`), `*.sqlite3`, `*.db`, weather cache, `data/models/`, `data/*` (except the two runtime profile JSONs under `data/synthetic_india_v1/` and `data/sample/mandi_sample.csv`), `best_model_raw.joblib`, `research/`, and all `*.md` files except `PROJECT_OVERVIEW.md`.
+- **Ignored by `.gitignore`:** `.venv/`, `.tools/`, `.tmp/`, `__pycache__/`, `node_modules/`, `dist/`, `*.tsbuildinfo`, `.env*` (except `.env.example`), `*.sqlite3` (except `data/cropwise.sqlite3`), `*.db`, weather cache, `data/models/`, `data/*` (except the two runtime profile JSONs under `data/synthetic_india_v1/`, `data/sample/mandi_sample.csv`, `data/cropwise.sqlite3`, and `data/input/agmarknet_mandi_prices_2026-12-21.csv`), `best_model_raw.joblib`, `research/`, and all `*.md` files except `PROJECT_OVERVIEW.md`.
 - **This document is tracked:** `.gitignore` ignores `*.md` but allowlists `!PROJECT_OVERVIEW.md`, so this living document is versioned while other root Markdown notes stay local/ignored.
-- **Tracked runtime essentials:** `data/synthetic_india_v1/crop_profiles.json`, `data/synthetic_india_v1/region_profiles.json`, `data/sample/mandi_sample.csv`, Crop Success and Yield Prediction model artifacts and metadata, frontend/backend code and tests, `.env.example`, config files.
-- **Local-only essentials:** the SQLite database, `data/input/` source snapshots, synthetic training CSVs, generated reports, `.venv`, `.tools`, `node_modules`.
+- **Tracked runtime essentials:** `data/cropwise.sqlite3`, `data/input/agmarknet_mandi_prices_2026-12-21.csv`, `data/synthetic_india_v1/crop_profiles.json`, `data/synthetic_india_v1/region_profiles.json`, `data/sample/mandi_sample.csv`, Crop Success and Yield Prediction model artifacts and metadata, frontend/backend code and tests, `.env.example`, config files.
+- **Local-only essentials:** other `data/input/` source snapshots, synthetic training CSVs, generated reports, `.venv`, `.tools`, `node_modules`.
 
 ---
 
