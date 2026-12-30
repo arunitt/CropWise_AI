@@ -37,5 +37,11 @@ data/synthetic_india_v1/*
 data/sample/*
 !data/sample/mandi_sample.csv
 
+# Tracked runtime data for fresh clones
+!data/cropwise.sqlite3
+!data/input/
+data/input/*
+!data/input/agmarknet_mandi_prices_2026-12-21.csv
+
 # Exclude unused model artifacts
 ml/phase2_crop_success/artifacts/best_model_raw.joblib
