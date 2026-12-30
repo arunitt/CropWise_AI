@@ -25,7 +25,8 @@ data/models/
 # Local project documentation and research
 *.md
 !PROJECT_OVERVIEW.md
-research/
+research/*
+!research/rajasthan_wheat_district_coordinates.csv
 
 # Local datasets and database
 data/*
