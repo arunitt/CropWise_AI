@@ -376,7 +376,8 @@ Error conventions:
 | Yield Prediction dataset | `ml/phase3_yield_prediction/data/phase3_yield_dataset.csv` (generated locally; not present until generation runs) | 10,000 synthetic paired records (5,000 scenarios × before_sowing/during_growth) | Offline Yield Prediction model training only; not required at runtime |
 | Yield Prediction model artifacts | `ml/phase3_yield_prediction/models/` (tracked) | `best_yield_model.joblib`, `model_metadata.json` | Yield Prediction evaluation |
 | Weather data | External Open-Meteo | Model forecasts, historical reanalysis, archived forecasts; not field observations | Weather Insights, Dashboard weather |
-| Historical research data/docs | `research/`, root `*.md` (local, ignored) | Wheat/DES/ERA5 research panels, audits, experiments, reports; not used by the running app | Documentation and offline analysis |
+| Historical research data/docs | `research/` (local, ignored), root `*.md` (local, ignored) | Wheat/DES/ERA5 research panels, audits, experiments, reports; not used by the running app | Documentation and offline analysis |
+| Rajasthan district coordinate fallback | `research/rajasthan_wheat_district_coordinates.csv` (tracked) | Verified city/headquarters proxy coordinates used when a Rajasthan district is resolved through the district fallback endpoint | Weather district fallback |
 
 Notes:
 
@@ -486,7 +487,7 @@ CropWise AI/
 ├─ ml/
 │  ├─ phase2_crop_success/       # Crop Success model: feature config, training/ranking scripts, artifacts, summary
 │  └─ phase3_yield_prediction/   # Yield Prediction model: data generation, training, evaluation, models, summary
-├─ research/                     # local-only research scripts/data/reports (ignored)
+├─ research/                     # local research, except tracked rajasthan_wheat_district_coordinates.csv
 ├─ *.md                          # local project docs (ignored by current .gitignore)
 ├─ .env.example                  # tracked placeholder template
 ├─ .env                          # local secrets, ignored
@@ -582,10 +583,10 @@ For methodology, metrics, and limitations, see `ml/phase2_crop_success/PHASE2_SU
 ## 11. Git, secrets, and ignored local files
 
 - **Secrets:** `.env` is ignored; `.env.example` is tracked and must stay blank. Do not print or commit `DATA_GOV_IN_API_KEY` or any future key.
-- **Ignored by `.gitignore`:** `.venv/`, `.tools/`, `.tmp/`, `__pycache__/`, `node_modules/`, `dist/`, `*.tsbuildinfo`, `.env*` (except `.env.example`), `*.sqlite3` (except `data/cropwise.sqlite3`), `*.db`, weather cache, `data/models/`, `data/*` (except the two runtime profile JSONs under `data/synthetic_india_v1/`, `data/sample/mandi_sample.csv`, `data/cropwise.sqlite3`, and `data/input/agmarknet_mandi_prices_2026-12-21.csv`), `best_model_raw.joblib`, `research/`, and all `*.md` files except `PROJECT_OVERVIEW.md`.
+- **Ignored by `.gitignore`:** `.venv/`, `.tools/`, `.tmp/`, `__pycache__/`, `node_modules/`, `dist/`, `*.tsbuildinfo`, `.env*` (except `.env.example`), `*.sqlite3` (except `data/cropwise.sqlite3`), `*.db`, weather cache, `data/models/`, `data/*` (except the two runtime profile JSONs under `data/synthetic_india_v1/`, `data/sample/mandi_sample.csv`, `data/cropwise.sqlite3`, and `data/input/agmarknet_mandi_prices_2026-12-21.csv`), `best_model_raw.joblib`, `research/*` (except `research/rajasthan_wheat_district_coordinates.csv`), and all `*.md` files except `PROJECT_OVERVIEW.md`.
 - **This document is tracked:** `.gitignore` ignores `*.md` but allowlists `!PROJECT_OVERVIEW.md`, so this living document is versioned while other root Markdown notes stay local/ignored.
-- **Tracked runtime essentials:** `data/cropwise.sqlite3`, `data/input/agmarknet_mandi_prices_2026-12-21.csv`, `data/synthetic_india_v1/crop_profiles.json`, `data/synthetic_india_v1/region_profiles.json`, `data/sample/mandi_sample.csv`, Crop Success and Yield Prediction model artifacts and metadata, frontend/backend code and tests, `.env.example`, config files.
-- **Local-only essentials:** other `data/input/` source snapshots, synthetic training CSVs, generated reports, `.venv`, `.tools`, `node_modules`.
+- **Tracked runtime essentials:** `data/cropwise.sqlite3`, `data/input/agmarknet_mandi_prices_2026-12-21.csv`, `research/rajasthan_wheat_district_coordinates.csv`, `data/synthetic_india_v1/crop_profiles.json`, `data/synthetic_india_v1/region_profiles.json`, `data/sample/mandi_sample.csv`, Crop Success and Yield Prediction model artifacts and metadata, frontend/backend code and tests, `.env.example`, config files.
+- **Local-only essentials:** other `data/input/` source snapshots, other `research/` files, synthetic training CSVs, generated reports, `.venv`, `.tools`, `node_modules`.
 
 ---
 
