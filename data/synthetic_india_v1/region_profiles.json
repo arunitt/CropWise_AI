@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0.0",
+  "note": "Representative regional agro-climatic envelopes for all 36 Indian States and Union Territories. Values are seasonal baseline approximations for rule-based synthetic simulation, NOT weather-station observations or official district climate normals.",
+  "regions": [
+    {
+      "state": "Andhra Pradesh", "iso_code": "IN-AP", "region_group": "South", "agro_zone": "Southern Plateau & Coastal Plains",
+      "districts": [["Guntur", 16.3067, 80.4365], ["Kurnool", 15.8281, 78.0373], ["East Godavari", 16.9891, 82.2475], ["Anantapur", 14.6819, 77.6006]],
+      "soil_groups": ["Black", "Red", "Alluvial"], "textures": ["Clay Loam", "Sandy Loam", "Clay", "Loam"], "ph_range": [6.0, 8.1],
+      "seasons": {
+        "Kharif": {"temp_mean": 29.5, "temp_range": 8.0, "rain_mm": 640, "humidity": 74, "solar": 18.2, "et0_day": 4.9, "wind": 3.1, "cloud": 62},
+        "Rabi":   {"temp_mean": 24.5, "temp_range": 10.5, "rain_mm": 185, "humidity": 63, "solar": 19.6, "et0_day": 4.4, "wind": 2.4, "cloud": 30},
+        "Zaid":   {"temp_mean": 33.0, "temp_range": 11.0, "rain_mm": 90, "humidity": 52, "solar": 22.8, "et0_day": 6.4, "wind": 3.4, "cloud": 24},
+        "Perennial": {"temp_mean": 28.4, "temp_range": 9.5, "rain_mm": 940, "humidity": 68, "solar": 19.8, "et0_day": 5.0, "wind": 2.9, "cloud": 44}
+      }
+    },
+    {
+      "state": "Arunachal Pradesh", "iso_code": "IN-AR", "region_group": "North-East", "agro_zone": "Eastern Himalayan Hills",
+      "districts": [["Papum Pare", 27.1004, 93.6167], ["West Siang", 28.1763, 94.7976], ["Lower Subansiri", 27.5449, 93.8196], ["East Siang", 28.0619, 95.3260]],
+      "soil_groups": ["Red", "Other"], "textures": ["Sandy Loam", "Loam", "Clay Loam"], "ph_range": [4.6, 6.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 23.0, "temp_range": 7.5, "rain_mm": 1950, "humidity": 84, "solar": 14.5, "et0_day": 3.5, "wind": 1.8, "cloud": 78},
+        "Rabi":   {"temp_mean": 14.0, "temp_range": 9.5, "rain_mm": 280, "humidity": 72, "solar": 15.2, "et0_day": 2.6, "wind": 1.6, "cloud": 42},
+        "Zaid":   {"temp_mean": 20.5, "temp_range": 8.0, "rain_mm": 620, "humidity": 78, "solar": 16.0, "et0_day": 3.4, "wind": 2.0, "cloud": 65},
+        "Perennial": {"temp_mean": 19.2, "temp_range": 8.5, "rain_mm": 2750, "humidity": 80, "solar": 15.0, "et0_day": 3.2, "wind": 1.8, "cloud": 64}
+      }
+    },
+    {
+      "state": "Assam", "iso_code": "IN-AS", "region_group": "North-East", "agro_zone": "Brahmaputra & Barak Valleys",
+      "districts": [["Dibrugarh", 27.4728, 94.9120], ["Jorhat", 26.7509, 94.2037], ["Kamrup", 26.1445, 91.7362], ["Nagaon", 26.3480, 92.6840]],
+      "soil_groups": ["Alluvial", "Red"], "textures": ["Silt Loam", "Loam", "Sandy Loam", "Clay Loam"], "ph_range": [4.6, 6.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 27.8, "temp_range": 6.5, "rain_mm": 1650, "humidity": 86, "solar": 15.5, "et0_day": 3.8, "wind": 1.9, "cloud": 78},
+        "Rabi":   {"temp_mean": 18.8, "temp_range": 10.5, "rain_mm": 155, "humidity": 76, "solar": 16.4, "et0_day": 2.8, "wind": 1.5, "cloud": 36},
+        "Zaid":   {"temp_mean": 25.0, "temp_range": 8.0, "rain_mm": 540, "humidity": 79, "solar": 17.0, "et0_day": 3.9, "wind": 2.3, "cloud": 60},
+        "Perennial": {"temp_mean": 24.0, "temp_range": 8.2, "rain_mm": 2350, "humidity": 82, "solar": 16.1, "et0_day": 3.5, "wind": 1.9, "cloud": 58}
+      }
+    },
+    {
+      "state": "Bihar", "iso_code": "IN-BR", "region_group": "East", "agro_zone": "Middle Gangetic Plains",
+      "districts": [["Patna", 25.5941, 85.1376], ["Muzaffarpur", 26.1209, 85.3647], ["Nalanda", 25.1368, 85.4438], ["Bhagalpur", 25.2425, 86.9842]],
+      "soil_groups": ["Alluvial"], "textures": ["Silt Loam", "Loam", "Clay Loam", "Sandy Loam"], "ph_range": [6.3, 8.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 29.8, "temp_range": 7.5, "rain_mm": 980, "humidity": 81, "solar": 17.2, "et0_day": 4.4, "wind": 2.3, "cloud": 69},
+        "Rabi":   {"temp_mean": 18.2, "temp_range": 12.5, "rain_mm": 65, "humidity": 65, "solar": 16.8, "et0_day": 3.1, "wind": 1.9, "cloud": 24},
+        "Zaid":   {"temp_mean": 31.8, "temp_range": 12.5, "rain_mm": 110, "humidity": 50, "solar": 22.0, "et0_day": 5.9, "wind": 2.9, "cloud": 26},
+        "Perennial": {"temp_mean": 26.2, "temp_range": 10.5, "rain_mm": 1160, "humidity": 71, "solar": 18.1, "et0_day": 4.3, "wind": 2.3, "cloud": 44}
+      }
+    },
+    {
+      "state": "Chhattisgarh", "iso_code": "IN-CG", "region_group": "Central", "agro_zone": "Eastern Plateau & Plains",
+      "districts": [["Raipur", 21.2514, 81.6296], ["Bilaspur", 22.0797, 82.1409], ["Durg", 21.1904, 81.2849], ["Bastar", 19.1071, 81.9535]],
+      "soil_groups": ["Red", "Black", "Alluvial"], "textures": ["Clay Loam", "Sandy Loam", "Clay", "Loam"], "ph_range": [5.5, 7.6],
+      "seasons": {
+        "Kharif": {"temp_mean": 28.0, "temp_range": 7.5, "rain_mm": 1180, "humidity": 82, "solar": 16.2, "et0_day": 4.1, "wind": 2.4, "cloud": 74},
+        "Rabi":   {"temp_mean": 20.5, "temp_range": 12.5, "rain_mm": 55, "humidity": 58, "solar": 18.5, "et0_day": 3.8, "wind": 1.8, "cloud": 20},
+        "Zaid":   {"temp_mean": 33.5, "temp_range": 12.5, "rain_mm": 70, "humidity": 40, "solar": 22.8, "et0_day": 6.4, "wind": 2.8, "cloud": 18},
+        "Perennial": {"temp_mean": 26.8, "temp_range": 10.5, "rain_mm": 1310, "humidity": 65, "solar": 18.6, "et0_day": 4.5, "wind": 2.3, "cloud": 42}
+      }
+    },
+    {
+      "state": "Goa", "iso_code": "IN-GA", "region_group": "West", "agro_zone": "West Coast Plains & Ghats",
+      "districts": [["North Goa", 15.5450, 73.8550], ["South Goa", 15.2726, 74.0840]],
+      "soil_groups": ["Red", "Other"], "textures": ["Sandy Loam", "Loam", "Clay Loam"], "ph_range": [4.9, 6.4],
+      "seasons": {
+        "Kharif": {"temp_mean": 27.2, "temp_range": 5.5, "rain_mm": 2650, "humidity": 88, "solar": 14.8, "et0_day": 3.6, "wind": 3.4, "cloud": 84},
+        "Rabi":   {"temp_mean": 26.2, "temp_range": 9.5, "rain_mm": 125, "humidity": 68, "solar": 20.2, "et0_day": 4.6, "wind": 2.3, "cloud": 26},
+        "Zaid":   {"temp_mean": 29.6, "temp_range": 7.5, "rain_mm": 145, "humidity": 72, "solar": 21.8, "et0_day": 5.2, "wind": 2.9, "cloud": 35},
+        "Perennial": {"temp_mean": 27.4, "temp_range": 7.4, "rain_mm": 2920, "humidity": 78, "solar": 18.2, "et0_day": 4.3, "wind": 2.9, "cloud": 52}
+      }
+    },
+    {
+      "state": "Gujarat", "iso_code": "IN-GJ", "region_group": "West", "agro_zone": "Gujarat Plains & Hills",
+      "districts": [["Rajkot", 22.3039, 70.8022], ["Anand", 22.5645, 72.9289], ["Banaskantha", 24.1714, 72.4383], ["Surat", 21.1702, 72.8311]],
+      "soil_groups": ["Black", "Alluvial", "Desert Soil", "Saline/Alkaline"], "textures": ["Sandy Loam", "Clay Loam", "Clay", "Loamy Sand"], "ph_range": [6.8, 8.5],
+      "seasons": {
+        "Kharif": {"temp_mean": 29.6, "temp_range": 7.5, "rain_mm": 720, "humidity": 75, "solar": 18.0, "et0_day": 4.9, "wind": 3.5, "cloud": 64},
+        "Rabi":   {"temp_mean": 21.5, "temp_range": 13.5, "rain_mm": 20, "humidity": 49, "solar": 19.6, "et0_day": 4.1, "wind": 2.3, "cloud": 14},
+        "Zaid":   {"temp_mean": 32.8, "temp_range": 12.5, "rain_mm": 18, "humidity": 42, "solar": 23.6, "et0_day": 6.6, "wind": 3.5, "cloud": 12},
+        "Perennial": {"temp_mean": 27.6, "temp_range": 11.0, "rain_mm": 760, "humidity": 59, "solar": 20.0, "et0_day": 5.1, "wind": 3.1, "cloud": 34}
+      }
+    },
+    {
+      "state": "Haryana", "iso_code": "IN-HR", "region_group": "North", "agro_zone": "Trans-Gangetic Plains",
+      "districts": [["Karnal", 29.6857, 76.9905], ["Hisar", 29.1492, 75.7217], ["Sirsa", 29.5349, 75.0289], ["Rohtak", 28.8955, 76.6066]],
+      "soil_groups": ["Alluvial", "Saline/Alkaline"], "textures": ["Loam", "Sandy Loam", "Clay Loam", "Loamy Sand"], "ph_range": [7.0, 8.6],
+      "seasons": {
+        "Kharif": {"temp_mean": 30.8, "temp_range": 8.5, "rain_mm": 520, "humidity": 68, "solar": 19.2, "et0_day": 5.3, "wind": 2.6, "cloud": 52},
+        "Rabi":   {"temp_mean": 16.0, "temp_range": 13.0, "rain_mm": 75, "humidity": 63, "solar": 15.8, "et0_day": 2.8, "wind": 2.0, "cloud": 22},
+        "Zaid":   {"temp_mean": 32.5, "temp_range": 13.5, "rain_mm": 60, "humidity": 38, "solar": 23.4, "et0_day": 6.8, "wind": 3.2, "cloud": 18},
+        "Perennial": {"temp_mean": 25.0, "temp_range": 11.8, "rain_mm": 655, "humidity": 59, "solar": 18.9, "et0_day": 4.6, "wind": 2.5, "cloud": 32}
+      }
+    },
+    {
+      "state": "Himachal Pradesh", "iso_code": "IN-HP", "region_group": "North", "agro_zone": "Western Himalayan Hills",
+      "districts": [["Shimla", 31.1048, 77.1734], ["Kullu", 31.9579, 77.1095], ["Kangra", 32.0998, 76.2691], ["Mandi", 31.7087, 76.9320]],
+      "soil_groups": ["Alluvial", "Other"], "textures": ["Loam", "Sandy Loam", "Silt Loam"], "ph_range": [5.5, 6.9],
+      "seasons": {
+        "Kharif": {"temp_mean": 20.5, "temp_range": 8.0, "rain_mm": 1050, "humidity": 78, "solar": 16.6, "et0_day": 3.4, "wind": 2.0, "cloud": 66},
+        "Rabi":   {"temp_mean": 9.8, "temp_range": 9.5, "rain_mm": 280, "humidity": 62, "solar": 14.5, "et0_day": 2.0, "wind": 2.2, "cloud": 38},
+        "Zaid":   {"temp_mean": 18.8, "temp_range": 10.5, "rain_mm": 185, "humidity": 54, "solar": 21.0, "et0_day": 4.1, "wind": 2.5, "cloud": 34},
+        "Perennial": {"temp_mean": 15.8, "temp_range": 9.2, "rain_mm": 1480, "humidity": 67, "solar": 16.8, "et0_day": 3.0, "wind": 2.2, "cloud": 48}
+      }
+    },
+    {
+      "state": "Jharkhand", "iso_code": "IN-JH", "region_group": "East", "agro_zone": "Eastern Plateau & Hills",
+      "districts": [["Ranchi", 23.3441, 85.3096], ["Hazaribagh", 23.9925, 85.3637], ["East Singhbhum", 22.8046, 86.2029], ["Dumka", 24.2678, 87.2485]],
+      "soil_groups": ["Red", "Alluvial"], "textures": ["Sandy Loam", "Loam", "Clay Loam"], "ph_range": [5.2, 6.8],
+      "seasons": {
+        "Kharif": {"temp_mean": 26.8, "temp_range": 7.5, "rain_mm": 1120, "humidity": 81, "solar": 16.5, "et0_day": 4.0, "wind": 2.2, "cloud": 72},
+        "Rabi":   {"temp_mean": 18.2, "temp_range": 12.0, "rain_mm": 75, "humidity": 58, "solar": 17.8, "et0_day": 3.3, "wind": 1.8, "cloud": 22},
+        "Zaid":   {"temp_mean": 30.8, "temp_range": 12.0, "rain_mm": 110, "humidity": 46, "solar": 22.0, "et0_day": 5.7, "wind": 2.6, "cloud": 25},
+        "Perennial": {"temp_mean": 24.6, "temp_range": 10.2, "rain_mm": 1310, "humidity": 65, "solar": 18.2, "et0_day": 4.1, "wind": 2.2, "cloud": 43}
+      }
+    },
+    {
+      "state": "Karnataka", "iso_code": "IN-KA", "region_group": "South", "agro_zone": "Southern Plateau & Malnad/Coast",
+      "districts": [["Kodagu", 12.3375, 75.8069], ["Belagavi", 15.8497, 74.4977], ["Mandya", 12.5218, 76.8951], ["Dharwad", 15.4589, 75.0078]],
+      "soil_groups": ["Red", "Black", "Other"], "textures": ["Loam", "Clay Loam", "Sandy Loam", "Clay"], "ph_range": [5.4, 7.8],
+      "seasons": {
+        "Kharif": {"temp_mean": 25.0, "temp_range": 7.5, "rain_mm": 980, "humidity": 79, "solar": 16.5, "et0_day": 3.9, "wind": 3.1, "cloud": 72},
+        "Rabi":   {"temp_mean": 23.0, "temp_range": 11.5, "rain_mm": 180, "humidity": 59, "solar": 20.0, "et0_day": 4.4, "wind": 2.3, "cloud": 28},
+        "Zaid":   {"temp_mean": 28.4, "temp_range": 11.5, "rain_mm": 140, "humidity": 54, "solar": 22.4, "et0_day": 5.6, "wind": 2.8, "cloud": 30},
+        "Perennial": {"temp_mean": 25.1, "temp_range": 9.8, "rain_mm": 1350, "humidity": 67, "solar": 19.1, "et0_day": 4.4, "wind": 2.7, "cloud": 46}
+      }
+    },
+    {
+      "state": "Kerala", "iso_code": "IN-KL", "region_group": "South", "agro_zone": "West Coast & Western Ghats",
+      "districts": [["Idukki", 9.8494, 76.9801], ["Kottayam", 9.5916, 76.5222], ["Wayanad", 11.6854, 76.1320], ["Palakkad", 10.7867, 76.6548]],
+      "soil_groups": ["Red", "Alluvial", "Other"], "textures": ["Loam", "Sandy Loam", "Clay Loam"], "ph_range": [4.6, 6.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 26.2, "temp_range": 5.5, "rain_mm": 2100, "humidity": 87, "solar": 14.5, "et0_day": 3.5, "wind": 2.6, "cloud": 80},
+        "Rabi":   {"temp_mean": 25.8, "temp_range": 8.0, "rain_mm": 480, "humidity": 76, "solar": 19.2, "et0_day": 4.2, "wind": 2.1, "cloud": 42},
+        "Zaid":   {"temp_mean": 28.4, "temp_range": 7.5, "rain_mm": 360, "humidity": 75, "solar": 20.6, "et0_day": 4.8, "wind": 2.4, "cloud": 45},
+        "Perennial": {"temp_mean": 26.5, "temp_range": 6.8, "rain_mm": 2880, "humidity": 80, "solar": 17.6, "et0_day": 4.0, "wind": 2.4, "cloud": 58}
+      }
+    },
+    {
+      "state": "Madhya Pradesh", "iso_code": "IN-MP", "region_group": "Central", "agro_zone": "Central Plateau & Hills",
+      "districts": [["Indore", 22.7196, 75.8577], ["Sehore", 23.2032, 77.0844], ["Ujjain", 23.1765, 75.7885], ["Hoshangabad", 22.7470, 77.7277]],
+      "soil_groups": ["Black", "Alluvial", "Red"], "textures": ["Clay Loam", "Clay", "Loam", "Sandy Loam"], "ph_range": [6.5, 8.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 27.6, "temp_range": 7.5, "rain_mm": 980, "humidity": 79, "solar": 16.6, "et0_day": 4.2, "wind": 2.8, "cloud": 70},
+        "Rabi":   {"temp_mean": 19.0, "temp_range": 13.5, "rain_mm": 40, "humidity": 52, "solar": 18.6, "et0_day": 3.6, "wind": 1.9, "cloud": 18},
+        "Zaid":   {"temp_mean": 32.8, "temp_range": 13.5, "rain_mm": 35, "humidity": 34, "solar": 23.4, "et0_day": 6.8, "wind": 3.0, "cloud": 14},
+        "Perennial": {"temp_mean": 25.8, "temp_range": 11.2, "rain_mm": 1060, "humidity": 59, "solar": 19.0, "et0_day": 4.6, "wind": 2.5, "cloud": 38}
+      }
+    },
+    {
+      "state": "Maharashtra", "iso_code": "IN-MH", "region_group": "West", "agro_zone": "Western Plateau & Konkan",
+      "districts": [["Nashik", 19.9975, 73.7898], ["Pune", 18.5204, 73.8567], ["Nagpur", 21.1458, 79.0882], ["Kolhapur", 16.7050, 74.2433]],
+      "soil_groups": ["Black", "Red", "Other"], "textures": ["Clay Loam", "Clay", "Loam", "Sandy Loam"], "ph_range": [6.3, 8.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 26.8, "temp_range": 7.0, "rain_mm": 920, "humidity": 80, "solar": 16.4, "et0_day": 4.0, "wind": 3.2, "cloud": 73},
+        "Rabi":   {"temp_mean": 22.0, "temp_range": 13.5, "rain_mm": 65, "humidity": 52, "solar": 19.6, "et0_day": 4.2, "wind": 2.0, "cloud": 20},
+        "Zaid":   {"temp_mean": 31.2, "temp_range": 13.0, "rain_mm": 45, "humidity": 40, "solar": 23.0, "et0_day": 6.2, "wind": 2.9, "cloud": 18},
+        "Perennial": {"temp_mean": 26.0, "temp_range": 10.8, "rain_mm": 1040, "humidity": 61, "solar": 19.2, "et0_day": 4.6, "wind": 2.7, "cloud": 40}
+      }
+    },
+    {
+      "state": "Manipur", "iso_code": "IN-MN", "region_group": "North-East", "agro_zone": "Eastern Himalayan Hills",
+      "districts": [["Imphal West", 24.8170, 93.9368], ["Thoubal", 24.6340, 93.9985], ["Bishnupur", 24.6285, 93.7652]],
+      "soil_groups": ["Alluvial", "Red"], "textures": ["Clay Loam", "Loam", "Silt Loam"], "ph_range": [4.9, 6.4],
+      "seasons": {
+        "Kharif": {"temp_mean": 24.4, "temp_range": 7.0, "rain_mm": 1220, "humidity": 82, "solar": 15.8, "et0_day": 3.6, "wind": 1.8, "cloud": 74},
+        "Rabi":   {"temp_mean": 15.0, "temp_range": 12.0, "rain_mm": 135, "humidity": 71, "solar": 16.4, "et0_day": 2.6, "wind": 1.6, "cloud": 35},
+        "Zaid":   {"temp_mean": 22.8, "temp_range": 8.5, "rain_mm": 350, "humidity": 74, "solar": 17.5, "et0_day": 3.7, "wind": 2.1, "cloud": 55},
+        "Perennial": {"temp_mean": 20.6, "temp_range": 9.2, "rain_mm": 1690, "humidity": 76, "solar": 16.4, "et0_day": 3.3, "wind": 1.8, "cloud": 55}
+      }
+    },
+    {
+      "state": "Meghalaya", "iso_code": "IN-ML", "region_group": "North-East", "agro_zone": "Eastern Himalayan Hills",
+      "districts": [["East Khasi Hills", 25.5788, 91.8933], ["Ri-Bhoi", 25.9022, 91.8806], ["West Garo Hills", 25.5141, 90.2032]],
+      "soil_groups": ["Red", "Other"], "textures": ["Sandy Loam", "Loam", "Clay Loam"], "ph_range": [4.6, 5.9],
+      "seasons": {
+        "Kharif": {"temp_mean": 22.2, "temp_range": 6.5, "rain_mm": 2200, "humidity": 86, "solar": 14.0, "et0_day": 3.2, "wind": 2.1, "cloud": 80},
+        "Rabi":   {"temp_mean": 13.8, "temp_range": 9.5, "rain_mm": 180, "humidity": 73, "solar": 15.6, "et0_day": 2.5, "wind": 1.8, "cloud": 38},
+        "Zaid":   {"temp_mean": 20.8, "temp_range": 7.5, "rain_mm": 590, "humidity": 77, "solar": 16.2, "et0_day": 3.4, "wind": 2.2, "cloud": 60},
+        "Perennial": {"temp_mean": 18.8, "temp_range": 7.9, "rain_mm": 2950, "humidity": 80, "solar": 15.1, "et0_day": 3.0, "wind": 2.0, "cloud": 62}
+      }
+    },
+    {
+      "state": "Mizoram", "iso_code": "IN-MZ", "region_group": "North-East", "agro_zone": "Eastern Himalayan Hills",
+      "districts": [["Aizawl", 23.7271, 92.7176], ["Kolasib", 24.2246, 92.6776], ["Lunglei", 22.8878, 92.7347]],
+      "soil_groups": ["Red", "Other"], "textures": ["Sandy Loam", "Loam", "Clay Loam"], "ph_range": [4.7, 6.0],
+      "seasons": {
+        "Kharif": {"temp_mean": 24.0, "temp_range": 6.5, "rain_mm": 1880, "humidity": 84, "solar": 15.0, "et0_day": 3.4, "wind": 1.9, "cloud": 78},
+        "Rabi":   {"temp_mean": 16.4, "temp_range": 9.0, "rain_mm": 175, "humidity": 72, "solar": 16.6, "et0_day": 2.8, "wind": 1.6, "cloud": 36},
+        "Zaid":   {"temp_mean": 23.5, "temp_range": 7.5, "rain_mm": 480, "humidity": 74, "solar": 17.6, "et0_day": 3.8, "wind": 2.1, "cloud": 56},
+        "Perennial": {"temp_mean": 21.1, "temp_range": 7.7, "rain_mm": 2520, "humidity": 78, "solar": 16.2, "et0_day": 3.3, "wind": 1.9, "cloud": 58}
+      }
+    },
+    {
+      "state": "Nagaland", "iso_code": "IN-NL", "region_group": "North-East", "agro_zone": "Eastern Himalayan Hills",
+      "districts": [["Dimapur", 25.9091, 93.7266], ["Kohima", 25.6751, 94.1086], ["Mokokchung", 26.3220, 94.5130]],
+      "soil_groups": ["Red", "Alluvial"], "textures": ["Loam", "Sandy Loam", "Clay Loam"], "ph_range": [4.8, 6.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 23.6, "temp_range": 6.5, "rain_mm": 1600, "humidity": 84, "solar": 15.0, "et0_day": 3.4, "wind": 1.8, "cloud": 76},
+        "Rabi":   {"temp_mean": 14.5, "temp_range": 10.0, "rain_mm": 160, "humidity": 72, "solar": 16.0, "et0_day": 2.6, "wind": 1.6, "cloud": 36},
+        "Zaid":   {"temp_mean": 22.0, "temp_range": 8.0, "rain_mm": 430, "humidity": 75, "solar": 17.0, "et0_day": 3.6, "wind": 2.0, "cloud": 56},
+        "Perennial": {"temp_mean": 20.0, "temp_range": 8.2, "rain_mm": 2180, "humidity": 78, "solar": 15.8, "et0_day": 3.2, "wind": 1.8, "cloud": 58}
+      }
+    },
+    {
+      "state": "Odisha", "iso_code": "IN-OD", "region_group": "East", "agro_zone": "East Coast Plains & Hills",
+      "districts": [["Cuttack", 20.4625, 85.8830], ["Sambalpur", 21.4669, 83.9812], ["Koraput", 18.8135, 82.7123], ["Ganjam", 19.3870, 85.0500]],
+      "soil_groups": ["Red", "Alluvial", "Other"], "textures": ["Sandy Loam", "Loam", "Clay Loam", "Silt Loam"], "ph_range": [5.2, 7.1],
+      "seasons": {
+        "Kharif": {"temp_mean": 28.4, "temp_range": 6.5, "rain_mm": 1240, "humidity": 84, "solar": 16.0, "et0_day": 3.9, "wind": 2.7, "cloud": 76},
+        "Rabi":   {"temp_mean": 22.0, "temp_range": 11.5, "rain_mm": 100, "humidity": 65, "solar": 18.6, "et0_day": 3.9, "wind": 1.9, "cloud": 26},
+        "Zaid":   {"temp_mean": 31.8, "temp_range": 10.5, "rain_mm": 145, "humidity": 62, "solar": 21.8, "et0_day": 5.6, "wind": 3.0, "cloud": 32},
+        "Perennial": {"temp_mean": 27.0, "temp_range": 9.3, "rain_mm": 1480, "humidity": 72, "solar": 18.3, "et0_day": 4.3, "wind": 2.5, "cloud": 47}
+      }
+    },
+    {
+      "state": "Punjab", "iso_code": "IN-PB", "region_group": "North", "agro_zone": "Trans-Gangetic Plains",
+      "districts": [["Ludhiana", 30.9010, 75.8573], ["Amritsar", 31.6340, 74.8723], ["Patiala", 30.3398, 76.3869], ["Bathinda", 30.2110, 74.9455]],
+      "soil_groups": ["Alluvial"], "textures": ["Loam", "Sandy Loam", "Silt Loam", "Clay Loam"], "ph_range": [6.8, 8.4],
+      "seasons": {
+        "Kharif": {"temp_mean": 30.2, "temp_range": 8.5, "rain_mm": 540, "humidity": 69, "solar": 19.2, "et0_day": 5.2, "wind": 2.3, "cloud": 50},
+        "Rabi":   {"temp_mean": 15.2, "temp_range": 12.5, "rain_mm": 95, "humidity": 66, "solar": 15.4, "et0_day": 2.6, "wind": 1.9, "cloud": 25},
+        "Zaid":   {"temp_mean": 31.6, "temp_range": 13.5, "rain_mm": 55, "humidity": 40, "solar": 23.4, "et0_day": 6.6, "wind": 2.9, "cloud": 18},
+        "Perennial": {"temp_mean": 24.4, "temp_range": 11.4, "rain_mm": 690, "humidity": 61, "solar": 18.7, "et0_day": 4.5, "wind": 2.3, "cloud": 33}
+      }
+    },
+    {
+      "state": "Rajasthan", "iso_code": "IN-RJ", "region_group": "West", "agro_zone": "Western Dry & Semi-Arid Plains",
+      "districts": [["Jaipur", 26.9124, 75.7873], ["Jodhpur", 26.2389, 73.0243], ["Kota", 25.2138, 75.8648], ["Ganganagar", 29.9038, 73.8772], ["Jalore", 25.3448, 72.6164]],
+      "soil_groups": ["Desert Soil", "Alluvial", "Black", "Saline/Alkaline"], "textures": ["Sandy", "Loamy Sand", "Sandy Loam", "Loam", "Clay Loam"], "ph_range": [7.2, 8.7],
+      "seasons": {
+        "Kharif": {"temp_mean": 30.8, "temp_range": 8.5, "rain_mm": 430, "humidity": 63, "solar": 19.6, "et0_day": 5.6, "wind": 3.4, "cloud": 48},
+        "Rabi":   {"temp_mean": 17.8, "temp_range": 13.5, "rain_mm": 32, "humidity": 48, "solar": 17.4, "et0_day": 3.3, "wind": 2.1, "cloud": 15},
+        "Zaid":   {"temp_mean": 33.8, "temp_range": 13.5, "rain_mm": 22, "humidity": 30, "solar": 24.0, "et0_day": 7.2, "wind": 3.6, "cloud": 12},
+        "Perennial": {"temp_mean": 26.4, "temp_range": 11.7, "rain_mm": 485, "humidity": 49, "solar": 19.8, "et0_day": 5.1, "wind": 3.0, "cloud": 26}
+      }
+    },
+    {
+      "state": "Sikkim", "iso_code": "IN-SK", "region_group": "North-East", "agro_zone": "Eastern Himalayan Hills",
+      "districts": [["East Sikkim", 27.3389, 88.6065], ["West Sikkim", 27.2896, 88.2426], ["South Sikkim", 27.1670, 88.3627]],
+      "soil_groups": ["Red", "Other"], "textures": ["Loam", "Sandy Loam", "Silt Loam"], "ph_range": [4.6, 5.9],
+      "seasons": {
+        "Kharif": {"temp_mean": 19.4, "temp_range": 6.5, "rain_mm": 2150, "humidity": 87, "solar": 13.5, "et0_day": 2.9, "wind": 1.6, "cloud": 82},
+        "Rabi":   {"temp_mean": 11.2, "temp_range": 9.0, "rain_mm": 240, "humidity": 71, "solar": 14.8, "et0_day": 2.1, "wind": 1.5, "cloud": 42},
+        "Zaid":   {"temp_mean": 17.6, "temp_range": 7.5, "rain_mm": 590, "humidity": 78, "solar": 15.8, "et0_day": 3.1, "wind": 1.8, "cloud": 64},
+        "Perennial": {"temp_mean": 16.0, "temp_range": 7.6, "rain_mm": 2950, "humidity": 79, "solar": 14.5, "et0_day": 2.7, "wind": 1.6, "cloud": 64}
+      }
+    },
+    {
+      "state": "Tamil Nadu", "iso_code": "IN-TN", "region_group": "South", "agro_zone": "East Coast Plains & Western Ghats",
+      "districts": [["Coimbatore", 11.0168, 76.9558], ["Thanjavur", 10.7870, 79.1378], ["Madurai", 9.9252, 78.1198], ["Nilgiris", 11.4102, 76.6950]],
+      "soil_groups": ["Red", "Black", "Alluvial"], "textures": ["Sandy Loam", "Clay Loam", "Loam", "Clay"], "ph_range": [5.6, 8.0],
+      "seasons": {
+        "Kharif": {"temp_mean": 29.2, "temp_range": 8.0, "rain_mm": 430, "humidity": 69, "solar": 19.6, "et0_day": 5.1, "wind": 3.3, "cloud": 54},
+        "Rabi":   {"temp_mean": 25.4, "temp_range": 8.5, "rain_mm": 490, "humidity": 75, "solar": 18.2, "et0_day": 4.2, "wind": 2.5, "cloud": 48},
+        "Zaid":   {"temp_mean": 31.6, "temp_range": 9.5, "rain_mm": 120, "humidity": 62, "solar": 22.0, "et0_day": 5.8, "wind": 2.9, "cloud": 32},
+        "Perennial": {"temp_mean": 28.1, "temp_range": 8.6, "rain_mm": 1030, "humidity": 70, "solar": 19.6, "et0_day": 4.9, "wind": 2.9, "cloud": 46}
+      }
+    },
+    {
+      "state": "Telangana", "iso_code": "IN-TS", "region_group": "South", "agro_zone": "Southern Plateau",
+      "districts": [["Warangal", 17.9689, 79.5941], ["Nizamabad", 18.6725, 78.0941], ["Khammam", 17.2473, 80.1514], ["Karimnagar", 18.4386, 79.1288]],
+      "soil_groups": ["Red", "Black"], "textures": ["Sandy Loam", "Clay Loam", "Clay", "Loam"], "ph_range": [6.1, 8.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 28.6, "temp_range": 7.5, "rain_mm": 780, "humidity": 75, "solar": 17.5, "et0_day": 4.5, "wind": 2.9, "cloud": 66},
+        "Rabi":   {"temp_mean": 23.0, "temp_range": 12.5, "rain_mm": 75, "humidity": 55, "solar": 19.6, "et0_day": 4.2, "wind": 2.0, "cloud": 22},
+        "Zaid":   {"temp_mean": 33.4, "temp_range": 12.5, "rain_mm": 60, "humidity": 42, "solar": 23.0, "et0_day": 6.6, "wind": 2.9, "cloud": 20},
+        "Perennial": {"temp_mean": 27.6, "temp_range": 10.7, "rain_mm": 915, "humidity": 59, "solar": 19.7, "et0_day": 4.9, "wind": 2.6, "cloud": 38}
+      }
+    },
+    {
+      "state": "Tripura", "iso_code": "IN-TR", "region_group": "North-East", "agro_zone": "Eastern Hills & Plains",
+      "districts": [["West Tripura", 23.8315, 91.2868], ["Gomati", 23.5333, 91.4833], ["North Tripura", 24.3167, 92.1667]],
+      "soil_groups": ["Red", "Alluvial"], "textures": ["Sandy Loam", "Loam", "Clay Loam"], "ph_range": [4.8, 6.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 27.8, "temp_range": 6.5, "rain_mm": 1680, "humidity": 85, "solar": 15.8, "et0_day": 3.8, "wind": 2.0, "cloud": 76},
+        "Rabi":   {"temp_mean": 19.4, "temp_range": 11.0, "rain_mm": 145, "humidity": 72, "solar": 17.0, "et0_day": 3.0, "wind": 1.6, "cloud": 30},
+        "Zaid":   {"temp_mean": 27.0, "temp_range": 8.0, "rain_mm": 440, "humidity": 76, "solar": 18.2, "et0_day": 4.3, "wind": 2.4, "cloud": 54},
+        "Perennial": {"temp_mean": 24.6, "temp_range": 8.5, "rain_mm": 2250, "humidity": 79, "solar": 16.9, "et0_day": 3.6, "wind": 2.0, "cloud": 54}
+      }
+    },
+    {
+      "state": "Uttar Pradesh", "iso_code": "IN-UP", "region_group": "North", "agro_zone": "Upper & Middle Gangetic Plains",
+      "districts": [["Agra", 27.1767, 78.0081], ["Lucknow", 26.8467, 80.9462], ["Meerut", 28.9845, 77.7064], ["Varanasi", 25.3176, 82.9739], ["Bareilly", 28.3670, 79.4304]],
+      "soil_groups": ["Alluvial", "Saline/Alkaline"], "textures": ["Loam", "Silt Loam", "Sandy Loam", "Clay Loam"], "ph_range": [6.5, 8.4],
+      "seasons": {
+        "Kharif": {"temp_mean": 29.8, "temp_range": 7.5, "rain_mm": 820, "humidity": 77, "solar": 17.8, "et0_day": 4.6, "wind": 2.4, "cloud": 62},
+        "Rabi":   {"temp_mean": 17.2, "temp_range": 13.0, "rain_mm": 62, "humidity": 63, "solar": 16.4, "et0_day": 3.0, "wind": 1.9, "cloud": 22},
+        "Zaid":   {"temp_mean": 32.4, "temp_range": 13.5, "rain_mm": 50, "humidity": 40, "solar": 23.0, "et0_day": 6.5, "wind": 3.0, "cloud": 18},
+        "Perennial": {"temp_mean": 25.6, "temp_range": 11.2, "rain_mm": 935, "humidity": 63, "solar": 18.6, "et0_day": 4.4, "wind": 2.4, "cloud": 36}
+      }
+    },
+    {
+      "state": "Uttarakhand", "iso_code": "IN-UK", "region_group": "North", "agro_zone": "Western Himalayan Hills & Tarai",
+      "districts": [["Udham Singh Nagar", 28.9875, 79.4141], ["Nainital", 29.3803, 79.4636], ["Dehradun", 30.3165, 78.0322], ["Almora", 29.5892, 79.6467]],
+      "soil_groups": ["Alluvial", "Other"], "textures": ["Loam", "Silt Loam", "Sandy Loam"], "ph_range": [5.6, 7.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 24.0, "temp_range": 7.5, "rain_mm": 1350, "humidity": 82, "solar": 16.2, "et0_day": 3.6, "wind": 1.9, "cloud": 70},
+        "Rabi":   {"temp_mean": 12.6, "temp_range": 11.5, "rain_mm": 160, "humidity": 63, "solar": 15.2, "et0_day": 2.4, "wind": 1.9, "cloud": 30},
+        "Zaid":   {"temp_mean": 23.8, "temp_range": 11.5, "rain_mm": 160, "humidity": 50, "solar": 21.8, "et0_day": 4.9, "wind": 2.4, "cloud": 28},
+        "Perennial": {"temp_mean": 19.6, "temp_range": 10.1, "rain_mm": 1670, "humidity": 67, "solar": 17.1, "et0_day": 3.5, "wind": 2.0, "cloud": 44}
+      }
+    },
+    {
+      "state": "West Bengal", "iso_code": "IN-WB", "region_group": "East", "agro_zone": "Lower Gangetic Plains & Hills",
+      "districts": [["Bardhaman", 23.2324, 87.8615], ["Hooghly", 22.9012, 88.3968], ["Nadia", 23.4710, 88.5565], ["Darjeeling", 27.0410, 88.2663]],
+      "soil_groups": ["Alluvial", "Red"], "textures": ["Silt Loam", "Clay Loam", "Loam", "Sandy Loam"], "ph_range": [5.0, 7.2],
+      "seasons": {
+        "Kharif": {"temp_mean": 28.8, "temp_range": 6.0, "rain_mm": 1350, "humidity": 85, "solar": 15.8, "et0_day": 3.8, "wind": 2.3, "cloud": 76},
+        "Rabi":   {"temp_mean": 20.4, "temp_range": 11.5, "rain_mm": 90, "humidity": 67, "solar": 17.4, "et0_day": 3.3, "wind": 1.6, "cloud": 25},
+        "Zaid":   {"temp_mean": 30.2, "temp_range": 9.5, "rain_mm": 260, "humidity": 71, "solar": 20.4, "et0_day": 5.0, "wind": 2.9, "cloud": 44},
+        "Perennial": {"temp_mean": 26.2, "temp_range": 8.9, "rain_mm": 1700, "humidity": 75, "solar": 17.6, "et0_day": 3.9, "wind": 2.2, "cloud": 50}
+      }
+    },
+    {
+      "state": "Andaman and Nicobar Islands", "iso_code": "IN-AN", "region_group": "Islands", "agro_zone": "Island Region",
+      "districts": [["South Andaman", 11.6234, 92.7265], ["North and Middle Andaman", 12.6000, 92.8500], ["Nicobar", 7.1200, 93.7800]],
+      "soil_groups": ["Alluvial", "Red", "Other"], "textures": ["Sandy Loam", "Loam", "Clay Loam"], "ph_range": [5.0, 6.5],
+      "seasons": {
+        "Kharif": {"temp_mean": 27.2, "temp_range": 4.5, "rain_mm": 2050, "humidity": 88, "solar": 14.8, "et0_day": 3.6, "wind": 3.6, "cloud": 80},
+        "Rabi":   {"temp_mean": 26.8, "temp_range": 5.5, "rain_mm": 640, "humidity": 80, "solar": 18.6, "et0_day": 4.1, "wind": 2.8, "cloud": 46},
+        "Zaid":   {"temp_mean": 28.4, "temp_range": 5.5, "rain_mm": 450, "humidity": 79, "solar": 19.6, "et0_day": 4.5, "wind": 2.6, "cloud": 48},
+        "Perennial": {"temp_mean": 27.3, "temp_range": 5.1, "rain_mm": 3080, "humidity": 83, "solar": 17.4, "et0_day": 4.0, "wind": 3.0, "cloud": 60}
+      }
+    },
+    {
+      "state": "Chandigarh", "iso_code": "IN-CH", "region_group": "North", "agro_zone": "Trans-Gangetic Plains",
+      "districts": [["Chandigarh", 30.7333, 76.7794]],
+      "soil_groups": ["Alluvial"], "textures": ["Loam", "Sandy Loam", "Silt Loam"], "ph_range": [6.8, 8.1],
+      "seasons": {
+        "Kharif": {"temp_mean": 28.8, "temp_range": 8.0, "rain_mm": 780, "humidity": 74, "solar": 18.2, "et0_day": 4.7, "wind": 2.1, "cloud": 58},
+        "Rabi":   {"temp_mean": 15.2, "temp_range": 12.0, "rain_mm": 120, "humidity": 65, "solar": 15.6, "et0_day": 2.7, "wind": 1.9, "cloud": 26},
+        "Zaid":   {"temp_mean": 30.6, "temp_range": 13.0, "rain_mm": 85, "humidity": 42, "solar": 23.0, "et0_day": 6.2, "wind": 2.8, "cloud": 20},
+        "Perennial": {"temp_mean": 24.0, "temp_range": 10.9, "rain_mm": 985, "humidity": 62, "solar": 18.5, "et0_day": 4.3, "wind": 2.2, "cloud": 36}
+      }
+    },
+    {
+      "state": "Dadra and Nagar Haveli and Daman and Diu", "iso_code": "IN-DN", "region_group": "West", "agro_zone": "West Coast Plains",
+      "districts": [["Dadra and Nagar Haveli", 20.2666, 73.0166], ["Daman", 20.3974, 72.8328]],
+      "soil_groups": ["Black", "Alluvial"], "textures": ["Clay Loam", "Loam", "Sandy Loam"], "ph_range": [6.2, 7.6],
+      "seasons": {
+        "Kharif": {"temp_mean": 27.6, "temp_range": 5.5, "rain_mm": 2150, "humidity": 86, "solar": 15.2, "et0_day": 3.7, "wind": 3.3, "cloud": 80},
+        "Rabi":   {"temp_mean": 24.4, "temp_range": 11.0, "rain_mm": 25, "humidity": 60, "solar": 19.6, "et0_day": 4.4, "wind": 2.2, "cloud": 18},
+        "Zaid":   {"temp_mean": 29.8, "temp_range": 8.5, "rain_mm": 20, "humidity": 64, "solar": 22.6, "et0_day": 5.6, "wind": 2.9, "cloud": 22},
+        "Perennial": {"temp_mean": 26.9, "temp_range": 8.4, "rain_mm": 2195, "humidity": 71, "solar": 18.8, "et0_day": 4.4, "wind": 2.8, "cloud": 42}
+      }
+    },
+    {
+      "state": "Delhi", "iso_code": "IN-DL", "region_group": "North", "agro_zone": "Trans-Gangetic Plains",
+      "districts": [["North Delhi", 28.7500, 77.1500], ["South West Delhi", 28.5823, 77.0500]],
+      "soil_groups": ["Alluvial"], "textures": ["Loam", "Sandy Loam", "Silt Loam"], "ph_range": [7.0, 8.3],
+      "seasons": {
+        "Kharif": {"temp_mean": 30.6, "temp_range": 8.0, "rain_mm": 610, "humidity": 70, "solar": 18.8, "et0_day": 5.1, "wind": 2.6, "cloud": 54},
+        "Rabi":   {"temp_mean": 16.8, "temp_range": 12.5, "rain_mm": 68, "humidity": 62, "solar": 16.0, "et0_day": 2.9, "wind": 2.0, "cloud": 22},
+        "Zaid":   {"temp_mean": 33.0, "temp_range": 13.0, "rain_mm": 52, "humidity": 37, "solar": 23.4, "et0_day": 6.8, "wind": 3.1, "cloud": 18},
+        "Perennial": {"temp_mean": 25.5, "temp_range": 11.1, "rain_mm": 730, "humidity": 59, "solar": 18.9, "et0_day": 4.6, "wind": 2.5, "cloud": 33}
+      }
+    },
+    {
+      "state": "Jammu and Kashmir", "iso_code": "IN-JK", "region_group": "North", "agro_zone": "Western Himalayan Hills & Valley",
+      "districts": [["Shopian", 33.7195, 74.8358], ["Baramulla", 34.2090, 74.3429], ["Pulwama", 33.8716, 74.8946], ["Jammu", 32.7266, 74.8570]],
+      "soil_groups": ["Alluvial", "Other"], "textures": ["Loam", "Silt Loam", "Sandy Loam", "Clay Loam"], "ph_range": [5.8, 7.6],
+      "seasons": {
+        "Kharif": {"temp_mean": 21.8, "temp_range": 10.5, "rain_mm": 430, "humidity": 66, "solar": 19.6, "et0_day": 4.2, "wind": 2.0, "cloud": 42},
+        "Rabi":   {"temp_mean": 7.6, "temp_range": 9.0, "rain_mm": 380, "humidity": 71, "solar": 12.2, "et0_day": 1.6, "wind": 2.0, "cloud": 48},
+        "Zaid":   {"temp_mean": 17.5, "temp_range": 12.0, "rain_mm": 220, "humidity": 58, "solar": 20.8, "et0_day": 3.8, "wind": 2.4, "cloud": 36},
+        "Perennial": {"temp_mean": 14.8, "temp_range": 10.2, "rain_mm": 1020, "humidity": 66, "solar": 16.8, "et0_day": 3.0, "wind": 2.1, "cloud": 43}
+      }
+    },
+    {
+      "state": "Ladakh", "iso_code": "IN-LA", "region_group": "North", "agro_zone": "Cold Arid Trans-Himalaya",
+      "districts": [["Leh", 34.1526, 77.5771], ["Kargil", 34.5539, 76.1349]],
+      "soil_groups": ["Desert Soil", "Other"], "textures": ["Sandy Loam", "Loamy Sand", "Loam"], "ph_range": [7.2, 8.5],
+      "seasons": {
+        "Kharif": {"temp_mean": 14.8, "temp_range": 13.5, "rain_mm": 65, "humidity": 38, "solar": 23.6, "et0_day": 4.8, "wind": 3.2, "cloud": 22},
+        "Rabi":   {"temp_mean": -4.5, "temp_range": 12.0, "rain_mm": 45, "humidity": 46, "solar": 13.5, "et0_day": 1.2, "wind": 2.8, "cloud": 28},
+        "Zaid":   {"temp_mean": 9.8, "temp_range": 13.0, "rain_mm": 35, "humidity": 36, "solar": 22.8, "et0_day": 3.8, "wind": 3.3, "cloud": 20},
+        "Perennial": {"temp_mean": 6.2, "temp_range": 12.8, "rain_mm": 120, "humidity": 40, "solar": 19.2, "et0_day": 3.0, "wind": 3.1, "cloud": 24}
+      }
+    },
+    {
+      "state": "Lakshadweep", "iso_code": "IN-LD", "region_group": "Islands", "agro_zone": "Coral Island Region",
+      "districts": [["Kavaratti", 10.5667, 72.6417], ["Minicoy", 8.2833, 73.0500]],
+      "soil_groups": ["Other"], "textures": ["Sandy", "Loamy Sand", "Sandy Loam"], "ph_range": [7.1, 8.1],
+      "seasons": {
+        "Kharif": {"temp_mean": 27.6, "temp_range": 4.0, "rain_mm": 1150, "humidity": 84, "solar": 16.4, "et0_day": 4.0, "wind": 4.1, "cloud": 74},
+        "Rabi":   {"temp_mean": 27.2, "temp_range": 5.0, "rain_mm": 360, "humidity": 76, "solar": 19.8, "et0_day": 4.6, "wind": 2.9, "cloud": 40},
+        "Zaid":   {"temp_mean": 29.0, "temp_range": 5.0, "rain_mm": 260, "humidity": 77, "solar": 20.6, "et0_day": 4.9, "wind": 2.9, "cloud": 44},
+        "Perennial": {"temp_mean": 27.8, "temp_range": 4.6, "rain_mm": 1750, "humidity": 79, "solar": 18.8, "et0_day": 4.4, "wind": 3.3, "cloud": 53}
+      }
+    },
+    {
+      "state": "Puducherry", "iso_code": "IN-PY", "region_group": "South", "agro_zone": "East Coast Plains",
+      "districts": [["Puducherry", 11.9416, 79.8083], ["Karaikal", 10.9254, 79.8380]],
+      "soil_groups": ["Alluvial", "Red"], "textures": ["Sandy Loam", "Clay Loam", "Loam"], "ph_range": [6.3, 7.8],
+      "seasons": {
+        "Kharif": {"temp_mean": 29.6, "temp_range": 6.5, "rain_mm": 470, "humidity": 75, "solar": 19.0, "et0_day": 4.9, "wind": 3.2, "cloud": 58},
+        "Rabi":   {"temp_mean": 25.8, "temp_range": 6.5, "rain_mm": 740, "humidity": 82, "solar": 17.6, "et0_day": 3.9, "wind": 2.8, "cloud": 56},
+        "Zaid":   {"temp_mean": 31.4, "temp_range": 7.5, "rain_mm": 115, "humidity": 72, "solar": 21.8, "et0_day": 5.5, "wind": 3.0, "cloud": 35},
+        "Perennial": {"temp_mean": 28.6, "temp_range": 6.8, "rain_mm": 1320, "humidity": 77, "solar": 19.2, "et0_day": 4.6, "wind": 3.0, "cloud": 51}
+      }
+    }
+  ]
+}

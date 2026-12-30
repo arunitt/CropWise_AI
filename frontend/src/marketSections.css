@@ -1,0 +1,1799 @@
+/* Scoped UI styling for Mandi Insights (#mandi-insights), Market Intelligence
+   (.market-intelligence-panel) and Cost & Return (.profit-panel).
+   All selectors are scoped to these three sections so Dashboard, Weather
+   Insights, Crop Recommendation, Evaluate My Crop and About stay unchanged. */
+
+#mandi-insights,
+.market-intelligence-panel,
+.profit-panel {
+  --mkt-green: #256a45;
+  --mkt-green-dark: #194b32;
+  --mkt-green-soft: #eaf3e7;
+  --mkt-green-tint: #f6faf4;
+  --mkt-border: #e4ebe1;
+  --mkt-border-strong: #cbdac6;
+  --mkt-muted: #66776a;
+  --mkt-amber-bg: #fff7e6;
+  --mkt-amber-ink: #855910;
+  --mkt-loss-bg: #fff1ee;
+  --mkt-loss-ink: #9d3528;
+  margin-top: 22px;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid #e4ebdf;
+  border-radius: 20px;
+  background: #fbfcf8;
+  color: #455749;
+  box-shadow: 0 12px 34px rgba(31, 69, 44, 0.055);
+}
+
+/* ---------- Shared Hero ---------- */
+#mandi-insights .weather-dashboard-hero,
+.market-intelligence-panel .market-hero,
+.profit-panel .market-hero {
+  position: relative;
+  margin: 0 0 20px;
+  padding: 28px 30px;
+  overflow: hidden;
+  border: 1px solid #dfe9da;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(123, 168, 105, 0.16), transparent 24%),
+    linear-gradient(135deg, #ffffff 0%, #f7faf3 55%, #eef5e9 100%);
+  box-shadow: 0 10px 28px rgba(23, 61, 43, 0.055);
+}
+
+#mandi-insights .weather-dashboard-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.market-intelligence-panel .market-hero,
+.profit-panel .market-hero {
+  display: block;
+}
+
+#mandi-insights .weather-eyebrow,
+.market-intelligence-panel .farmer-eyebrow,
+.profit-panel .farmer-eyebrow {
+  display: block;
+  margin: 0 0 10px;
+  color: #54785c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+#mandi-insights .weather-dashboard-hero h2,
+.market-intelligence-panel .market-hero h2,
+.profit-panel .market-hero h2 {
+  margin: 0 0 8px;
+  color: var(--mkt-green-dark);
+  font-family: Manrope, "Noto Sans Devanagari", sans-serif;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+#mandi-insights .weather-dashboard-hero p,
+.market-intelligence-panel .market-hero > p:last-child,
+.profit-panel .market-hero > p:last-child {
+  max-width: 710px;
+  margin: 0;
+  color: var(--mkt-muted);
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+#mandi-insights .weather-hero-mark {
+  display: grid;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid #d5e6d0;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #eef6ea, #e0eede);
+  color: var(--mkt-green);
+  font-family: Manrope, "Noto Sans Devanagari", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- Shared Form Controls ---------- */
+#mandi-insights .field,
+.market-intelligence-panel .field,
+.profit-panel .field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: #5c6e60;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+#mandi-insights .field input,
+#mandi-insights .field select,
+.market-intelligence-panel .field input,
+.market-intelligence-panel .field select,
+.profit-panel .field input,
+.profit-panel .field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  height: 39px;
+  padding: 8px 10px;
+  border: 1px solid #dbe5d8;
+  border-radius: 9px;
+  background: #fcfdfb;
+  color: #2f3f33;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 400;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#mandi-insights .field input::placeholder,
+.market-intelligence-panel .field input::placeholder,
+.profit-panel .field input::placeholder {
+  color: #99a59a;
+}
+
+#mandi-insights .suggestion-input-wrap input,
+.market-intelligence-panel .suggestion-input-wrap input,
+.profit-panel .suggestion-input-wrap input {
+  padding-right: 36px;
+}
+
+#mandi-insights .field input:focus,
+#mandi-insights .field select:focus,
+.market-intelligence-panel .field input:focus,
+.market-intelligence-panel .field select:focus,
+.profit-panel .field input:focus,
+.profit-panel .field select:focus {
+  outline: 2px solid #dcebd8;
+  border-color: #82aa88;
+  box-shadow: none;
+}
+
+#mandi-insights .suggestion-toggle,
+.market-intelligence-panel .suggestion-toggle,
+.profit-panel .suggestion-toggle {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 34px;
+  min-width: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #718075;
+  font-size: 14px;
+}
+
+#mandi-insights .suggestion-toggle:hover,
+#mandi-insights .suggestion-toggle:focus-visible,
+.market-intelligence-panel .suggestion-toggle:hover,
+.market-intelligence-panel .suggestion-toggle:focus-visible,
+.profit-panel .suggestion-toggle:hover,
+.profit-panel .suggestion-toggle:focus-visible {
+  background: var(--mkt-green-soft);
+  color: var(--mkt-green-dark);
+}
+
+#mandi-insights .search-button,
+.market-intelligence-panel .search-button,
+.profit-panel .search-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 39px;
+  height: 39px;
+  min-width: 145px;
+  padding: 0 14px;
+  border: 1px solid var(--mkt-green);
+  border-radius: 9px;
+  background: var(--mkt-green);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#mandi-insights .search-button:hover:not(:disabled),
+.market-intelligence-panel .search-button:hover:not(:disabled),
+.profit-panel .search-button:hover:not(:disabled) {
+  background: #1c5638;
+  border-color: #1c5638;
+}
+
+#mandi-insights .search-button:disabled,
+.market-intelligence-panel .search-button:disabled,
+.profit-panel .search-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+#mandi-insights .button-arrow,
+.market-intelligence-panel .button-arrow,
+.profit-panel .button-arrow {
+  color: #c9dfbf;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ---------- Shared Notices / Metric Cards ---------- */
+#mandi-insights .farmer-note,
+.market-intelligence-panel .farmer-note,
+.profit-panel .farmer-note {
+  margin: 10px 0 0;
+  color: #778477;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+#mandi-insights .farmer-error,
+.market-intelligence-panel .farmer-error,
+.profit-panel .farmer-error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #eed0c7;
+  border-radius: 10px;
+  background: #fff5f2;
+  color: #8b4b3c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ---------- 1. Mandi Insights ---------- */
+#mandi-insights .mandi-content-card {
+  margin-top: 0;
+  overflow: hidden;
+  border: 1px solid var(--mkt-border);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(23, 61, 43, 0.055);
+}
+
+#mandi-insights .panel-heading {
+  min-height: 58px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid var(--mkt-border);
+  background: #f9fbf7;
+}
+
+#mandi-insights .market-panel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mkt-green-dark);
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -0.005em;
+}
+
+#mandi-insights .market-panel-tab::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5f9c71;
+  box-shadow: 0 0 0 4px rgba(95, 156, 113, 0.14);
+  content: "";
+}
+
+#mandi-insights .source-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  white-space: nowrap;
+  color: #58705d;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+#mandi-insights .live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5fa771;
+  box-shadow: 0 0 0 3px rgba(95, 167, 113, 0.16);
+}
+
+#mandi-insights .weather-location-card {
+  margin: 0;
+  padding: 20px 24px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--mkt-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+#mandi-insights .weather-location-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+#mandi-insights .weather-section-icon {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #dce9d8;
+  border-radius: 11px;
+  background: var(--mkt-green-soft);
+  color: var(--mkt-green);
+  font-size: 18px;
+  line-height: 1;
+}
+
+#mandi-insights .weather-location-heading h3 {
+  margin: 0;
+  color: var(--mkt-green-dark);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+#mandi-insights .weather-location-heading p {
+  margin: 2px 0 0;
+  color: #7b897d;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+#mandi-insights .filter-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+  margin: 15px 0 0;
+  padding: 0;
+}
+
+#mandi-insights .filter-form .field {
+  align-self: end;
+}
+
+#mandi-insights .filter-form .search-button {
+  align-self: end;
+  width: auto;
+  min-width: 146px;
+  margin: 0;
+}
+
+#mandi-insights .data-note {
+  min-height: 42px;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid #dce9d8;
+  border-radius: 11px;
+  background: #f3f8f1;
+}
+
+#mandi-insights .data-note .info-icon {
+  margin-top: 1px;
+}
+
+#mandi-insights .data-note p {
+  flex: 1;
+  margin: 0;
+  color: #5f7263;
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+#mandi-insights .unit-note {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e8f2e4;
+  color: #315b3e;
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+#mandi-insights .mandi-data-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 20px;
+  margin: 16px 24px 0;
+  padding: 12px 14px;
+  border: 1px solid #e3ece0;
+  border-radius: 12px;
+  background: #f8faf6;
+  color: #617163;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+#mandi-insights .mandi-meta-fact {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+#mandi-insights .mandi-meta-fact small {
+  color: #7e8b7e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+#mandi-insights .mandi-meta-fact strong {
+  color: #315b3e;
+  font-size: 11.5px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+#mandi-insights .mandi-meta-note {
+  flex: 1 1 240px;
+  min-width: 0;
+  color: #6b7c6e;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+#mandi-insights .mandi-meta-alert {
+  align-self: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--mkt-amber-bg);
+  color: var(--mkt-amber-ink);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+#mandi-insights .yield-value-card {
+  margin: 16px 24px 0;
+  padding: 16px 18px;
+  border: 1px solid #dde8d9;
+  border-radius: 14px;
+  background: #f7faf5;
+}
+
+#mandi-insights .yield-value-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#mandi-insights .yield-value-header h3 {
+  margin: 0;
+  color: #315c3e;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+#mandi-insights .yield-unit-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e8f2e4;
+  color: #315b3e;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#mandi-insights .yield-value-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+#mandi-insights .yield-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#mandi-insights .yield-metrics-row article {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e3ece0;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+#mandi-insights .yield-metrics-row article.is-highlight {
+  border-color: #cfe0ca;
+  background: #eef5ea;
+}
+
+#mandi-insights .yield-metrics-row small {
+  display: block;
+  color: #768478;
+  font-size: 9.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+#mandi-insights .yield-metrics-row strong {
+  display: block;
+  margin-top: 4px;
+  color: #245b3a;
+  font-size: 15px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#mandi-insights .yield-hint {
+  margin: 10px 0 0;
+  color: #738276;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+#mandi-insights .table-heading {
+  padding: 20px 24px 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#mandi-insights .table-heading h2 {
+  margin: 0 0 4px;
+  color: var(--mkt-green-dark);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+#mandi-insights .table-heading p {
+  margin: 0;
+  color: #7b897d;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+#mandi-insights .table-heading .retrieved-at {
+  text-align: right;
+  white-space: nowrap;
+  color: #899389;
+  font-size: 9.5px;
+}
+
+#mandi-insights .table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  border-top: 1px solid #edf1eb;
+}
+
+#mandi-insights table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+#mandi-insights table th {
+  padding: 10px 10px;
+  border-bottom: 1px solid #edf1eb;
+  background: #f8faf6;
+  color: #596b5d;
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#mandi-insights table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #edf1eb;
+  color: #495b4c;
+  font-size: 11px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+#mandi-insights tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+#mandi-insights tbody tr:hover {
+  background: #f7faf5;
+}
+
+#mandi-insights table th:first-child,
+#mandi-insights table td:first-child {
+  padding-left: 18px;
+}
+
+#mandi-insights table th:last-child,
+#mandi-insights table td:last-child {
+  padding-right: 18px;
+}
+
+#mandi-insights .date-text {
+  color: #5e6f62;
+  font-variant-numeric: tabular-nums;
+}
+
+#mandi-insights .market-name {
+  display: block;
+  color: #2f4134;
+  font-weight: 650;
+}
+
+#mandi-insights .market-district {
+  display: block;
+  margin-top: 2px;
+  color: #7e8b7e;
+  font-size: 9.5px;
+}
+
+#mandi-insights .crop-name {
+  color: #56685a;
+}
+
+#mandi-insights .price-muted {
+  color: #6f7e71;
+}
+
+#mandi-insights .modal-price {
+  color: var(--mkt-green);
+  font-weight: 750;
+}
+
+#mandi-insights .state-panel {
+  min-height: 156px;
+  margin: 18px 24px 22px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px dashed var(--mkt-border-strong);
+  border-radius: 14px;
+  background: #fbfcf9;
+  color: var(--mkt-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#mandi-insights .state-panel .spinner {
+  flex: 0 0 auto;
+}
+
+#mandi-insights .state-panel.empty-state {
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+#mandi-insights .empty-icon {
+  margin-bottom: 2px;
+  color: #8fae89;
+  font-size: 28px;
+  line-height: 1;
+}
+
+#mandi-insights .state-panel h3 {
+  margin: 0 0 4px;
+  color: #354839;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+#mandi-insights .state-panel p {
+  margin: 0;
+  color: #748075;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+#mandi-insights .state-error {
+  justify-content: flex-start;
+  padding: 16px 18px;
+  border-style: solid;
+  border-color: #eed0c7;
+  background: #fff5f2;
+}
+
+#mandi-insights .state-error .state-symbol {
+  display: grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f9dfd7;
+  color: #9d4b3c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+#mandi-insights .state-error > div {
+  min-width: 0;
+}
+
+#mandi-insights .retry-button {
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid #cde0c9;
+  border-radius: 8px;
+  background: #f4faf2;
+  color: #235c38;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#mandi-insights .retry-button:hover {
+  background: #e6f2e2;
+}
+
+/* ---------- 2. Market Intelligence ---------- */
+.market-intelligence-panel .market-intel-controls-card {
+  padding: 20px;
+  border: 1px solid var(--mkt-border);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(23, 61, 43, 0.04);
+}
+
+.market-intelligence-panel .market-intel-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.market-intelligence-panel .market-intel-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1eb;
+}
+
+.market-intelligence-panel .market-intel-actions .search-button {
+  flex: 0 0 auto;
+  min-width: 170px;
+  margin: 0;
+}
+
+.market-intelligence-panel .market-intel-feedback {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.market-intelligence-panel .market-intel-feedback .farmer-note,
+.market-intelligence-panel .market-intel-feedback .farmer-error {
+  margin: 0;
+}
+
+.market-intelligence-panel .market-intel-card {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--mkt-border);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(23, 61, 43, 0.04);
+}
+
+.market-intelligence-panel .market-intel-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.market-intelligence-panel .market-intel-section-head h3 {
+  margin: 0;
+  color: var(--mkt-green-dark);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.market-intelligence-panel .market-intel-scope {
+  margin: 3px 0 0;
+  color: #718275;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.market-intelligence-panel .market-count-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mkt-green-soft);
+  color: #2d6040;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.market-intelligence-panel .market-intel-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+@media (min-width: 1240px) {
+  .market-intelligence-panel .market-intel-metrics {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.market-intelligence-panel .market-stat {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e8eee5;
+  border-radius: 12px;
+  background: #fbfcfa;
+}
+
+.market-intelligence-panel .market-stat.is-highlight {
+  border-color: #cfe0ca;
+  background: linear-gradient(135deg, #eef6ea, #f8fbf5);
+}
+
+.market-intelligence-panel .market-stat small {
+  display: block;
+  color: #748478;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.market-intelligence-panel .market-stat strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--mkt-green-dark);
+  font-size: 17px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.market-intelligence-panel .market-table-wrap {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid #e7eee4;
+  border-radius: 12px;
+}
+
+.market-intelligence-panel .market-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.market-intelligence-panel .market-table th,
+.profit-panel .profit-table th {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e7eee4;
+  background: #f8faf6;
+  color: #596b5d;
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.market-intelligence-panel .market-table td,
+.profit-panel .profit-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #edf1eb;
+  color: #495b4c;
+  font-size: 11px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.market-intelligence-panel .market-table tbody tr:last-child td,
+.profit-panel .profit-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.market-intelligence-panel .market-table tbody tr:hover,
+.profit-panel .profit-table tbody tr:hover {
+  background: #f7faf5;
+}
+
+.market-intelligence-panel .market-table th:first-child,
+.market-intelligence-panel .market-table td:first-child,
+.profit-panel .profit-table th:first-child,
+.profit-panel .profit-table td:first-child {
+  padding-left: 14px;
+}
+
+.market-intelligence-panel .market-table th:last-child,
+.market-intelligence-panel .market-table td:last-child,
+.profit-panel .profit-table th:last-child,
+.profit-panel .profit-table td:last-child {
+  padding-right: 14px;
+}
+
+.market-intelligence-panel .sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #49604f;
+  font: inherit;
+  font-size: inherit;
+  font-weight: 750;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.market-intelligence-panel .sort-button:hover {
+  color: var(--mkt-green-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.market-intelligence-panel .sort-button.is-active {
+  color: var(--mkt-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.market-intelligence-panel .market-extreme {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eaf3e7;
+  color: #235c38;
+  font-size: 9px;
+  font-weight: 750;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.market-intelligence-panel .market-extreme.low {
+  background: var(--mkt-amber-bg);
+  color: #7c5b1e;
+}
+
+.market-intelligence-panel .modal-price {
+  color: var(--mkt-green);
+  font-weight: 750;
+}
+
+.market-intelligence-panel .market-show-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  color: #6b7b6e;
+  font-size: 10.5px;
+}
+
+.market-intelligence-panel .market-show-more > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.market-intelligence-panel .market-secondary-button {
+  padding: 8px 12px;
+  border: 1px solid var(--mkt-border-strong);
+  border-radius: 9px;
+  background: #f7faf5;
+  color: var(--mkt-green);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.market-intelligence-panel .market-secondary-button:hover {
+  border-color: #a9c4a4;
+  background: #eef5ea;
+}
+
+.market-intelligence-panel .market-trend-bars {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #e7eee4;
+  border-radius: 12px;
+  background: #f9fbf8;
+}
+
+.market-intelligence-panel .market-trend-row {
+  display: grid;
+  grid-template-columns: 104px minmax(40px, 1fr) 104px;
+  align-items: center;
+  gap: 10px;
+  color: #4f6152;
+  font-size: 10.5px;
+}
+
+.market-intelligence-panel .market-trend-row strong {
+  text-align: right;
+  color: #315b3e;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-intelligence-panel .market-trend-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e4ede1;
+}
+
+.market-intelligence-panel .market-trend-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b9b70, #256a45);
+}
+
+.market-intelligence-panel .trend-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px dashed var(--mkt-border-strong);
+  border-radius: 12px;
+  background: #f9fbf8;
+}
+
+.market-intelligence-panel .trend-empty-icon {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--mkt-green-soft);
+  color: var(--mkt-green);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.market-intelligence-panel .trend-empty strong {
+  display: block;
+  color: #3d5c46;
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.market-intelligence-panel .trend-empty p {
+  margin: 4px 0 0;
+  color: #728175;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.market-intelligence-panel .market-footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 16px 2px 2px;
+  color: #6d7d70;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.market-intelligence-panel .market-footnote .info-icon {
+  margin-top: 2px;
+}
+
+/* ---------- 3. Cost & Return ---------- */
+.profit-panel .profit-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.profit-panel .profit-two-col > * {
+  min-width: 0;
+}
+
+.profit-panel .profit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.profit-panel .profit-form-col {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+
+.profit-panel .profit-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--mkt-border);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(23, 61, 43, 0.03);
+}
+
+.profit-panel .profit-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--mkt-green-dark);
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.profit-panel .profit-step {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--mkt-green-soft);
+  color: var(--mkt-green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.profit-panel .farmer-grid {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+}
+
+.profit-panel .profit-location-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.profit-panel .profit-fetch-row {
+  display: flex;
+  margin-top: 14px;
+}
+
+.profit-panel .profit-fetch-row .search-button {
+  width: 100%;
+  max-width: 260px;
+  margin: 0;
+}
+
+.profit-panel .profit-data-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #e1ebde;
+  border-radius: 10px;
+  background: #f6faf4;
+  color: #5e7062;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.profit-panel .profit-data-summary strong {
+  color: #315b3e;
+}
+
+.profit-panel .profit-quantity-grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(120px, 0.6fr);
+}
+
+.profit-panel .profit-cost-grid {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.profit-panel .profit-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border: 1px solid #cfe3cb;
+  border-radius: 10px;
+  background: #f1f7ef;
+  color: #315c3e;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.profit-panel .profit-total-row strong {
+  color: var(--mkt-green-dark);
+  font-size: 15px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.profit-panel .profit-mode-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.profit-panel .profit-mode-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #dbe5d8;
+  border-radius: 12px;
+  background: #fdfefc;
+  color: #334b3c;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.profit-panel .profit-mode-option:hover {
+  border-color: #c2d6bd;
+  background: #f9fbf7;
+}
+
+.profit-panel .profit-mode-option.is-selected {
+  border-color: #82aa88;
+  background: #f3f9f0;
+  box-shadow: 0 0 0 2px rgba(95, 156, 113, 0.14);
+}
+
+.profit-panel .profit-mode-option input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--mkt-green);
+}
+
+.profit-panel .profit-mode-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.profit-panel .profit-mode-copy strong {
+  color: #2c4935;
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.profit-panel .profit-mode-copy small {
+  color: #738276;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.profit-panel .profit-inline-note {
+  margin: 10px 0 0;
+  color: #6e7e70;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.profit-panel .profit-manual-price {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 320px;
+  margin-top: 12px;
+}
+
+.profit-panel .profit-results {
+  position: static;
+  margin-top: 0;
+  padding: 20px;
+  border: 1px solid var(--mkt-border);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(23, 61, 43, 0.05);
+}
+
+.profit-panel .profit-results-head {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.profit-panel .section-kicker {
+  color: #718970;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profit-panel .profit-results-title {
+  margin: 0;
+  color: var(--mkt-green-dark);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.profit-panel .profit-basis-banner {
+  margin-bottom: 12px;
+  padding: 9px 11px;
+  border: 1px solid #d9e8d9;
+  border-radius: 10px;
+  background: #f1f7ef;
+  color: #46614e;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.profit-panel .profit-basis-banner strong {
+  color: #315b3e;
+}
+
+.profit-panel .profit-summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.profit-panel .profit-price-metrics {
+  margin-top: 0;
+}
+
+.profit-panel .profit-summary-metrics article {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #e8eee5;
+  border-radius: 11px;
+  background: #fbfcfa;
+}
+
+.profit-panel .profit-summary-metrics article.is-highlight {
+  border-color: #cfe0ca;
+  background: #eef5ea;
+}
+
+.profit-panel .profit-summary-metrics small {
+  display: block;
+  color: #768478;
+  font-size: 9.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.profit-panel .profit-summary-metrics strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--mkt-green-dark);
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.profit-panel .profit-unit {
+  color: #7d8a7f;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.profit-panel .profit-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px dashed var(--mkt-border-strong);
+  border-radius: 12px;
+  background: #f9fbf8;
+  color: var(--mkt-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.profit-panel .profit-status.is-loading {
+  background: #f3f8f1;
+}
+
+.profit-panel .profit-status .spinner {
+  flex: 0 0 auto;
+}
+
+.profit-panel .profit-outcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid #cfe3cb;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #edf6e9, #f8fbf5);
+}
+
+.profit-panel .profit-outcome.is-loss {
+  border-color: #ecc9c0;
+  background: linear-gradient(135deg, #fff1ee, #fff8f6);
+}
+
+.profit-panel .profit-outcome small {
+  display: block;
+  color: #65776a;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.profit-panel .profit-outcome strong {
+  display: block;
+  margin-top: 4px;
+  color: #1f6a43;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.profit-panel .profit-outcome.is-loss strong {
+  color: var(--mkt-loss-ink);
+}
+
+.profit-panel .profit-outcome-badge {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #dff0db;
+  color: #1f6a43;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.profit-panel .profit-outcome.is-loss .profit-outcome-badge {
+  background: #fbdcd4;
+  color: var(--mkt-loss-ink);
+}
+
+.profit-panel .profit-table-wrap {
+  max-width: 100%;
+  margin-top: 14px;
+  overflow: auto;
+  border: 1px solid #e7eee4;
+  border-radius: 12px;
+}
+
+.profit-panel .profit-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.profit-panel .profit-positive {
+  color: #1f6a43;
+  font-weight: 700;
+}
+
+.profit-panel .profit-negative {
+  color: var(--mkt-loss-ink);
+  font-weight: 700;
+}
+
+.profit-panel .profit-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eaf3e7;
+  color: #235c38;
+  font-size: 9px;
+  font-weight: 750;
+  vertical-align: middle;
+}
+
+.profit-panel .profit-negative .profit-tag {
+  background: #fff1ee;
+  color: #8b4b3c;
+}
+
+.profit-panel .profit-disclaimer,
+.profit-panel .profit-note {
+  margin: 14px 0 0;
+  padding: 10px 11px;
+  border: 1px solid #e7eee4;
+  border-radius: 10px;
+  background: #f8faf6;
+  color: #6d7c70;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .profit-panel .profit-two-col {
+    grid-template-columns: 1fr;
+  }
+  .profit-panel .profit-results {
+    position: static;
+  }
+}
+
+@media (max-width: 980px) {
+  #mandi-insights .filter-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #mandi-insights .filter-form .search-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .profit-panel .profit-form {
+    grid-template-columns: 1fr;
+  }
+  .profit-panel .profit-table th,
+  .profit-panel .profit-table td,
+  .market-intelligence-panel .market-table th,
+  .market-intelligence-panel .market-table td {
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 10.5px;
+  }
+  .profit-panel .profit-table th:first-child,
+  .profit-panel .profit-table td:first-child,
+  .market-intelligence-panel .market-table th:first-child,
+  .market-intelligence-panel .market-table td:first-child {
+    padding-left: 10px;
+  }
+  .profit-panel .profit-table th:last-child,
+  .profit-panel .profit-table td:last-child,
+  .market-intelligence-panel .market-table th:last-child,
+  .market-intelligence-panel .market-table td:last-child {
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 820px) {
+  #mandi-insights .weather-dashboard-hero,
+  .market-intelligence-panel .market-hero,
+  .profit-panel .market-hero {
+    padding: 22px 24px;
+  }
+  .market-intelligence-panel .market-intel-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  #mandi-insights .weather-dashboard-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 17px;
+  }
+  #mandi-insights .weather-hero-mark {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 23px;
+  }
+  #mandi-insights .mandi-data-summary,
+  #mandi-insights .yield-value-card {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+  #mandi-insights .state-panel {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  #mandi-insights,
+  .market-intelligence-panel,
+  .profit-panel {
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 15px;
+  }
+
+  #mandi-insights .weather-dashboard-hero,
+  .market-intelligence-panel .market-hero,
+  .profit-panel .market-hero {
+    margin-bottom: 14px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  #mandi-insights .weather-dashboard-hero h2,
+  .market-intelligence-panel .market-hero h2,
+  .profit-panel .market-hero h2 {
+    font-size: 25px;
+  }
+
+  #mandi-insights .panel-heading {
+    padding: 10px 14px;
+  }
+
+  #mandi-insights .weather-location-card {
+    padding: 14px;
+  }
+
+  #mandi-insights .filter-form,
+  #mandi-insights .yield-value-fields,
+  .market-intelligence-panel .market-intel-controls,
+  .profit-panel .profit-location-grid,
+  .profit-panel .profit-quantity-grid,
+  .profit-panel .profit-cost-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #mandi-insights .filter-form .search-button,
+  .market-intelligence-panel .market-intel-actions .search-button,
+  .profit-panel .profit-fetch-row .search-button {
+    width: 100%;
+    max-width: none;
+  }
+
+  #mandi-insights .mandi-data-summary,
+  #mandi-insights .yield-value-card {
+    margin: 14px 14px 0;
+  }
+
+  #mandi-insights .yield-value-card {
+    padding: 14px;
+  }
+
+  #mandi-insights .yield-metrics-row,
+  .profit-panel .profit-summary-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #mandi-insights .yield-metrics-row strong {
+    font-size: 13px;
+  }
+
+  #mandi-insights .table-heading {
+    padding: 16px 14px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  #mandi-insights .table-heading .retrieved-at {
+    text-align: left;
+    white-space: normal;
+  }
+
+  #mandi-insights table {
+    min-width: 560px;
+  }
+
+  #mandi-insights table th:first-child,
+  #mandi-insights table td:first-child {
+    padding-left: 14px;
+  }
+
+  #mandi-insights table th:last-child,
+  #mandi-insights table td:last-child {
+    padding-right: 14px;
+  }
+
+  #mandi-insights .state-panel {
+    min-height: 136px;
+    margin: 14px;
+    padding: 18px;
+  }
+
+  #mandi-insights .state-error {
+    flex-wrap: wrap;
+  }
+
+  .market-intelligence-panel .market-intel-controls-card,
+  .market-intelligence-panel .market-intel-card,
+  .profit-panel .profit-card,
+  .profit-panel .profit-results {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .market-intelligence-panel .market-intel-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .market-intelligence-panel .market-intel-feedback {
+    flex: 0 0 auto;
+  }
+
+  .market-intelligence-panel .market-stat {
+    padding: 10px;
+  }
+
+  .market-intelligence-panel .market-stat strong {
+    font-size: 14px;
+  }
+
+  .market-intelligence-panel .market-show-more {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .market-intelligence-panel .market-trend-row {
+    grid-template-columns: 82px minmax(40px, 1fr) 82px;
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .market-intelligence-panel .trend-empty {
+    padding: 12px;
+  }
+
+  .profit-panel .profit-card {
+    padding: 14px;
+  }
+
+  .profit-panel .profit-mode-row {
+    grid-template-columns: 1fr;
+  }
+
+  .profit-panel .profit-outcome {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+
+  .profit-panel .profit-outcome strong {
+    font-size: 18px;
+  }
+
+  .profit-panel .profit-results-title {
+    font-size: 16px;
+  }
+}

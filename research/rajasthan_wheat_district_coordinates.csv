@@ -1,0 +1,34 @@
+des_district_label,place_proxy,latitude,longitude,coordinate_type,source,confidence,notes
+Ajmer,Ajmer,26.45210,74.63867,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact place and Rajasthan admin match; not a district centroid
+Alwar,Alwar,27.56246,76.62500,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact place and Rajasthan admin match; not a district centroid
+Banswara,Banswara,23.54109,74.44250,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact district place match; not a district centroid
+Baran,Baran,25.10000,76.51667,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact district place match; not a district centroid
+Barmer,Barmer,25.74572,71.39211,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Matched Barmer populated place in Rajasthan; not a district centroid
+Bharatpur,Bharatpur,27.21731,77.49009,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected result is the Bharatpur district place; not a district centroid
+Bhilwara,Bhilwara,25.34707,74.64081,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected populated place is in Bhilwara district; not a district centroid
+Bikaner,Bikaner,28.01762,73.31495,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected populated place is in Bikaner district; not a district centroid
+Bundi,Bundi,25.43855,75.63735,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected populated place is in Bundi district; not a district centroid
+Chittorgarh,Chittorgarh,24.88963,74.62403,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact place and Rajasthan admin match; not a district centroid
+Churu,Churu,28.30415,74.96718,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact district place match; not a district centroid
+Dausa,Dausa,26.89000,76.33584,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact place and Rajasthan admin match; not a district centroid
+Dholpur,Dhaulpur,26.69286,77.87968,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Geocoder spelling Dhaulpur; admin2 matched historical Dholpur label; not a district centroid
+Dungarpur,Dungarpur,23.84306,73.71466,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact district place match; not a district centroid
+Ganganagar,Sri Ganganagar,29.92009,73.87496,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPLA2,Medium,Exact historical label returned no result; used current city name with admin2 Ganganagar; not a district centroid
+Hanumangarh,Hanumangarh,29.58182,74.32938,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact district place match; not a district centroid
+Jaipur,Jaipur,26.91962,75.78781,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPLA,Medium,Jaipur city point; official plan only provided HQ geographic bounds; not a district centroid
+Jaisalmer,Jaisalmer,26.91763,70.90387,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact place and Rajasthan admin match; not a district centroid
+Jalore,Jalor,25.34558,72.61559,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Geocoder place spelling Jalor; admin2 matched historical Jalore label; not a district centroid
+Jhalawar,Jhalawar,24.59633,76.16499,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected populated place is in Jhalawar district; not a district centroid
+Jhunjhunu,Jhunjhunun,28.12559,75.39797,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Place spelling variant; admin2 matched Jhunjhunu; not a district centroid
+Jodhpur,Jodhpur,26.28253,73.02368,district headquarters coordinate,ICAR-CRIDA Jodhpur District Agriculture Contingency Plan,High,Converted official plan coordinate 26°16′57.11″N 73°01′25.23″E; not a district centroid
+Karauli,Karauli,26.49831,77.02755,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected populated place is in Karauli district; not a district centroid
+Kota,Kota,25.18333,75.83333,district headquarters coordinate,ICAR-CRIDA Kota District Agriculture Contingency Plan,High,Converted official plan coordinate 25°11′N 75°50′E; not a district centroid
+Nagaur,Nagaur,27.20201,73.73394,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact district place match; not a district centroid
+Pali,Pali,25.77276,73.32335,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected populated place is in Pali district; not a district centroid
+Pratapgarh,Pratapgarh,24.03215,74.78162,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected populated place is in Pratapgarh district; not a district centroid
+Rajsamand,Rajsamand,25.07145,73.87980,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Place spelling variant; selected populated place is in Rajsamand district; not a district centroid
+Sawai madhopur,Sawai Madhopur,26.02301,76.34408,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Capitalized place-name variant; exact district match; not a district centroid
+Sikar,Sikar,27.61206,75.13996,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact district place match; not a district centroid
+Sirohi,Sirohi,24.88838,72.84794,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected populated place is in Sirohi district; not a district centroid
+Tonk,Tonk,26.16638,75.78824,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Exact district place match; not a district centroid
+Udaipur,Udaipur,24.58584,73.71346,city/headquarters proxy,Open-Meteo Geocoding API / GeoNames PPL,Medium,Selected populated place is in Udaipur district; not a district centroid

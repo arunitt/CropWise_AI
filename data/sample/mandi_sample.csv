@@ -1,0 +1,4 @@
+State,District,Market,Commodity,Variety,Grade,Arrival_Date,Min_x0020_Price,Max_x0020_Price,Modal_x0020_Price
+"Andhra Pradesh",Prakasam,"Santhamaguluru APMC",Maize,Hybrid,FAQ,21/12/2026,2500,2580,2550
+"Andhra Pradesh",Prakasam,"Santhamaguluru APMC","Paddy(Fine/Superfine/Grade A)","B P T",FAQ,21/12/2026,2800,2880,2850
+Odisha,Sambalpur,"Sahaspur APMC",Tomato,Other,Local,21/12/2026,1400,1600,1500
