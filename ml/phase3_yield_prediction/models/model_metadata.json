@@ -1,0 +1,152 @@
+{
+  "phase": "phase3_yield_prediction",
+  "trained_at_utc": "2026-12-27T12:13:19.280277+00:00",
+  "synthetic_only_disclaimer": "Synthetic experimental yield model trained on paired rule-based synthetic data. Predictions are NOT validated real-world agricultural yields.",
+  "dataset_path": "ml\\phase3_yield_prediction\\data\\phase3_yield_dataset.csv",
+  "dataset_sha256": "686ef5c910722a580de2670af721bfb4cf149475d77cfbdb3583077b8d1e9b80",
+  "dataset_rows": 10000,
+  "split_strategy": "GroupShuffleSplit by scenario_id (60% train / 20% val / 20% untouched test). Zero paired-record overlap verified.",
+  "split_sizes": {
+    "train_rows": 6000,
+    "train_scenarios": 3000,
+    "val_rows": 2000,
+    "val_scenarios": 1000,
+    "test_rows": 2000,
+    "test_scenarios": 1000
+  },
+  "target_col": "yield_tonnes_per_hectare",
+  "combined_model": true,
+  "supported_stages": [
+    "before_sowing",
+    "during_growth"
+  ],
+  "features": {
+    "categorical": [
+      "prediction_stage",
+      "crop_id",
+      "crop_name",
+      "crop_category",
+      "state",
+      "district",
+      "agro_climatic_zone",
+      "season",
+      "soil_type",
+      "soil_type_source",
+      "soil_ph_source",
+      "nitrogen_source",
+      "phosphorus_source",
+      "potassium_source",
+      "organic_carbon_source",
+      "weather_hist_source",
+      "weather_obs_source",
+      "weather_forecast_source",
+      "weather_data_source",
+      "irrigation_availability",
+      "irrigation_type",
+      "fertilizer_type",
+      "organic_manure_usage",
+      "farming_method",
+      "previous_crop"
+    ],
+    "numeric": [
+      "observation_progress_frac",
+      "crop_duration_days",
+      "year",
+      "soil_ph",
+      "nitrogen_kg_ha",
+      "phosphorus_kg_ha",
+      "potassium_kg_ha",
+      "organic_carbon",
+      "weather_rainfall_mm",
+      "weather_temp_min_c",
+      "weather_temp_max_c",
+      "weather_temp_avg_c",
+      "weather_humidity_pct",
+      "weather_hist_rainfall_mm",
+      "weather_hist_temp_min_c",
+      "weather_hist_temp_max_c",
+      "weather_hist_temp_avg_c",
+      "weather_hist_humidity_pct",
+      "weather_obs_rainfall_mm",
+      "weather_obs_temp_min_c",
+      "weather_obs_temp_max_c",
+      "weather_obs_temp_avg_c",
+      "weather_obs_humidity_pct",
+      "weather_forecast_rainfall_mm",
+      "weather_forecast_temp_min_c",
+      "weather_forecast_temp_max_c",
+      "weather_forecast_temp_avg_c",
+      "weather_forecast_humidity_pct",
+      "fertilizer_quantity_kg_ha",
+      "organic_manure_quantity_kg_ha",
+      "sowing_month"
+    ],
+    "total_count": 56
+  },
+  "excluded_features": {
+    "yield_tonnes_per_hectare": "Target variable.",
+    "production_tonnes": "Target leakage (yield = production / harvested_area).",
+    "harvested_area_hectares": "Target leakage / denominator used to compute yield.",
+    "record_id": "Row identifier metadata.",
+    "scenario_id": "Group split key only; must not be memorized as a predictor.",
+    "record_status": "Constant synthetic provenance label.",
+    "is_synthetic": "Constant synthetic provenance flag.",
+    "simulation_version": "Metadata.",
+    "random_seed": "Metadata.",
+    "prediction_date": "Raw ISO date string; timing captured by prediction_stage and observation_progress_frac.",
+    "sowing_date": "Raw ISO date string; represented numerically by sowing_month."
+  },
+  "best_model_name": "gradient_boosting_log1p",
+  "selection_rule": "Lowest overall validation RMSE (tie-break: MAE, then -R2)",
+  "test_metrics_by_stage": {
+    "overall": {
+      "n": 2000,
+      "mean_actual": 6.7453,
+      "mae": 2.0551,
+      "rmse": 4.2418,
+      "r2": 0.8088
+    },
+    "before_sowing": {
+      "n": 1000,
+      "mean_actual": 6.7453,
+      "mae": 2.0658,
+      "rmse": 4.2844,
+      "r2": 0.8049
+    },
+    "during_growth": {
+      "n": 1000,
+      "mean_actual": 6.7453,
+      "mae": 2.0444,
+      "rmse": 4.1988,
+      "r2": 0.8127
+    }
+  },
+  "test_log1p_metrics": {
+    "log_rmse": 0.3246,
+    "log_r2": 0.8797
+  },
+  "baseline_test_metrics_by_stage": {
+    "overall": {
+      "n": 2000,
+      "mean_actual": 6.7453,
+      "mae": 2.6875,
+      "rmse": 5.033,
+      "r2": 0.7308
+    },
+    "before_sowing": {
+      "n": 1000,
+      "mean_actual": 6.7453,
+      "mae": 2.6875,
+      "rmse": 5.033,
+      "r2": 0.7308
+    },
+    "during_growth": {
+      "n": 1000,
+      "mean_actual": 6.7453,
+      "mae": 2.6875,
+      "rmse": 5.033,
+      "r2": 0.7308
+    }
+  },
+  "random_seed": 42
+}
